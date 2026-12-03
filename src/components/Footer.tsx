@@ -1,16 +1,19 @@
 import { ExternalLink, MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-
-const FOOTER_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Footer() {
+  const { t } = useLanguage();
+
+  const footerLinks = [
+    { label: t.nav.home, href: '#home' },
+    { label: t.nav.about, href: '#about' },
+    { label: t.nav.menu, href: '#menu' },
+    { label: t.nav.gallery, href: '#gallery' },
+    { label: t.nav.reviews, href: '#reviews' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
+
   const scrollTo = (href: string) => {
     const el = document.getElementById(href.slice(1));
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -33,23 +36,21 @@ export function Footer() {
               Cafe Pride
             </a>
             <p className="text-sm text-[#EAE3D5]/75 max-w-sm leading-relaxed">
-              {RESTAURANT_INFO.category} featuring{' '}
-              {RESTAURANT_INFO.highlight.toLowerCase()} in Sargasan,
-              Gandhinagar. Open until {RESTAURANT_INFO.closingTime}.
+              {t.footer.tagline}
             </p>
             <p className="text-xs text-[#C9A96E] tabular-nums">
-              {RESTAURANT_INFO.rating} ★ ({RESTAURANT_INFO.reviewCount} Google
-              Reviews) · {RESTAURANT_INFO.priceRange}
+              {RESTAURANT_INFO.rating} ★ ({t.reviews.reviewsCountLabel}) ·{' '}
+              {t.hero.avgSpendValue}
             </p>
           </div>
 
           {/* Navigation */}
           <div className="md:col-span-3">
             <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] font-semibold mb-4">
-              Explore
+              {t.footer.exploreHeading}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {FOOTER_LINKS.map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -69,11 +70,11 @@ export function Footer() {
           {/* Location & Phone */}
           <div className="md:col-span-4 space-y-4">
             <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] font-semibold">
-              Location &amp; Contact
+              {t.footer.locationHeading}
             </h3>
             <div className="flex items-start gap-2.5 text-sm text-[#EAE3D5]/80 leading-relaxed">
               <MapPin className="w-4 h-4 text-[#C9A96E] shrink-0 mt-1" />
-              <span>{RESTAURANT_INFO.address}</span>
+              <span>{t.contact.addressValue}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -91,19 +92,19 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#C9A96E]/25 text-xs font-medium text-[#DFC592] hover:border-[#C9A96E] hover:text-[#F5F1E8] rounded-sm transition-colors"
               >
-                <span>Google Maps</span>
+                <span>{t.footer.mapsBtn}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#EAE3D5]/55">
+        <div className="pt-8 pb-12 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#EAE3D5]/55">
           <p>
-            &copy; {new Date().getFullYear()} {RESTAURANT_INFO.name}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {RESTAURANT_INFO.name}.{' '}
+            {t.footer.rightsReserved}
           </p>
-          <p>Sargasan, Gandhinagar · Gujarat 382419</p>
+          <p>{t.footer.cityLine}</p>
         </div>
       </div>
     </footer>

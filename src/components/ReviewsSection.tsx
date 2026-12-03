@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Star } from 'lucide-react';
-import {
-  RESTAURANT_INFO,
-  VERIFIED_PROFILE_HIGHLIGHTS,
-} from '../data/restaurantData';
+import { RESTAURANT_INFO } from '../data/restaurantData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 
 export function ReviewsSection() {
+  const { t } = useLanguage();
   const sliderRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+
+  const highlights = t.reviews.highlights;
 
   const scrollByCard = (direction: 'prev' | 'next') => {
     const container = sliderRef.current;
@@ -18,7 +19,7 @@ export function ReviewsSection() {
       : 360;
     const nextIndex =
       direction === 'next'
-        ? Math.min(activeSlide + 1, VERIFIED_PROFILE_HIGHLIGHTS.length - 1)
+        ? Math.min(activeSlide + 1, highlights.length - 1)
         : Math.max(activeSlide - 1, 0);
 
     setActiveSlide(nextIndex);
@@ -35,9 +36,7 @@ export function ReviewsSection() {
       ? (container.firstElementChild as HTMLElement).offsetWidth + 20
       : 360;
     const index = Math.round(container.scrollLeft / cardWidth);
-    setActiveSlide(
-      Math.max(0, Math.min(index, VERIFIED_PROFILE_HIGHLIGHTS.length - 1))
-    );
+    setActiveSlide(Math.max(0, Math.min(index, highlights.length - 1)));
   };
 
   return (
@@ -51,19 +50,16 @@ export function ReviewsSection() {
           <div className="lg:col-span-7">
             <Reveal3D>
               <p className="text-xs tracking-[0.22em] uppercase text-[#C9A96E] font-medium mb-3">
-                Verified Guest Standing
+                {t.reviews.eyebrow}
               </p>
               <h2
-                className="font-display font-medium text-[#F5F1E8] leading-[1.08] tracking-tight text-balance"
-                style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+                className="font-display font-medium text-[#F5F1E8] leading-[1.1] tracking-tight text-balance"
+                style={{ fontSize: 'clamp(2.05rem, 3.6vw, 3.35rem)' }}
               >
-                Recognized Across Sargasan &amp; Gandhinagar
+                {t.reviews.headline}
               </h2>
               <p className="text-sm sm:text-base text-[#EAE3D5]/80 mt-4 max-w-xl leading-relaxed">
-                Every highlight below reflects Cafe Pride&apos;s verified Google
-                Business Profile standing and guest-loved dining features—never
-                fabricated quotes. Read authentic guest feedback directly on
-                Google Maps.
+                {t.reviews.description}
               </p>
             </Reveal3D>
           </div>
@@ -76,12 +72,12 @@ export function ReviewsSection() {
                   {RESTAURANT_INFO.rating}
                 </span>
                 <span className="text-sm text-[#EAE3D5]/65 tabular-nums">
-                  / 5 Google Rating
+                  {t.reviews.ratingOutOf}
                 </span>
               </div>
               <div
                 className="flex items-center gap-1 mt-2"
-                aria-label="Rated 4.7 out of 5 stars"
+                aria-label="4.7 / 5"
               >
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
@@ -90,7 +86,7 @@ export function ReviewsSection() {
                   />
                 ))}
                 <span className="ml-2 text-xs text-[#DFC592] font-medium tabular-nums">
-                  {RESTAURANT_INFO.reviewCount} Google Reviews
+                  {t.reviews.reviewsCountLabel}
                 </span>
               </div>
             </div>
@@ -101,7 +97,7 @@ export function ReviewsSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
             >
-              <span>View Google Profile</span>
+              <span>{t.reviews.viewProfileBtn}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -110,15 +106,14 @@ export function ReviewsSection() {
         {/* Smooth Horizontal Slider Controls */}
         <div className="flex items-center justify-between gap-4 mb-6">
           <span className="text-xs uppercase tracking-widest text-[#C9A96E]">
-            Verified Profile Highlights · {activeSlide + 1} /{' '}
-            {VERIFIED_PROFILE_HIGHLIGHTS.length}
+            {t.reviews.sliderLabel} · {activeSlide + 1} / {highlights.length}
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => scrollByCard('prev')}
               disabled={activeSlide === 0}
-              aria-label="Previous highlight"
+              aria-label={t.reviews.prevAria}
               className="w-10 h-10 rounded-sm border border-[#C9A96E]/35 flex items-center justify-center text-[#F5F1E8] hover:border-[#C9A96E] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -126,8 +121,8 @@ export function ReviewsSection() {
             <button
               type="button"
               onClick={() => scrollByCard('next')}
-              disabled={activeSlide === VERIFIED_PROFILE_HIGHLIGHTS.length - 1}
-              aria-label="Next highlight"
+              disabled={activeSlide === highlights.length - 1}
+              aria-label={t.reviews.nextAria}
               className="w-10 h-10 rounded-sm border border-[#C9A96E]/35 flex items-center justify-center text-[#F5F1E8] hover:border-[#C9A96E] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
             >
               <ArrowRight className="w-4 h-4" />
@@ -141,7 +136,7 @@ export function ReviewsSection() {
           onScroll={handleScrollSync}
           className="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4"
         >
-          {VERIFIED_PROFILE_HIGHLIGHTS.map((card) => (
+          {highlights.map((card) => (
             <div
               key={card.id}
               className="snap-start shrink-0 w-[86%] sm:w-[62%] md:w-[46%] lg:w-[38%]"

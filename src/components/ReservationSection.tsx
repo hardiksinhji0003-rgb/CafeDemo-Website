@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D } from './Motion3D';
 
 interface ReservationFormState {
@@ -16,7 +17,7 @@ interface ReservationFormState {
   phone: string;
   date: string;
   time: string;
-  guests: string;
+  guestIndex: number;
   specialRequest: string;
 }
 
@@ -33,15 +34,6 @@ const TIME_SLOTS = [
   '10:00 PM',
 ];
 
-const GUEST_OPTIONS = [
-  '2 Guests',
-  '3 Guests',
-  '4 Guests',
-  '5 Guests',
-  '6 Guests',
-  '8+ Guests (Group Dining)',
-];
-
 function getTodayISO() {
   const now = new Date();
   const y = now.getFullYear();
@@ -51,44 +43,52 @@ function getTodayISO() {
 }
 
 export function ReservationSection() {
+  const { t } = useLanguage();
   const [form, setForm] = useState<ReservationFormState>({
     name: '',
     phone: '',
     date: getTodayISO(),
     time: '08:00 PM',
-    guests: '4 Guests',
+    guestIndex: 2,
     specialRequest: '',
   });
-  const [error, setError] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<
+    'invalidName' | 'invalidPhone' | 'invalidDate' | null
+  >(null);
   const [submittedPreview, setSubmittedPreview] =
     useState<ReservationFormState | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    setErrorKey(null);
 
     const trimmedName = form.name.trim();
     const cleanedPhone = form.phone.replace(/\D/g, '');
 
     if (trimmedName.length < 2) {
-      setError('Please enter your full name.');
+      setErrorKey('invalidName');
       return;
     }
     if (cleanedPhone.length < 10) {
-      setError('Please enter a valid 10-digit phone number.');
+      setErrorKey('invalidPhone');
       return;
     }
     if (!form.date) {
-      setError('Please choose a preferred dining date.');
+      setErrorKey('invalidDate');
       return;
     }
 
     setSubmittedPreview({ ...form, name: trimmedName });
   };
 
+  const selectedGuestLabel =
+    t.reservation.guestOptions[
+      submittedPreview ? submittedPreview.guestIndex : form.guestIndex
+    ] || t.reservation.guestOptions[2];
+
   const whatsappSummaryHref = submittedPreview
     ? `https://wa.me/919033246071?text=${encodeURIComponent(
-        `Hello Cafe Pride, I would like to request a table:\nName: ${submittedPreview.name}\nPhone: ${submittedPreview.phone}\nDate: ${submittedPreview.date}\nTime: ${submittedPreview.time}\nParty Size: ${submittedPreview.guests}${
+        `Hello Cafe Pride, I would like to request a table:\nName: ${submittedPreview.name}\nPhone: ${submittedPreview.phone}\nDate: ${submittedPreview.date}\nTime: ${submittedPreview.time}\nParty Size: ${selectedGuestLabel}${
           submittedPreview.specialRequest
             ? `\nSpecial Request: ${submittedPreview.specialRequest}`
             : ''
@@ -107,18 +107,16 @@ export function ReservationSection() {
           <div className="lg:col-span-5">
             <Reveal3D>
               <p className="text-xs tracking-[0.22em] uppercase text-[#9A7B4F] font-semibold mb-3">
-                Table Inquiry · Demonstration Interface
+                {t.reservation.eyebrow}
               </p>
               <h2
-                className="font-display font-medium text-[#0D241C] leading-[1.08] tracking-tight text-balance mb-5"
-                style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+                className="font-display font-medium text-[#0D241C] leading-[1.1] tracking-tight text-balance mb-5"
+                style={{ fontSize: 'clamp(2.05rem, 3.6vw, 3.35rem)' }}
               >
-                Reserve Your Evening at Cafe Pride
+                {t.reservation.headline}
               </h2>
               <p className="text-base text-[#131816]/80 leading-relaxed mb-8">
-                Planning an intimate rooftop dinner, family outing, or group
-                dining gathering in Sargasan? Prepare your table inquiry below
-                or speak directly with our team at Cafe Pride.
+                {t.reservation.description}
               </p>
 
               <div className="space-y-4 pt-6 border-t border-[#131816]/12 text-sm">
@@ -126,10 +124,10 @@ export function ReservationSection() {
                   <Clock className="w-4 h-4 text-[#0D241C] shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold text-[#0D241C]">
-                      Evening Dining Until {RESTAURANT_INFO.closingTime}
+                      {t.reservation.eveningTitle}
                     </p>
                     <p className="text-[#131816]/70 mt-0.5">
-                      Rooftop Seating · Group Dining · Good for Kids
+                      {t.reservation.eveningSub}
                     </p>
                   </div>
                 </div>
@@ -138,7 +136,7 @@ export function ReservationSection() {
                   <Phone className="w-4 h-4 text-[#0D241C] shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold text-[#0D241C]">
-                      Direct Reservations Desk
+                      {t.reservation.deskTitle}
                     </p>
                     <a
                       href={RESTAURANT_INFO.phoneHref}
@@ -154,12 +152,9 @@ export function ReservationSection() {
                 <Info className="w-4 h-4 text-[#9A7B4F] shrink-0 mt-0.5" />
                 <p>
                   <span className="font-semibold text-[#0D241C]">
-                    Presentation Demo Notice:
+                    {t.reservation.demoLabel}
                   </span>{' '}
-                  This online form demonstrates the interactive booking
-                  experience and is not connected to a live reservation backend.
-                  Please call {RESTAURANT_INFO.phoneDisplay} to finalize your
-                  booking directly.
+                  {t.reservation.demoNote}
                 </p>
               </div>
             </Reveal3D>
@@ -173,23 +168,20 @@ export function ReservationSection() {
                   <div className="space-y-6">
                     <div className="border-b border-[#C9A96E]/25 pb-5">
                       <span className="text-xs uppercase tracking-widest text-[#DFC592] font-semibold">
-                        Demo Submission Preview · Not Confirmed Online
+                        {t.reservation.previewTag}
                       </span>
                       <h3 className="font-display text-3xl text-[#F5F1E8] mt-2">
-                        Please Call to Confirm Your Table
+                        {t.reservation.previewHeading}
                       </h3>
                       <p className="text-sm text-[#EAE3D5]/80 mt-2 leading-relaxed">
-                        This website is a presentation demonstration and is not
-                        linked to an automated booking system. No reservation has
-                        been confirmed yet—kindly contact Cafe Pride directly
-                        using the options below.
+                        {t.reservation.previewBody}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0B0E0D]/55 border border-[#C9A96E]/20 rounded-sm p-5 text-sm">
                       <div>
                         <span className="text-xs text-[#C9A96E] block">
-                          Guest Name
+                          {t.reservation.guestNameLabel}
                         </span>
                         <span className="font-medium text-[#F5F1E8]">
                           {submittedPreview.name}
@@ -197,7 +189,7 @@ export function ReservationSection() {
                       </div>
                       <div>
                         <span className="text-xs text-[#C9A96E] block">
-                          Phone Number
+                          {t.reservation.phoneLabel}
                         </span>
                         <span className="font-medium text-[#F5F1E8] tabular-nums">
                           {submittedPreview.phone}
@@ -205,7 +197,7 @@ export function ReservationSection() {
                       </div>
                       <div>
                         <span className="text-xs text-[#C9A96E] block">
-                          Date &amp; Preferred Time
+                          {t.reservation.dateTimeLabel}
                         </span>
                         <span className="font-medium text-[#F5F1E8] tabular-nums">
                           {submittedPreview.date} · {submittedPreview.time}
@@ -213,16 +205,16 @@ export function ReservationSection() {
                       </div>
                       <div>
                         <span className="text-xs text-[#C9A96E] block">
-                          Party Size
+                          {t.reservation.partySizeLabel}
                         </span>
                         <span className="font-medium text-[#F5F1E8]">
-                          {submittedPreview.guests}
+                          {selectedGuestLabel}
                         </span>
                       </div>
                       {submittedPreview.specialRequest && (
                         <div className="sm:col-span-2 pt-2 border-t border-[#C9A96E]/15">
                           <span className="text-xs text-[#C9A96E] block">
-                            Special Request
+                            {t.reservation.specialRequestLabel}
                           </span>
                           <span className="text-[#EAE3D5]/90">
                             {submittedPreview.specialRequest}
@@ -237,7 +229,10 @@ export function ReservationSection() {
                         className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap"
                       >
                         <Phone className="w-4 h-4" />
-                        <span>Call {RESTAURANT_INFO.phoneDisplay}</span>
+                        <span>
+                          {t.reservation.callBtnPrefix}{' '}
+                          {RESTAURANT_INFO.phoneDisplay}
+                        </span>
                       </a>
                       <a
                         href={whatsappSummaryHref}
@@ -246,7 +241,7 @@ export function ReservationSection() {
                         className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0B0E0D]/40 transition-colors whitespace-nowrap"
                       >
                         <MessageCircle className="w-4 h-4 text-[#C9A96E]" />
-                        <span>Send via WhatsApp</span>
+                        <span>{t.reservation.whatsappBtn}</span>
                       </a>
                     </div>
 
@@ -255,27 +250,27 @@ export function ReservationSection() {
                       onClick={() => setSubmittedPreview(null)}
                       className="text-xs uppercase tracking-widest text-[#DFC592] hover:text-[#F5F1E8] underline underline-offset-4 transition-colors"
                     >
-                      Modify Reservation Details
+                      {t.reservation.modifyBtn}
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
                     <div className="flex items-center justify-between border-b border-[#C9A96E]/20 pb-4 mb-2">
                       <h3 className="font-display text-2xl sm:text-3xl text-[#F5F1E8]">
-                        Table Request Details
+                        {t.reservation.formTitle}
                       </h3>
                       <span className="text-xs text-[#DFC592]">
-                        Rooftop &amp; Indoor
+                        {t.reservation.formTag}
                       </span>
                     </div>
 
-                    {error && (
+                    {errorKey && (
                       <div
                         role="alert"
                         className="flex items-center gap-2.5 px-4 py-3 bg-[#3A1616] border border-[#E58A8A]/40 rounded-sm text-xs sm:text-sm text-[#FAD2D2]"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" />
-                        <span>{error}</span>
+                        <span>{t.reservation.errors[errorKey]}</span>
                       </div>
                     )}
 
@@ -285,13 +280,13 @@ export function ReservationSection() {
                           htmlFor="res-name"
                           className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
-                          Customer Name
+                          {t.reservation.nameInputLabel}
                         </label>
                         <input
                           id="res-name"
                           type="text"
                           required
-                          placeholder="Your full name"
+                          placeholder={t.reservation.namePlaceholder}
                           value={form.name}
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, name: e.target.value }))
@@ -305,16 +300,19 @@ export function ReservationSection() {
                           htmlFor="res-phone"
                           className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
-                          Phone Number
+                          {t.reservation.phoneInputLabel}
                         </label>
                         <input
                           id="res-phone"
                           type="tel"
                           required
-                          placeholder="e.g. 98765 43210"
+                          placeholder={t.reservation.phonePlaceholder}
                           value={form.phone}
                           onChange={(e) =>
-                            setForm((prev) => ({ ...prev, phone: e.target.value }))
+                            setForm((prev) => ({
+                              ...prev,
+                              phone: e.target.value,
+                            }))
                           }
                           className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] placeholder:text-[#EAE3D5]/40 tabular-nums focus:outline-none focus:border-[#C9A96E]"
                         />
@@ -328,7 +326,7 @@ export function ReservationSection() {
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
                           <Calendar className="w-3.5 h-3.5" />
-                          <span>Date</span>
+                          <span>{t.reservation.dateInputLabel}</span>
                         </label>
                         <input
                           id="res-date"
@@ -349,7 +347,7 @@ export function ReservationSection() {
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
                           <Clock className="w-3.5 h-3.5" />
-                          <span>Preferred Time</span>
+                          <span>{t.reservation.timeInputLabel}</span>
                         </label>
                         <select
                           id="res-time"
@@ -360,7 +358,11 @@ export function ReservationSection() {
                           className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
                         >
                           {TIME_SLOTS.map((slot) => (
-                            <option key={slot} value={slot} className="bg-[#0B0E0D]">
+                            <option
+                              key={slot}
+                              value={slot}
+                              className="bg-[#0B0E0D]"
+                            >
                               {slot}
                             </option>
                           ))}
@@ -373,21 +375,25 @@ export function ReservationSection() {
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
                           <Users className="w-3.5 h-3.5" />
-                          <span>Number of Guests</span>
+                          <span>{t.reservation.guestsInputLabel}</span>
                         </label>
                         <select
                           id="res-guests"
-                          value={form.guests}
+                          value={form.guestIndex}
                           onChange={(e) =>
                             setForm((prev) => ({
                               ...prev,
-                              guests: e.target.value,
+                              guestIndex: Number(e.target.value),
                             }))
                           }
                           className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] focus:outline-none focus:border-[#C9A96E]"
                         >
-                          {GUEST_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt} className="bg-[#0B0E0D]">
+                          {t.reservation.guestOptions.map((opt, idx) => (
+                            <option
+                              key={opt}
+                              value={idx}
+                              className="bg-[#0B0E0D]"
+                            >
                               {opt}
                             </option>
                           ))}
@@ -400,12 +406,12 @@ export function ReservationSection() {
                         htmlFor="res-request"
                         className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                       >
-                        Special Request (Optional)
+                        {t.reservation.requestInputLabel}
                       </label>
                       <textarea
                         id="res-request"
                         rows={3}
-                        placeholder="Rooftop seating preference, family table, or group dining occasion..."
+                        placeholder={t.reservation.requestPlaceholder}
                         value={form.specialRequest}
                         onChange={(e) =>
                           setForm((prev) => ({
@@ -422,11 +428,11 @@ export function ReservationSection() {
                         type="submit"
                         className="inline-flex items-center justify-center px-8 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
                       >
-                        Request a Reservation
+                        {t.reservation.submitBtn}
                       </button>
 
                       <span className="text-xs text-[#EAE3D5]/70">
-                        Open until {RESTAURANT_INFO.closingTime} · Free Parking
+                        {t.reservation.footerHint}
                       </span>
                     </div>
                   </form>

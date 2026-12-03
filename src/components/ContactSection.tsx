@@ -7,9 +7,12 @@ import {
   Phone,
 } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 
 export function ContactSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="contact"
@@ -22,13 +25,13 @@ export function ContactSection() {
             <div>
               <Reveal3D>
                 <p className="text-xs tracking-[0.22em] uppercase text-[#C9A96E] font-medium mb-3">
-                  Visit &amp; Connect
+                  {t.contact.eyebrow}
                 </p>
                 <h2
-                  className="font-display font-medium text-[#F5F1E8] leading-[1.08] tracking-tight text-balance mb-6"
-                  style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+                  className="font-display font-medium text-[#F5F1E8] leading-[1.1] tracking-tight text-balance mb-6"
+                  style={{ fontSize: 'clamp(2.05rem, 3.6vw, 3.35rem)' }}
                 >
-                  Find Cafe Pride in Sargasan
+                  {t.contact.headline}
                 </h2>
               </Reveal3D>
 
@@ -38,10 +41,10 @@ export function ContactSection() {
                     <MapPin className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
                       <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
-                        Restaurant Address
+                        {t.contact.addressLabel}
                       </h3>
                       <p className="text-sm sm:text-base text-[#F5F1E8]/90 leading-relaxed">
-                        {RESTAURANT_INFO.address}
+                        {t.contact.addressValue}
                       </p>
                     </div>
                   </div>
@@ -50,7 +53,7 @@ export function ContactSection() {
                     <Phone className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
                       <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
-                        Phone
+                        {t.contact.phoneLabel}
                       </h3>
                       <a
                         href={RESTAURANT_INFO.phoneHref}
@@ -65,10 +68,10 @@ export function ContactSection() {
                     <Clock className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
                       <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
-                        Closing Time
+                        {t.contact.closingLabel}
                       </h3>
                       <p className="text-sm sm:text-base text-[#F5F1E8]/90 tabular-nums">
-                        Open until {RESTAURANT_INFO.closingTime}
+                        {t.contact.closingValue}
                       </p>
                     </div>
                   </div>
@@ -85,7 +88,9 @@ export function ContactSection() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Call {RESTAURANT_INFO.phoneDisplay}</span>
+                    <span>
+                      {t.contact.callBtnPrefix} {RESTAURANT_INFO.phoneDisplay}
+                    </span>
                   </a>
 
                   <a
@@ -95,7 +100,7 @@ export function ContactSection() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/45 bg-[#0D241C]/55 text-[#F5F1E8] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C] transition-colors whitespace-nowrap"
                   >
                     <Navigation className="w-4 h-4 text-[#C9A96E]" />
-                    <span>Get Directions</span>
+                    <span>{t.contact.directionsBtn}</span>
                   </a>
                 </div>
 
@@ -106,7 +111,7 @@ export function ContactSection() {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/25 bg-[#131816] text-[#EAE3D5] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#C9A96E] hover:text-[#F5F1E8] transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 text-[#C9A96E]" />
-                  <span>Contact on WhatsApp</span>
+                  <span>{t.contact.whatsappBtn}</span>
                 </a>
               </div>
             </Reveal3D>
@@ -129,7 +134,7 @@ export function ContactSection() {
 
                   <div className="pt-3.5 pb-1 px-2 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <span className="text-[#EAE3D5]/75">
-                      Free Parking · Free Street Parking · NFC Mobile Payments
+                      {t.contact.mapAmenities}
                     </span>
                     <a
                       href={RESTAURANT_INFO.mapsUrl}
@@ -137,7 +142,7 @@ export function ContactSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[#DFC592] hover:text-[#F5F1E8] font-medium transition-colors whitespace-nowrap"
                     >
-                      <span>Open in Google Maps</span>
+                      <span>{t.contact.openMapsBtn}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>

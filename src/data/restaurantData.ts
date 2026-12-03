@@ -33,13 +33,40 @@ export const RESTAURANT_INFO = {
   ],
 } as const;
 
+/**
+ * CAFE PRIDE PHOTOGRAPHY ASSETS
+ * High-res widescreen (1672x941) & square culinary/ambience shots
+ * stored in /public/assets/aistudio/
+ */
 export const RESTAURANT_IMAGES = {
-  heroRooftop: '/src/assets/images/hero_rooftop_dining_1796294432472.jpg',
-  aboutTable: '/src/assets/images/about_fusion_table_1796294432355.jpg',
-  menuAppetizer: '/src/assets/images/menu_fusion_appetizer_1796294432351.jpg',
-  menuEntree: '/src/assets/images/menu_fusion_entree_1796294433368.jpg',
-  menuBeverage: '/src/assets/images/menu_artisan_beverage_1796294433963.jpg',
-  rooftopNight: '/src/assets/images/rooftop_night_ambience_1796294434062.jpg',
+  // High-res widescreen venue & signature dish shots (1672x941)
+  interiorAngle: '/assets/aistudio/image_1e1a0af5.png',
+  interiorPanoramic: '/assets/aistudio/image_03aad2da.png',
+  interiorGrand: '/assets/aistudio/image_7fd74495.png',
+  interiorTables: '/assets/aistudio/image_b2a9c291.png',
+  signatureStarterWide: '/assets/aistudio/image_c303841e.png',
+
+  // Rooftop evening backdrop + real Cafe Pride terrace shot
+  rooftopNightBackdrop: '/src/assets/images/rooftop_night_ambience_1796294434062.jpg',
+  rooftopTerraceReal: '/assets/aistudio/image_fe38e637.png',
+
+  // Venue detail & ambience shots (200x200)
+  interiorFourTop: '/assets/aistudio/image_5252dcf9.png',
+  tableFlorals: '/assets/aistudio/image_20f34e3c.png',
+
+  // Culinary & beverage photography (200x200)
+  mocktailsLayered: '/assets/aistudio/image_44fe6a74.png',
+  tandooriTrio: '/assets/aistudio/image_4ed2d587.png',
+  wokCrispyVeggies: '/assets/aistudio/image_b356a51a.png',
+  glazedPaneerRow: '/assets/aistudio/image_efc81055.png',
+  mezzeClose: '/assets/aistudio/image_8cce23f3.png',
+  mezzePlatter: '/assets/aistudio/image_53e082ad.png',
+  mezzeCrisps: '/assets/aistudio/image_7f54ee55.png',
+  stuffedWrap: '/assets/aistudio/image_2f2885d2.png',
+  pennePasta: '/assets/aistudio/image_7f0d755c.png',
+  pizzaVeggieBoard: '/assets/aistudio/image_f3f6766a.png',
+  pizzaClassicBoard: '/assets/aistudio/image_83573f23.png',
+  dessertSpheres: '/assets/aistudio/image_6f0ca676.png',
 } as const;
 
 export interface EditableMenuItem {
@@ -49,6 +76,8 @@ export interface EditableMenuItem {
   description: string;
   priceLabel: string;
   note: string;
+  thumbnail: string;
+  thumbnailAlt: string;
   isPlaceholder: true;
 }
 
@@ -57,6 +86,7 @@ export interface EditableMenuCategory {
   name: string;
   subtitle: string;
   featuredImage: string;
+  featuredIsCompact?: boolean;
   imageAlt: string;
   imageCaption: string;
   items: EditableMenuItem[];
@@ -65,26 +95,29 @@ export interface EditableMenuCategory {
 /**
  * EDITABLE MENU DATA STRUCTURE
  * ---------------------------------------------------------------------------
- * Replace the sample placeholder categories, dish names, descriptions, and
- * price labels below once Cafe Pride's confirmed culinary catalog is finalized.
+ * Each slot displays real Cafe Pride culinary photography paired with an
+ * editable dish title and price placeholder until finalized menu details
+ * are supplied.
  */
 export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
   {
     id: 'starters',
     name: 'Small Plates & Starters',
     subtitle: 'Category Layout · Editable Culinary Slots',
-    featuredImage: RESTAURANT_IMAGES.menuAppetizer,
-    imageAlt: 'Illustrative fusion small plates presentation on dark ceramicware',
-    imageCaption: 'Illustrative plating concept · Editable starter showcase',
+    featuredImage: RESTAURANT_IMAGES.signatureStarterWide,
+    imageAlt: 'Cafe Pride crispy glazed starter platter garnished with sesame and herbs',
+    imageCaption: 'Cafe Pride Kitchen · Crispy Glazed Platter Showcase',
     items: [
       {
         id: 'starter-01',
         slotCode: '01',
         title: 'Starter Dish Slot 01 (Editable)',
         description:
-          'Prepared placeholder for Cafe Pride’s signature fusion appetizer — insert confirmed dish title, key ingredients, and spice notes.',
+          'Prepared placeholder for the grilled trio platter pictured here — insert confirmed dish name, marinade notes, and portion details.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.tandooriTrio,
+        thumbnailAlt: 'Cafe Pride grilled starter trio platters with green chutney',
         isPlaceholder: true,
       },
       {
@@ -92,9 +125,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '02',
         title: 'Starter Dish Slot 02 (Editable)',
         description:
-          'Prepared placeholder for shareable rooftop table plates suited for group dining and family gatherings.',
+          'Prepared placeholder for the wok-tossed crispy vegetable dish shown — replace with confirmed dish title and spice level.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.wokCrispyVeggies,
+        thumbnailAlt: 'Cafe Pride wok-tossed crispy vegetables with sesame and scallions',
         isPlaceholder: true,
       },
       {
@@ -102,9 +137,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '03',
         title: 'Starter Dish Slot 03 (Editable)',
         description:
-          'Prepared placeholder for artisanal fusion bites — configure dietary markers and portion details upon menu finalization.',
+          'Prepared placeholder for the glazed cottage cheese appetizer shown — update with confirmed dish name and sauce description.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.glazedPaneerRow,
+        thumbnailAlt: 'Cafe Pride glazed paneer cubes garnished with peppers and basil',
         isPlaceholder: true,
       },
       {
@@ -112,29 +149,33 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '04',
         title: 'Starter Dish Slot 04 (Editable)',
         description:
-          'Prepared placeholder for crisp continental-inspired small plates paired with house-crafted accompaniments.',
+          'Prepared placeholder for the Mediterranean-style mezze & dip pairing shown — customize with confirmed ingredients and pricing.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.mezzeClose,
+        thumbnailAlt: 'Cafe Pride mezze dip, crisp salad, and savory bites on wooden board',
         isPlaceholder: true,
       },
     ],
   },
   {
     id: 'mains',
-    name: 'Fusion Mains & Bowls',
+    name: 'Fusion Mains & Platters',
     subtitle: 'Category Layout · Editable Culinary Slots',
-    featuredImage: RESTAURANT_IMAGES.menuEntree,
-    imageAlt: 'Illustrative gourmet fusion entree served in warm bronze stoneware',
-    imageCaption: 'Illustrative main course concept · Editable entree showcase',
+    featuredImage: RESTAURANT_IMAGES.interiorTables,
+    imageAlt: 'Cafe Pride set dining tables prepared for main course service',
+    imageCaption: 'Cafe Pride Dining Hall · Main Course Table Service',
     items: [
       {
         id: 'main-01',
         slotCode: '01',
         title: 'Main Course Slot 01 (Editable)',
         description:
-          'Prepared placeholder for Cafe Pride’s chef-curated fusion main course — update with confirmed entrée name and accompaniments.',
+          'Prepared placeholder for the gourmet penne pasta dish pictured — update with confirmed sauce style, toppings, and price.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.pennePasta,
+        thumbnailAlt: 'Cafe Pride penne pasta with olives, herbs, and cherry tomato',
         isPlaceholder: true,
       },
       {
@@ -142,9 +183,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '02',
         title: 'Main Course Slot 02 (Editable)',
         description:
-          'Prepared placeholder for signature fusion bowls and platters tailored for dine-in, takeaway, or delivery.',
+          'Prepared placeholder for the signature artisanal pizza shown — replace with confirmed crust size, toppings, and price.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.pizzaVeggieBoard,
+        thumbnailAlt: 'Cafe Pride artisanal vegetable and olive pizza on wooden board',
         isPlaceholder: true,
       },
       {
@@ -152,9 +195,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '03',
         title: 'Main Course Slot 03 (Editable)',
         description:
-          'Prepared placeholder for hearth-inspired specialties and shareable group dining entrées.',
+          'Prepared placeholder for the classic cheese pizza pictured — customize with confirmed house name and price.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.pizzaClassicBoard,
+        thumbnailAlt: 'Cafe Pride freshly baked pizza served on dark wooden peel',
         isPlaceholder: true,
       },
       {
@@ -162,49 +207,57 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '04',
         title: 'Main Course Slot 04 (Editable)',
         description:
-          'Prepared placeholder for contemporary pasta, grill, or regional-fusion plates within the ₹600–₹800 per person range.',
+          'Prepared placeholder for the full sharing platter shown — ideal for group dining and rooftop gatherings.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.mezzePlatter,
+        thumbnailAlt: 'Cafe Pride sharing mezze platter with dips, crisps, and salad',
         isPlaceholder: true,
       },
     ],
   },
   {
     id: 'beverages',
-    name: 'Craft Beverages & Coffee',
-    subtitle: 'Category Layout · Editable Beverage Slots',
-    featuredImage: RESTAURANT_IMAGES.menuBeverage,
-    imageAlt: 'Illustrative botanical infusion and craft beverage on dark emerald marble',
-    imageCaption: 'Illustrative beverage concept · Editable drink showcase',
+    name: 'Beverages & Quick Bites',
+    subtitle: 'Category Layout · Editable Beverage & Bite Slots',
+    featuredImage: RESTAURANT_IMAGES.interiorPanoramic,
+    imageAlt: 'Cafe Pride evening lounge and beverage counter atmosphere',
+    imageCaption: 'Cafe Pride Lounge · Evening Refreshments & Service',
     items: [
       {
         id: 'bev-01',
         slotCode: '01',
         title: 'Beverage Slot 01 (Editable)',
         description:
-          'Prepared placeholder for signature house mocktails, botanical infusions, or chilled rooftop refreshers.',
+          'Prepared placeholder for Cafe Pride’s signature layered mocktails shown — insert confirmed drink names and pricing.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.mocktailsLayered,
+        thumbnailAlt: 'Cafe Pride signature layered mocktails served in tall glasses',
         isPlaceholder: true,
       },
       {
         id: 'bev-02',
         slotCode: '02',
-        title: 'Beverage Slot 02 (Editable)',
+        title: 'Cafe Bite Slot 02 (Editable)',
         description:
-          'Prepared placeholder for specialty espresso pours, cold brews, and crafted cafe beverages.',
+          'Prepared placeholder for the artisan stuffed wrap and dip pictured — update with filling options and price.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.stuffedWrap,
+        thumbnailAlt: 'Cafe Pride stuffed wrap served with house dipping sauce',
         isPlaceholder: true,
       },
       {
         id: 'bev-03',
         slotCode: '03',
-        title: 'Beverage Slot 03 (Editable)',
+        title: 'Sharing Bite Slot 03 (Editable)',
         description:
-          'Prepared placeholder for seasonal coolers and citrus-herb blends suited for evening rooftop dining.',
+          'Prepared placeholder for crisp flatbread strips & dip pairings shown — tailored for relaxed evening tables.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.mezzeCrisps,
+        thumbnailAlt: 'Cafe Pride lavash crisps with creamy dip and fresh herb salad',
         isPlaceholder: true,
       },
       {
@@ -212,9 +265,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '04',
         title: 'Beverage Slot 04 (Editable)',
         description:
-          'Prepared placeholder for artisanal teas, shakes, or classic cafe refreshments.',
+          'Prepared placeholder for specialty coffees, coolers, or mocktail pairings served until 11:00 PM.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.tableFlorals,
+        thumbnailAlt: 'Cafe Pride table floral centerpiece and dining backdrop',
         isPlaceholder: true,
       },
     ],
@@ -223,18 +278,20 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
     id: 'desserts',
     name: 'Desserts & Finales',
     subtitle: 'Category Layout · Editable Dessert Slots',
-    featuredImage: RESTAURANT_IMAGES.aboutTable,
-    imageAlt: 'Illustrative fine dining table setting for evening dessert service',
-    imageCaption: 'Illustrative dining concept · Editable dessert showcase',
+    featuredImage: RESTAURANT_IMAGES.interiorGrand,
+    imageAlt: 'Cafe Pride spacious interior dining room during evening service',
+    imageCaption: 'Cafe Pride Dining Hall · Evening Dessert Service',
     items: [
       {
         id: 'des-01',
         slotCode: '01',
         title: 'Dessert Slot 01 (Editable)',
         description:
-          'Prepared placeholder for signature plated fusion desserts — replace with confirmed patisserie or warm dessert offerings.',
+          'Prepared placeholder for the pistachio-garnished dessert spheres shown on a speckled plate — add confirmed dessert name and price.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.dessertSpheres,
+        thumbnailAlt: 'Cafe Pride pistachio-topped dessert spheres with chocolate drizzle',
         isPlaceholder: true,
       },
       {
@@ -242,9 +299,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '02',
         title: 'Dessert Slot 02 (Editable)',
         description:
-          'Prepared placeholder for classic cafe sweets and family-friendly dessert favorites.',
+          'Prepared placeholder for warm sweets and patisserie favorites suited for family and group dining.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.rooftopTerraceReal,
+        thumbnailAlt: 'Cafe Pride evening rooftop table with floral arrangement',
         isPlaceholder: true,
       },
       {
@@ -252,9 +311,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '03',
         title: 'Dessert Slot 03 (Editable)',
         description:
-          'Prepared placeholder for late-evening sweets available for dine-in and takeaway until 11:00 PM.',
+          'Prepared placeholder for chilled desserts available for dine-in, takeaway, or delivery until 11:00 PM.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.mocktailsLayered,
+        thumbnailAlt: 'Cafe Pride chilled layered refreshments',
         isPlaceholder: true,
       },
       {
@@ -262,9 +323,11 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
         slotCode: '04',
         title: 'Dessert Slot 04 (Editable)',
         description:
-          'Prepared placeholder for seasonal dessert creations and celebratory table platters.',
+          'Prepared placeholder for celebratory table desserts and after-dinner pairings.',
         priceLabel: '₹ — Editable',
         note: 'Placeholder · Ready for Menu Update',
+        thumbnail: RESTAURANT_IMAGES.interiorFourTop,
+        thumbnailAlt: 'Cafe Pride cozy four-seat dining table setup',
         isPlaceholder: true,
       },
     ],
@@ -274,61 +337,181 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Culinary Plates' | 'Rooftop & Ambience' | 'Beverages';
+  category: 'Spaces & Ambience' | 'Culinary Plates' | 'Beverages & Sweets';
   caption: string;
   image: string;
-  aspectClass: string;
+  resolutionType: 'wide' | 'square';
 }
 
-export const GALLERY_ITEMS: GalleryItem[] = [
+export const GALLERY_WIDE_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-1',
-    title: 'Twilight Rooftop Terrace',
-    category: 'Rooftop & Ambience',
-    caption: 'Illustrative photography · Open-air rooftop seating ambience',
-    image: RESTAURANT_IMAGES.heroRooftop,
-    aspectClass: 'md:col-span-2 md:row-span-2',
+    id: 'gal-wide-1',
+    title: 'Main Dining Room & Linear Ceiling',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Warm architectural ceiling lighting and curved terracotta seating',
+    image: RESTAURANT_IMAGES.interiorAngle,
+    resolutionType: 'wide',
   },
   {
-    id: 'gal-2',
-    title: 'Fusion Small Plates',
+    id: 'gal-wide-2',
+    title: 'Crispy Glazed Fusion Platter',
     category: 'Culinary Plates',
-    caption: 'Illustrative photography · Modern fusion culinary presentation',
-    image: RESTAURANT_IMAGES.menuAppetizer,
-    aspectClass: 'md:col-span-1 md:row-span-1',
+    caption: 'Cafe Pride · Wok-glazed bites finished with sesame, scallions, and cherry tomatoes',
+    image: RESTAURANT_IMAGES.signatureStarterWide,
+    resolutionType: 'wide',
   },
   {
-    id: 'gal-3',
-    title: 'Evening Table Setting',
-    category: 'Rooftop & Ambience',
-    caption: 'Illustrative photography · Warm table setting for intimate & group dining',
-    image: RESTAURANT_IMAGES.aboutTable,
-    aspectClass: 'md:col-span-1 md:row-span-1',
+    id: 'gal-wide-3',
+    title: 'Panoramic Evening Lounge',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Open dining floor overlooking twilight windows at The Plutus',
+    image: RESTAURANT_IMAGES.interiorPanoramic,
+    resolutionType: 'wide',
   },
   {
-    id: 'gal-4',
-    title: 'Signature Entree Plating',
+    id: 'gal-wide-4',
+    title: 'Grand Hall & Wall Relief',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Spacious group dining arrangement with sculpted feature wall',
+    image: RESTAURANT_IMAGES.interiorGrand,
+    resolutionType: 'wide',
+  },
+  {
+    id: 'gal-wide-5',
+    title: 'Brass-Trimmed Table Gallery',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Crisp glassware, folded burgundy linens, and fresh floral vases',
+    image: RESTAURANT_IMAGES.interiorTables,
+    resolutionType: 'wide',
+  },
+];
+
+export const GALLERY_SQUARE_ITEMS: GalleryItem[] = [
+  {
+    id: 'gal-sq-1',
+    title: 'Rooftop Evening Florals',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Open-air rooftop tables illuminated for evening dining',
+    image: RESTAURANT_IMAGES.rooftopTerraceReal,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-2',
+    title: 'Signature Layered Mocktails',
+    category: 'Beverages & Sweets',
+    caption: 'Cafe Pride · Vibrant layered refreshments served chilled',
+    image: RESTAURANT_IMAGES.mocktailsLayered,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-3',
+    title: 'Tandoori Starter Trio',
     category: 'Culinary Plates',
-    caption: 'Illustrative photography · Artisanal stoneware dish presentation',
-    image: RESTAURANT_IMAGES.menuEntree,
-    aspectClass: 'md:col-span-1 md:row-span-1',
+    caption: 'Cafe Pride · Three-style grilled appetizers with mint chutney',
+    image: RESTAURANT_IMAGES.tandooriTrio,
+    resolutionType: 'square',
   },
   {
-    id: 'gal-5',
-    title: 'Botanical Craft Pour',
-    category: 'Beverages',
-    caption: 'Illustrative photography · Specialty beverage & lounge service',
-    image: RESTAURANT_IMAGES.menuBeverage,
-    aspectClass: 'md:col-span-1 md:row-span-1',
+    id: 'gal-sq-4',
+    title: 'Artisanal Penne Pasta',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Herb-tossed penne with olives and cherry tomatoes',
+    image: RESTAURANT_IMAGES.pennePasta,
+    resolutionType: 'square',
   },
   {
-    id: 'gal-6',
-    title: 'After-Hours Rooftop Lounge',
-    category: 'Rooftop & Ambience',
-    caption: 'Illustrative photography · Evening dining open until 11:00 PM',
-    image: RESTAURANT_IMAGES.rooftopNight,
-    aspectClass: 'md:col-span-2 md:row-span-1',
+    id: 'gal-sq-5',
+    title: 'Gourmet Garden Pizza',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Stone-baked vegetable and olive pizza on wooden board',
+    image: RESTAURANT_IMAGES.pizzaVeggieBoard,
+    resolutionType: 'square',
   },
+  {
+    id: 'gal-sq-6',
+    title: 'Wok-Tossed Chili Greens',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Crispy wok vegetables glazed with sesame and scallions',
+    image: RESTAURANT_IMAGES.wokCrispyVeggies,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-7',
+    title: 'Glazed Paneer Presentation',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Seared paneer medallions over spiced reduction',
+    image: RESTAURANT_IMAGES.glazedPaneerRow,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-8',
+    title: 'Mediterranean Sharing Platter',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · House dips, crisps, falafel bites, and herb salad',
+    image: RESTAURANT_IMAGES.mezzePlatter,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-9',
+    title: 'Pistachio Dessert Spheres',
+    category: 'Beverages & Sweets',
+    caption: 'Cafe Pride · Rich chocolate-dusted spheres plated with pistachio',
+    image: RESTAURANT_IMAGES.dessertSpheres,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-10',
+    title: 'Stuffed Artisan Wrap',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Folded warm wrap plated with creamy dipping sauce',
+    image: RESTAURANT_IMAGES.stuffedWrap,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-11',
+    title: 'Classic Cheese Board Pizza',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Served hot on dark hardwood peel with table seasonings',
+    image: RESTAURANT_IMAGES.pizzaClassicBoard,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-12',
+    title: 'Hummus & Herb Tabbouleh',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Freshly plated mezze bowl detail',
+    image: RESTAURANT_IMAGES.mezzeClose,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-13',
+    title: 'Crisp Lavash & Dips',
+    category: 'Culinary Plates',
+    caption: 'Cafe Pride · Hand-cut lavash ribbons with Trio dips',
+    image: RESTAURANT_IMAGES.mezzeCrisps,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-14',
+    title: 'Intimate Four-Seat Table',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Comfortable dining seating arranged for small groups',
+    image: RESTAURANT_IMAGES.interiorFourTop,
+    resolutionType: 'square',
+  },
+  {
+    id: 'gal-sq-15',
+    title: 'Hospitality Table Bouquet',
+    category: 'Spaces & Ambience',
+    caption: 'Cafe Pride · Fresh floral welcome in the main dining hall',
+    image: RESTAURANT_IMAGES.tableFlorals,
+    resolutionType: 'square',
+  },
+];
+
+export const ALL_GALLERY_ITEMS: GalleryItem[] = [
+  ...GALLERY_WIDE_ITEMS,
+  ...GALLERY_SQUARE_ITEMS,
 ];
 
 export interface VerifiedHighlightCard {
