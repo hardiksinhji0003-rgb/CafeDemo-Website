@@ -1,0 +1,152 @@
+import {
+  Clock,
+  ExternalLink,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
+} from 'lucide-react';
+import { RESTAURANT_INFO } from '../data/restaurantData';
+import { Reveal3D, TiltCard3D } from './Motion3D';
+
+export function ContactSection() {
+  return (
+    <section
+      id="contact"
+      className="relative bg-[#0B0E0D] text-[#F5F1E8] py-20 sm:py-28 lg:py-32 border-t border-[#C9A96E]/15"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Contact Details Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <Reveal3D>
+                <p className="text-xs tracking-[0.22em] uppercase text-[#C9A96E] font-medium mb-3">
+                  Visit &amp; Connect
+                </p>
+                <h2
+                  className="font-display font-medium text-[#F5F1E8] leading-[1.08] tracking-tight text-balance mb-6"
+                  style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+                >
+                  Find Cafe Pride in Sargasan
+                </h2>
+              </Reveal3D>
+
+              <Reveal3D delay={0.08}>
+                <div className="space-y-6 pt-4 border-t border-[#C9A96E]/20">
+                  <div className="flex items-start gap-4">
+                    <MapPin className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
+                    <div>
+                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                        Restaurant Address
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#F5F1E8]/90 leading-relaxed">
+                        {RESTAURANT_INFO.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <Phone className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
+                    <div>
+                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                        Phone
+                      </h3>
+                      <a
+                        href={RESTAURANT_INFO.phoneHref}
+                        className="text-base sm:text-lg font-medium text-[#F5F1E8] hover:text-[#DFC592] tabular-nums transition-colors"
+                      >
+                        {RESTAURANT_INFO.phoneDisplay}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <Clock className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
+                    <div>
+                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                        Closing Time
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#F5F1E8]/90 tabular-nums">
+                        Open until {RESTAURANT_INFO.closingTime}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal3D>
+            </div>
+
+            {/* Direct Action Buttons */}
+            <Reveal3D delay={0.15}>
+              <div className="mt-10 pt-8 border-t border-[#C9A96E]/20 space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={RESTAURANT_INFO.phoneHref}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Call {RESTAURANT_INFO.phoneDisplay}</span>
+                  </a>
+
+                  <a
+                    href={RESTAURANT_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/45 bg-[#0D241C]/55 text-[#F5F1E8] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C] transition-colors whitespace-nowrap"
+                  >
+                    <Navigation className="w-4 h-4 text-[#C9A96E]" />
+                    <span>Get Directions</span>
+                  </a>
+                </div>
+
+                <a
+                  href={RESTAURANT_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/25 bg-[#131816] text-[#EAE3D5] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#C9A96E] hover:text-[#F5F1E8] transition-colors whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#C9A96E]" />
+                  <span>Contact on WhatsApp</span>
+                </a>
+              </div>
+            </Reveal3D>
+          </div>
+
+          {/* Interactive Google Maps Column */}
+          <div className="lg:col-span-7 flex">
+            <Reveal3D delay={0.1} className="w-full flex">
+              <TiltCard3D className="w-full" maxTilt={2.5}>
+                <div className="relative h-full min-h-[380px] sm:min-h-[460px] bg-[#131816] border border-[#C9A96E]/30 rounded-sm p-3 flex flex-col">
+                  <div className="relative flex-1 overflow-hidden rounded-sm bg-[#0D241C]">
+                    <iframe
+                      title="Cafe Pride Location Map — Sargasan, Gandhinagar"
+                      src={RESTAURANT_INFO.mapsEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-full min-h-[340px] border-0 grayscale-[20%] contrast-[1.04]"
+                    />
+                  </div>
+
+                  <div className="pt-3.5 pb-1 px-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <span className="text-[#EAE3D5]/75">
+                      Free Parking · Free Street Parking · NFC Mobile Payments
+                    </span>
+                    <a
+                      href={RESTAURANT_INFO.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[#DFC592] hover:text-[#F5F1E8] font-medium transition-colors whitespace-nowrap"
+                    >
+                      <span>Open in Google Maps</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </TiltCard3D>
+            </Reveal3D>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cafe Pride — Fusion Restaurant & Rooftop Dining",
+  "description": "An elevated fusion dining and rooftop seating experience in Sargasan, Gandhinagar. Rated 4.7 stars across 114 Google reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
