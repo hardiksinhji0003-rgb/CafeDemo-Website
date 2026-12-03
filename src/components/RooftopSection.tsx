@@ -144,7 +144,7 @@ export const RooftopSection = memo(function RooftopSection() {
                       <Users className="w-4 h-4 text-[#C9A96E]" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#F5F1E8]">
+                      <h3 className="font-sans text-sm font-semibold text-[#F5F1E8]">
                         {t.rooftop.groupTitle}
                       </h3>
                       <p className="text-sm text-[#F5F1E8]/70 mt-1 leading-relaxed">
@@ -158,7 +158,7 @@ export const RooftopSection = memo(function RooftopSection() {
                       <Clock className="w-4 h-4 text-[#C9A96E]" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#F5F1E8]">
+                      <h3 className="font-sans text-sm font-semibold text-[#F5F1E8]">
                         {t.rooftop.hoursTitle}
                       </h3>
                       <p className="text-sm text-[#F5F1E8]/70 mt-1 leading-relaxed">

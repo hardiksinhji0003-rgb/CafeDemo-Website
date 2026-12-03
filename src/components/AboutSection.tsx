@@ -68,7 +68,7 @@ export const AboutSection = memo(function AboutSection() {
             <Reveal3D delay={0.2}>
               <div className="mt-10 pt-8 border-t border-[#131816]/12 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="min-w-0">
-                  <h4 className="text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
+                  <h4 className="font-sans text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
                     {t.about.servicesHeading}
                   </h4>
                   <ul className="space-y-2 text-sm text-[#131816]/80">
@@ -82,7 +82,7 @@ export const AboutSection = memo(function AboutSection() {
                 </div>
 
                 <div className="min-w-0">
-                  <h4 className="text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
+                  <h4 className="font-sans text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
                     {t.about.conveniencesHeading}
                   </h4>
                   <ul className="space-y-2 text-sm text-[#131816]/80">

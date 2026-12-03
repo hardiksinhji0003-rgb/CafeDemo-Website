@@ -54,7 +54,7 @@ export const Footer = memo(function Footer() {
 
           {/* Navigation */}
           <div className="md:col-span-3">
-            <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] font-semibold mb-4">
+            <h3 className="font-sans text-xs uppercase tracking-widest text-[#C9A96E] font-semibold mb-4">
               {t.footer.exploreHeading}
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -77,7 +77,7 @@ export const Footer = memo(function Footer() {
 
           {/* Location & Phone */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] font-semibold">
+            <h3 className="font-sans text-xs uppercase tracking-widest text-[#C9A96E] font-semibold">
               {t.footer.locationHeading}
             </h3>
             <div className="flex items-start gap-2.5 text-sm text-[#EAE3D5]/80 leading-relaxed">

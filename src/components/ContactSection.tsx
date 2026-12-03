@@ -41,7 +41,7 @@ export const ContactSection = memo(function ContactSection() {
                   <div className="flex items-start gap-4">
                     <MapPin className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                      <h3 className="font-sans text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
                         {t.contact.addressLabel}
                       </h3>
                       <p className="text-sm sm:text-base text-[#F5F1E8]/90 leading-relaxed">
@@ -53,7 +53,7 @@ export const ContactSection = memo(function ContactSection() {
                   <div className="flex items-start gap-4">
                     <Phone className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                      <h3 className="font-sans text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
                         {t.contact.phoneLabel}
                       </h3>
                       <a
@@ -68,7 +68,7 @@ export const ContactSection = memo(function ContactSection() {
                   <div className="flex items-start gap-4">
                     <Clock className="w-5 h-5 text-[#C9A96E] shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
+                      <h3 className="font-sans text-xs uppercase tracking-widest text-[#C9A96E] mb-1">
                         {t.contact.closingLabel}
                       </h3>
                       <p className="text-sm sm:text-base text-[#F5F1E8]/90 tabular-nums">
