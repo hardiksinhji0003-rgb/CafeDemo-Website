@@ -106,7 +106,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
             </div>
 
             <a
-              href={RESTAURANT_INFO.mapsUrl}
+              href={RESTAURANT_INFO.googleProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"

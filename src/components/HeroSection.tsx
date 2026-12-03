@@ -143,18 +143,24 @@ export const HeroSection = memo(function HeroSection() {
       {/* Verified Highlights Architectural Strip + Scroll Indicator */}
       <div className="relative z-20 border-t border-[#C9A96E]/20 bg-[#0B0E0D]/88">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-4 sm:gap-x-6 items-center">
-          <div className="flex flex-col min-w-0">
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#C9A96E]/80">
+          <a
+            href={RESTAURANT_INFO.googleProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t.reviews.viewProfileBtn} — ${RESTAURANT_INFO.rating} · ${RESTAURANT_INFO.reviewCount} ${t.hero.reviewsSuffix}`}
+            className="group flex flex-col min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] rounded-sm"
+          >
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#C9A96E]/80 group-hover:text-[#DFC592] transition-colors">
               {t.hero.ratingLabel}
             </span>
-            <span className="text-xs sm:text-base font-medium text-[#F5F1E8] flex items-center gap-1.5 mt-0.5 tabular-nums">
+            <span className="text-xs sm:text-base font-medium text-[#F5F1E8] group-hover:text-[#DFC592] flex items-center gap-1.5 mt-0.5 tabular-nums transition-colors">
               <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#C9A96E] text-[#C9A96E] shrink-0" />
               <span>
                 {RESTAURANT_INFO.rating} · {RESTAURANT_INFO.reviewCount}{' '}
                 {t.hero.reviewsSuffix}
               </span>
             </span>
-          </div>
+          </a>
 
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#C9A96E]/80">

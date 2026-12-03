@@ -13,6 +13,7 @@ export const RESTAURANT_INFO = {
     'https://wa.me/919033246071?text=Hello%20Cafe%20Pride%2C%20I%20would%20like%20to%20inquire%20about%20dining%20and%20table%20availability.',
   closingTime: '11:00 PM',
   highlight: 'Rooftop Seating',
+  googleProfileUrl: 'https://share.google/fzbG1OWtA9kCdrXea',
   mapsUrl: 'https://maps.app.goo.gl/YbrxoQoBniWsaock9',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=The%20Plutus%2C%20Sargasan%2C%20Gandhinagar%2C%20Gujarat%20382419%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed',

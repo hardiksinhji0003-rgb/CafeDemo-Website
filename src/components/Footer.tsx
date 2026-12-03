@@ -40,8 +40,15 @@ export const Footer = memo(function Footer() {
               {t.footer.tagline}
             </p>
             <p className="text-xs text-[#C9A96E] tabular-nums">
-              {RESTAURANT_INFO.rating} ★ ({t.reviews.reviewsCountLabel}) ·{' '}
-              {t.hero.avgSpendValue}
+              <a
+                href={RESTAURANT_INFO.googleProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#DFC592] underline decoration-[#C9A96E]/40 underline-offset-4 transition-colors"
+              >
+                {RESTAURANT_INFO.rating} ★ ({t.reviews.reviewsCountLabel})
+              </a>{' '}
+              · {t.hero.avgSpendValue}
             </p>
           </div>
 
@@ -85,6 +92,16 @@ export const Footer = memo(function Footer() {
               >
                 <Phone className="w-3.5 h-3.5 text-[#C9A96E]" />
                 <span>{RESTAURANT_INFO.phoneDisplay}</span>
+              </a>
+
+              <a
+                href={RESTAURANT_INFO.googleProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#C9A96E]/35 text-xs font-medium text-[#DFC592] hover:border-[#C9A96E] hover:text-[#F5F1E8] rounded-sm transition-colors"
+              >
+                <span>{t.reviews.viewProfileBtn}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
 
               <a
