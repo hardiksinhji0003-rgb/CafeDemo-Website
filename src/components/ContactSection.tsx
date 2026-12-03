@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   Clock,
   ExternalLink,
@@ -10,7 +11,7 @@ import { RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 
-export function ContactSection() {
+export const ContactSection = memo(function ContactSection() {
   const { t } = useLanguage();
 
   return (
@@ -85,9 +86,9 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
                     href={RESTAURANT_INFO.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal xl:whitespace-nowrap"
                   >
-                    <Phone className="w-4 h-4" />
+                    <Phone className="w-4 h-4 shrink-0" />
                     <span>
                       {t.contact.callBtnPrefix} {RESTAURANT_INFO.phoneDisplay}
                     </span>
@@ -97,9 +98,9 @@ export function ContactSection() {
                     href={RESTAURANT_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/45 bg-[#0D241C]/55 text-[#F5F1E8] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 border border-[#C9A96E]/45 bg-[#0D241C]/55 text-[#F5F1E8] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C] transition-colors text-center whitespace-normal xl:whitespace-nowrap"
                   >
-                    <Navigation className="w-4 h-4 text-[#C9A96E]" />
+                    <Navigation className="w-4 h-4 text-[#C9A96E] shrink-0" />
                     <span>{t.contact.directionsBtn}</span>
                   </a>
                 </div>
@@ -108,9 +109,9 @@ export function ContactSection() {
                   href={RESTAURANT_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/25 bg-[#131816] text-[#EAE3D5] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#C9A96E] hover:text-[#F5F1E8] transition-colors whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#C9A96E]/25 bg-[#131816] text-[#EAE3D5] font-medium text-xs tracking-wider uppercase rounded-sm hover:border-[#C9A96E] hover:text-[#F5F1E8] transition-colors text-center whitespace-normal sm:whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#C9A96E]" />
+                  <MessageCircle className="w-4 h-4 text-[#C9A96E] shrink-0" />
                   <span>{t.contact.whatsappBtn}</span>
                 </a>
               </div>
@@ -121,14 +122,14 @@ export function ContactSection() {
           <div className="lg:col-span-7 flex">
             <Reveal3D delay={0.1} className="w-full flex">
               <TiltCard3D className="w-full" maxTilt={2.5}>
-                <div className="relative h-full min-h-[380px] sm:min-h-[460px] bg-[#131816] border border-[#C9A96E]/30 rounded-sm p-3 flex flex-col">
+                <div className="relative h-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] bg-[#131816] border border-[#C9A96E]/30 rounded-sm p-3 flex flex-col">
                   <div className="relative flex-1 overflow-hidden rounded-sm bg-[#0D241C]">
                     <iframe
                       title="Cafe Pride Location Map — Sargasan, Gandhinagar"
                       src={RESTAURANT_INFO.mapsEmbedUrl}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full min-h-[340px] border-0 grayscale-[20%] contrast-[1.04]"
+                      className="w-full h-full min-h-[260px] sm:min-h-[340px] border-0 grayscale-[20%] contrast-[1.04]"
                     />
                   </div>
 
@@ -140,10 +141,10 @@ export function ContactSection() {
                       href={RESTAURANT_INFO.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#DFC592] hover:text-[#F5F1E8] font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-[#DFC592] hover:text-[#F5F1E8] font-medium transition-colors whitespace-normal sm:whitespace-nowrap"
                     >
                       <span>{t.contact.openMapsBtn}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
                 </div>
@@ -154,4 +155,4 @@ export function ContactSection() {
       </div>
     </section>
   );
-}
+});

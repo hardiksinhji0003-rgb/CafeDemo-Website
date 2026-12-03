@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import {
   LanguageCode,
   SUPPORTED_LANGUAGES,
@@ -32,28 +39,31 @@ function getInitialLanguage(): LanguageCode {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<LanguageCode>(getInitialLanguage);
 
-  const setLang = (code: LanguageCode) => {
+  const setLang = useCallback((code: LanguageCode) => {
     setLangState(code);
     try {
       window.localStorage.setItem(STORAGE_KEY, code);
     } catch {
       // Ignore storage errors
     }
-  };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = TRANSLATIONS[lang].documentTitle;
   }, [lang]);
 
+  const value = useMemo<LanguageContextValue>(
+    () => ({
+      lang,
+      setLang,
+      t: TRANSLATIONS[lang],
+    }),
+    [lang, setLang]
+  );
+
   return (
-    <LanguageContext.Provider
-      value={{
-        lang,
-        setLang,
-        t: TRANSLATIONS[lang],
-      }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

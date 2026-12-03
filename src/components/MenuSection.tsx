@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Info, Utensils } from 'lucide-react';
 import { EDITABLE_MENU_CATEGORIES } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 import { ResilientImage } from './ResilientImage';
+import { useInViewport } from './useInViewport';
 
-export function MenuSection() {
+export const MenuSection = memo(function MenuSection() {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInViewport(sectionRef);
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
     EDITABLE_MENU_CATEGORIES[0].id
   );
@@ -22,7 +25,10 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="relative bg-[#0B0E0D] text-[#F5F1E8] py-20 sm:py-28 lg:py-32 border-t border-[#C9A96E]/15"
+      ref={sectionRef}
+      className={`relative bg-[#0B0E0D] text-[#F5F1E8] py-20 sm:py-28 lg:py-32 border-t border-[#C9A96E]/15 ${
+        isInView ? '' : 'perf-offscreen'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -60,7 +66,7 @@ export function MenuSection() {
         <div
           role="tablist"
           aria-label="Menu categories"
-          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#131816] border border-[#C9A96E]/20 rounded-sm mb-12 w-full sm:w-fit"
+          className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 p-1.5 bg-[#131816] border border-[#C9A96E]/20 rounded-sm mb-12 w-full sm:w-fit"
         >
           {EDITABLE_MENU_CATEGORIES.map((category) => {
             const isActive = category.id === activeCategory.id;
@@ -72,7 +78,7 @@ export function MenuSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategoryId(category.id)}
-                className={`px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium rounded-sm transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] ${
+                className={`px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium rounded-sm transition-all duration-200 text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] ${
                   isActive
                     ? 'bg-[#C9A96E] text-[#0B0E0D] font-semibold'
                     : 'text-[#F5F1E8]/75 hover:text-[#F5F1E8] hover:bg-[#0D241C]/60'
@@ -103,6 +109,8 @@ export function MenuSection() {
                       <ResilientImage
                         src={activeCategory.featuredImage}
                         alt={activeCategory.imageAlt}
+                        width={1672}
+                        height={941}
                         fallbackTitle={localizedCat.name}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       />
@@ -112,7 +120,7 @@ export function MenuSection() {
                       />
                     </div>
                     <div className="pt-4 pb-1 px-1.5 flex items-center justify-between gap-4">
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-display text-2xl text-[#F5F1E8]">
                           {localizedCat.name}
                         </p>
@@ -153,16 +161,18 @@ export function MenuSection() {
                               <ResilientImage
                                 src={item.thumbnail}
                                 alt={item.thumbnailAlt}
+                                width={200}
+                                height={200}
                                 fallbackTitle={item.slotCode}
                                 className="w-full h-full object-cover"
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-baseline justify-between gap-2 mb-1">
+                              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-1">
                                 <span className="text-xs font-semibold text-[#C9A96E] tabular-nums">
                                   {item.slotCode}
                                 </span>
-                                <span className="text-xs text-[#EAE3D5]/70 tabular-nums whitespace-nowrap">
+                                <span className="text-xs text-[#EAE3D5]/70 tabular-nums">
                                   {localizedItem.priceLabel}
                                 </span>
                               </div>
@@ -191,4 +201,4 @@ export function MenuSection() {
       </div>
     </section>
   );
-}
+});

@@ -1,23 +1,28 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Clock, Sparkles, Users } from 'lucide-react';
 import { RESTAURANT_IMAGES, RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
-import { Reveal3D, TiltCard3D } from './Motion3D';
+import { Reveal3D, TiltCard3D, useIsDesktop } from './Motion3D';
 import { ResilientImage } from './ResilientImage';
+import { useInViewport } from './useInViewport';
 
-export function RooftopSection() {
+export const RooftopSection = memo(function RooftopSection() {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const isInView = useInViewport(containerRef);
+
+  const enableParallax = isDesktop && !prefersReduced && isInView;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
-  const cardLift = useTransform(scrollYProgress, [0, 0.5, 1], [28, 0, -24]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
+  const cardLift = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -18]);
 
   const scrollToReserve = () => {
     const el = document.getElementById('reserve');
@@ -28,16 +33,20 @@ export function RooftopSection() {
     <section
       ref={containerRef}
       aria-labelledby="rooftop-heading"
-      className="relative py-24 sm:py-32 lg:py-40 bg-[#081510] text-[#F5F1E8] overflow-hidden"
+      className={`relative py-24 sm:py-32 lg:py-40 bg-[#081510] text-[#F5F1E8] overflow-hidden ${
+        isInView ? '' : 'perf-offscreen'
+      }`}
     >
-      {/* Parallax Rooftop Night Backdrop */}
+      {/* Parallax Rooftop Night Backdrop (desktop-only parallax for mobile 60-120fps) */}
       <motion.div
-        style={prefersReduced ? undefined : { y: bgY }}
-        className="absolute -inset-y-16 inset-x-0 z-0 will-change-transform"
+        style={enableParallax ? { y: bgY } : undefined}
+        className="absolute -inset-y-12 inset-x-0 z-0"
       >
         <ResilientImage
           src={RESTAURANT_IMAGES.rooftopNightBackdrop}
           alt="Atmospheric open-air night rooftop dining terrace"
+          width={1376}
+          height={768}
           fallbackTitle="Rooftop Seating"
           className="w-full h-full object-cover"
         />
@@ -69,20 +78,20 @@ export function RooftopSection() {
                 {t.rooftop.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={scrollToReserve}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
                 >
                   <span>{t.rooftop.requestBtn}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
                 </button>
                 <a
                   href={RESTAURANT_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C]/60 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0D241C]/60 transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0"
                 >
                   <span>{t.rooftop.viewLocationBtn}</span>
                 </a>
@@ -90,13 +99,13 @@ export function RooftopSection() {
             </Reveal3D>
           </div>
 
-          {/* 3D Depth Floating Architectural Feature Card */}
+          {/* Depth Architectural Feature Card (no expensive backdrop-blur-xl) */}
           <motion.div
-            style={prefersReduced ? undefined : { y: cardLift }}
-            className="lg:col-span-5 will-change-transform"
+            style={enableParallax ? { y: cardLift } : undefined}
+            className="lg:col-span-5"
           >
             <TiltCard3D maxTilt={5}>
-              <div className="bg-[#0B0E0D]/85 backdrop-blur-xl border border-[#C9A96E]/30 rounded-sm p-7 sm:p-8 space-y-6">
+              <div className="bg-[#0B0E0D]/92 border border-[#C9A96E]/30 rounded-sm p-7 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#C9A96E]/20 pb-4">
                   <span className="font-display text-2xl text-[#F5F1E8]">
                     {t.rooftop.cardTitle}
@@ -110,6 +119,8 @@ export function RooftopSection() {
                     <ResilientImage
                       src={RESTAURANT_IMAGES.rooftopTerraceReal}
                       alt="Cafe Pride outdoor evening rooftop terrace with floral table decor"
+                      width={200}
+                      height={200}
                       fallbackTitle="Cafe Pride Terrace"
                       className="w-full h-full object-cover"
                     />
@@ -170,4 +181,4 @@ export function RooftopSection() {
       </div>
     </section>
   );
-}
+});

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import {
   AlertCircle,
   Calendar,
@@ -42,7 +42,7 @@ function getTodayISO() {
   return `${y}-${m}-${d}`;
 }
 
-export function ReservationSection() {
+export const ReservationSection = memo(function ReservationSection() {
   const { t } = useLanguage();
   const [form, setForm] = useState<ReservationFormState>({
     name: '',
@@ -163,7 +163,7 @@ export function ReservationSection() {
           {/* Right Interactive Reservation Card */}
           <div className="lg:col-span-7">
             <Reveal3D delay={0.1}>
-              <div className="bg-[#0D241C] text-[#F5F1E8] border border-[#C9A96E]/35 rounded-sm p-6 sm:p-10 shadow-xl">
+              <div className="bg-[#0D241C] text-[#F5F1E8] border border-[#C9A96E]/35 rounded-sm p-5 sm:p-8 lg:p-10 shadow-md">
                 {submittedPreview ? (
                   <div className="space-y-6">
                     <div className="border-b border-[#C9A96E]/25 pb-5">
@@ -226,9 +226,9 @@ export function ReservationSection() {
                     <div className="flex flex-col sm:flex-row gap-3 pt-2">
                       <a
                         href={RESTAURANT_INFO.phoneHref}
-                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap"
                       >
-                        <Phone className="w-4 h-4" />
+                        <Phone className="w-4 h-4 shrink-0" />
                         <span>
                           {t.reservation.callBtnPrefix}{' '}
                           {RESTAURANT_INFO.phoneDisplay}
@@ -238,9 +238,9 @@ export function ReservationSection() {
                         href={whatsappSummaryHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0B0E0D]/40 transition-colors whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0B0E0D]/40 transition-colors text-center whitespace-normal sm:whitespace-nowrap"
                       >
-                        <MessageCircle className="w-4 h-4 text-[#C9A96E]" />
+                        <MessageCircle className="w-4 h-4 text-[#C9A96E] shrink-0" />
                         <span>{t.reservation.whatsappBtn}</span>
                       </a>
                     </div>
@@ -255,7 +255,7 @@ export function ReservationSection() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    <div className="flex items-center justify-between border-b border-[#C9A96E]/20 pb-4 mb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A96E]/20 pb-4 mb-2">
                       <h3 className="font-display text-2xl sm:text-3xl text-[#F5F1E8]">
                         {t.reservation.formTitle}
                       </h3>
@@ -319,13 +319,13 @@ export function ReservationSection() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                      <div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                      <div className="min-w-0">
                         <label
                           htmlFor="res-date"
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
-                          <Calendar className="w-3.5 h-3.5" />
+                          <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>{t.reservation.dateInputLabel}</span>
                         </label>
                         <input
@@ -337,16 +337,16 @@ export function ReservationSection() {
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, date: e.target.value }))
                           }
-                          className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
                         />
                       </div>
 
-                      <div>
+                      <div className="min-w-0">
                         <label
                           htmlFor="res-time"
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
-                          <Clock className="w-3.5 h-3.5" />
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>{t.reservation.timeInputLabel}</span>
                         </label>
                         <select
@@ -355,7 +355,7 @@ export function ReservationSection() {
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, time: e.target.value }))
                           }
-                          className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
                         >
                           {TIME_SLOTS.map((slot) => (
                             <option
@@ -369,12 +369,12 @@ export function ReservationSection() {
                         </select>
                       </div>
 
-                      <div>
+                      <div className="min-w-0">
                         <label
                           htmlFor="res-guests"
                           className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
                         >
-                          <Users className="w-3.5 h-3.5" />
+                          <Users className="w-3.5 h-3.5 shrink-0" />
                           <span>{t.reservation.guestsInputLabel}</span>
                         </label>
                         <select
@@ -386,7 +386,7 @@ export function ReservationSection() {
                               guestIndex: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] focus:outline-none focus:border-[#C9A96E]"
                         >
                           {t.reservation.guestOptions.map((opt, idx) => (
                             <option
@@ -426,7 +426,7 @@ export function ReservationSection() {
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center px-8 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
+                        className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
                       >
                         {t.reservation.submitBtn}
                       </button>
@@ -444,4 +444,4 @@ export function ReservationSection() {
       </div>
     </section>
   );
-}
+});

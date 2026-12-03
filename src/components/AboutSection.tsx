@@ -1,16 +1,23 @@
+import { memo, useRef } from 'react';
 import { Check } from 'lucide-react';
 import { RESTAURANT_IMAGES } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 import { ResilientImage } from './ResilientImage';
+import { useInViewport } from './useInViewport';
 
-export function AboutSection() {
+export const AboutSection = memo(function AboutSection() {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInViewport(sectionRef);
 
   return (
     <section
       id="about"
-      className="relative bg-[#F5F1E8] text-[#131816] py-20 sm:py-28 lg:py-32 overflow-hidden"
+      ref={sectionRef}
+      className={`relative bg-[#F5F1E8] text-[#131816] py-20 sm:py-28 lg:py-32 overflow-hidden ${
+        isInView ? '' : 'perf-offscreen'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
@@ -40,9 +47,9 @@ export function AboutSection() {
             <Reveal3D delay={0.14}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 pt-8 mt-4 border-t border-[#131816]/12">
                 {t.about.pillars.map((pillar) => (
-                  <div key={pillar.index} className="space-y-1.5">
+                  <div key={pillar.index} className="space-y-1.5 min-w-0">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="text-xs font-semibold text-[#9A7B4F] tabular-nums">
+                      <span className="text-xs font-semibold text-[#9A7B4F] tabular-nums shrink-0">
                         {pillar.index}.
                       </span>
                       <h3 className="font-display text-xl font-semibold text-[#0D241C]">
@@ -60,28 +67,28 @@ export function AboutSection() {
             {/* Verified Services & Amenities List */}
             <Reveal3D delay={0.2}>
               <div className="mt-10 pt-8 border-t border-[#131816]/12 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
                     {t.about.servicesHeading}
                   </h4>
                   <ul className="space-y-2 text-sm text-[#131816]/80">
                     {t.about.services.map((service) => (
-                      <li key={service} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#0D241C] shrink-0" />
+                      <li key={service} className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[#0D241C] shrink-0 mt-1" />
                         <span>{service}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-xs uppercase tracking-widest font-semibold text-[#0D241C] mb-3">
                     {t.about.conveniencesHeading}
                   </h4>
                   <ul className="space-y-2 text-sm text-[#131816]/80">
                     {t.about.conveniences.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#9A7B4F] shrink-0" />
+                      <li key={feature} className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[#9A7B4F] shrink-0 mt-1" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -92,15 +99,17 @@ export function AboutSection() {
           </div>
 
           {/* Right Column: Framed 3D Photography */}
-          <div className="lg:col-span-6 flex">
+          <div className="lg:col-span-6 flex mt-4 lg:mt-0">
             <Reveal3D delay={0.12} className="w-full flex">
               <div className="w-full flex animate-float-about">
                 <TiltCard3D className="w-full" maxTilt={4}>
-                  <div className="relative h-full min-h-[380px] sm:min-h-[460px] lg:min-h-full bg-[#0D241C] p-3 sm:p-4 rounded-sm border border-[#9A7B4F]/30 flex flex-col">
+                  <div className="relative h-full min-h-[300px] sm:min-h-[420px] lg:min-h-full bg-[#0D241C] p-3 sm:p-4 rounded-sm border border-[#9A7B4F]/30 flex flex-col">
                     <div className="relative flex-1 overflow-hidden rounded-sm">
                       <ResilientImage
                         src={RESTAURANT_IMAGES.interiorTables}
                         alt="Cafe Pride dining tables with burgundy linens, glassware, and warm lighting"
+                        width={1672}
+                        height={941}
                         fallbackTitle="Cafe Pride Dining"
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                       />
@@ -124,4 +133,4 @@ export function AboutSection() {
       </div>
     </section>
   );
-}
+});

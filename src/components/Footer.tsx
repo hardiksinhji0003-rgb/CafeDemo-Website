@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { ExternalLink, MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export function Footer() {
+export const Footer = memo(function Footer() {
   const { t } = useLanguage();
 
   const footerLinks = [
@@ -99,7 +100,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 pb-12 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#EAE3D5]/55">
+        <div className="pt-8 pb-20 sm:pb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#EAE3D5]/55">
           <p>
             &copy; {new Date().getFullYear()} {RESTAURANT_INFO.name}.{' '}
             {t.footer.rightsReserved}
@@ -109,4 +110,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+});

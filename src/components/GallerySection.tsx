@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import {
@@ -13,35 +13,51 @@ import { ResilientImage } from './ResilientImage';
 
 type FilterKey = 'All' | GalleryItem['category'];
 
-export function GallerySection() {
+export const GallerySection = memo(function GallerySection() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<FilterKey>('All');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const filterButtons: Array<{ key: FilterKey; label: string }> = [
-    { key: 'All', label: t.gallery.filters.all },
-    { key: 'Spaces & Ambience', label: t.gallery.filters.spaces },
-    { key: 'Culinary Plates', label: t.gallery.filters.culinary },
-    { key: 'Beverages & Sweets', label: t.gallery.filters.beverages },
-  ];
+  const filterButtons = useMemo<Array<{ key: FilterKey; label: string }>>(
+    () => [
+      { key: 'All', label: t.gallery.filters.all },
+      { key: 'Spaces & Ambience', label: t.gallery.filters.spaces },
+      { key: 'Culinary Plates', label: t.gallery.filters.culinary },
+      { key: 'Beverages & Sweets', label: t.gallery.filters.beverages },
+    ],
+    [t.gallery.filters]
+  );
 
-  const getCategoryLabel = (cat: GalleryItem['category']) => {
-    if (cat === 'Spaces & Ambience') return t.gallery.filters.spaces;
-    if (cat === 'Culinary Plates') return t.gallery.filters.culinary;
-    return t.gallery.filters.beverages;
-  };
+  const getCategoryLabel = useCallback(
+    (cat: GalleryItem['category']) => {
+      if (cat === 'Spaces & Ambience') return t.gallery.filters.spaces;
+      if (cat === 'Culinary Plates') return t.gallery.filters.culinary;
+      return t.gallery.filters.beverages;
+    },
+    [t.gallery.filters]
+  );
 
-  const visibleWide =
-    filter === 'All'
-      ? GALLERY_WIDE_ITEMS
-      : GALLERY_WIDE_ITEMS.filter((item) => item.category === filter);
+  const visibleWide = useMemo(
+    () =>
+      filter === 'All'
+        ? GALLERY_WIDE_ITEMS
+        : GALLERY_WIDE_ITEMS.filter((item) => item.category === filter),
+    [filter]
+  );
 
-  const visibleSquare =
-    filter === 'All'
-      ? GALLERY_SQUARE_ITEMS
-      : GALLERY_SQUARE_ITEMS.filter((item) => item.category === filter);
+  const visibleSquare = useMemo(
+    () =>
+      filter === 'All'
+        ? GALLERY_SQUARE_ITEMS
+        : GALLERY_SQUARE_ITEMS.filter((item) => item.category === filter),
+    [filter]
+  );
 
-  const visibleCombined = [...visibleWide, ...visibleSquare];
+  const visibleCombined = useMemo(
+    () => [...visibleWide, ...visibleSquare],
+    [visibleWide, visibleSquare]
+  );
+
   const selectedIndex =
     selectedId !== null
       ? visibleCombined.findIndex((item) => item.id === selectedId)
@@ -53,8 +69,9 @@ export function GallerySection() {
     : null;
 
   useEffect(() => {
+    if (selectedIndex < 0) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (selectedIndex < 0) return;
       if (e.key === 'Escape') {
         setSelectedId(null);
       } else if (e.key === 'ArrowRight') {
@@ -106,7 +123,7 @@ export function GallerySection() {
                     setFilter(cat.key);
                     setSelectedId(null);
                   }}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D241C] ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D241C] ${
                     isSelected
                       ? 'bg-[#0D241C] text-[#F5F1E8]'
                       : 'text-[#131816]/75 hover:text-[#0D241C]'
@@ -134,14 +151,24 @@ export function GallerySection() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
               {visibleWide.map((item, idx) => {
                 const loc = t.gallery.items[item.id] || item;
-                const spanClass =
-                  idx === 0 && visibleWide.length >= 3
-                    ? 'md:col-span-8 md:aspect-[16/9]'
-                    : idx === 1 && visibleWide.length >= 3
-                    ? 'md:col-span-4 md:aspect-auto'
-                    : visibleWide.length === 1
-                    ? 'md:col-span-12 aspect-[16/9]'
-                    : 'md:col-span-4 aspect-[16/10]';
+                let spanClass = 'md:col-span-4 aspect-[16/10]';
+                if (visibleWide.length === 1) {
+                  spanClass = 'md:col-span-12 aspect-[16/9]';
+                } else if (visibleWide.length === 4) {
+                  spanClass =
+                    idx === 0
+                      ? 'md:col-span-8 md:aspect-[16/9]'
+                      : idx === 1
+                      ? 'md:col-span-4 md:aspect-auto'
+                      : 'md:col-span-6 aspect-[16/10]';
+                } else if (visibleWide.length >= 3) {
+                  spanClass =
+                    idx === 0
+                      ? 'md:col-span-8 md:aspect-[16/9]'
+                      : idx === 1
+                      ? 'md:col-span-4 md:aspect-auto'
+                      : 'md:col-span-4 aspect-[16/10]';
+                }
 
                 return (
                   <Reveal3D key={item.id} delay={idx * 0.05} className={spanClass}>
@@ -150,11 +177,13 @@ export function GallerySection() {
                         type="button"
                         onClick={() => setSelectedId(item.id)}
                         aria-label={loc.title}
-                        className="group relative w-full h-full min-h-[230px] overflow-hidden rounded-sm border border-[#9A7B4F]/25 bg-[#0D241C] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D241C]"
+                        className="group relative w-full h-full min-h-[220px] overflow-hidden rounded-sm border border-[#9A7B4F]/25 bg-[#0D241C] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D241C]"
                       >
                         <ResilientImage
                           src={item.image}
                           alt={loc.caption}
+                          width={1672}
+                          height={941}
                           fallbackTitle={loc.title}
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -163,7 +192,7 @@ export function GallerySection() {
                           className="absolute inset-0 bg-gradient-to-t from-[#0B0E0D]/85 via-[#0B0E0D]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300"
                         />
 
-                        <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#0B0E0D]/65 backdrop-blur-sm border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#0B0E0D]/80 border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                           <Expand className="w-4 h-4" />
                         </div>
 
@@ -196,7 +225,7 @@ export function GallerySection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4">
               {visibleSquare.map((item, idx) => {
                 const loc = t.gallery.items[item.id] || item;
                 return (
@@ -211,6 +240,8 @@ export function GallerySection() {
                         <ResilientImage
                           src={item.image}
                           alt={loc.caption}
+                          width={200}
+                          height={200}
                           fallbackTitle={loc.title}
                           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         />
@@ -227,7 +258,7 @@ export function GallerySection() {
                           <p className="text-[10px] uppercase tracking-wider text-[#DFC592] truncate">
                             {getCategoryLabel(item.category)}
                           </p>
-                          <h3 className="font-display text-base sm:text-lg text-[#F5F1E8] leading-tight mt-0.5 line-clamp-2">
+                          <h3 className="font-display text-sm sm:text-base md:text-lg text-[#F5F1E8] leading-tight mt-0.5 line-clamp-2">
                             {loc.title}
                           </h3>
                         </div>
@@ -252,7 +283,7 @@ export function GallerySection() {
             role="dialog"
             aria-modal="true"
             aria-label={activeLocalized.title}
-            className="fixed inset-0 z-50 bg-[#0B0E0D]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#0B0E0D]/96 flex items-center justify-center p-4 sm:p-8"
             onClick={() => setSelectedId(null)}
           >
             <div
@@ -263,13 +294,13 @@ export function GallerySection() {
               }`}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between text-[#F5F1E8]">
-                <div>
+              <div className="flex items-center justify-between gap-4 text-[#F5F1E8]">
+                <div className="min-w-0">
                   <span className="text-xs uppercase tracking-widest text-[#C9A96E]">
                     {getCategoryLabel(activeItem.category)} · {selectedIndex + 1}{' '}
                     / {visibleCombined.length}
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl mt-0.5">
+                  <h3 className="font-display text-2xl sm:text-3xl mt-0.5 truncate">
                     {activeLocalized.title}
                   </h3>
                 </div>
@@ -287,18 +318,20 @@ export function GallerySection() {
                 className={`relative w-full overflow-hidden rounded-sm border border-[#C9A96E]/25 bg-[#131816] flex items-center justify-center ${
                   activeItem.resolutionType === 'wide'
                     ? 'aspect-[16/9]'
-                    : 'py-8 px-6'
+                    : 'py-6 sm:py-8 px-4 sm:px-6'
                 }`}
               >
                 <ResilientImage
                   src={activeItem.image}
                   alt={activeLocalized.caption}
+                  width={activeItem.resolutionType === 'wide' ? 1672 : 200}
+                  height={activeItem.resolutionType === 'wide' ? 941 : 200}
                   loading="eager"
                   fallbackTitle={activeLocalized.title}
                   className={
                     activeItem.resolutionType === 'wide'
                       ? 'w-full h-full object-cover'
-                      : 'w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-sm border border-[#C9A96E]/30 shadow-2xl'
+                      : 'w-56 h-56 sm:w-72 sm:h-72 object-cover rounded-sm border border-[#C9A96E]/30 shadow-lg'
                   }
                 />
 
@@ -313,7 +346,7 @@ export function GallerySection() {
                         setSelectedId(visibleCombined[prev].id);
                       }}
                       aria-label={t.gallery.prevImageAria}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B0E0D]/80 border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8] hover:bg-[#0D241C] transition-colors"
+                      className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B0E0D]/80 border border-[#C9A96E]/40 items-center justify-center text-[#F5F1E8] hover:bg-[#0D241C] transition-colors"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -325,7 +358,7 @@ export function GallerySection() {
                         setSelectedId(visibleCombined[next].id);
                       }}
                       aria-label={t.gallery.nextImageAria}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B0E0D]/80 border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8] hover:bg-[#0D241C] transition-colors"
+                      className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B0E0D]/80 border border-[#C9A96E]/40 items-center justify-center text-[#F5F1E8] hover:bg-[#0D241C] transition-colors"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -333,13 +366,45 @@ export function GallerySection() {
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-[#EAE3D5]/80">
-                {activeLocalized.caption}
-              </p>
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[#EAE3D5]/80">
+                  {activeLocalized.caption}
+                </p>
+
+                {visibleCombined.length > 1 && (
+                  <div className="flex sm:hidden items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prev =
+                          (selectedIndex - 1 + visibleCombined.length) %
+                          visibleCombined.length;
+                        setSelectedId(visibleCombined[prev].id);
+                      }}
+                      aria-label={t.gallery.prevImageAria}
+                      className="w-10 h-10 rounded-sm bg-[#131816] border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8]"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next =
+                          (selectedIndex + 1) % visibleCombined.length;
+                        setSelectedId(visibleCombined[next].id);
+                      }}
+                      aria-label={t.gallery.nextImageAria}
+                      className="w-10 h-10 rounded-sm bg-[#131816] border border-[#C9A96E]/40 flex items-center justify-center text-[#F5F1E8]"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </section>
   );
-}
+});

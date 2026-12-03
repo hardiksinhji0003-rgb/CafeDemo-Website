@@ -1,12 +1,59 @@
-import React, { useRef } from 'react';
+import React, { memo, useRef, useSyncExternalStore } from 'react';
 import {
   motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from 'motion/react';
+
+const HOVER_MEDIA_QUERY = '(hover: hover) and (pointer: fine)';
+
+function subscribeHoverMedia(callback: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return () => {};
+  }
+  const mq = window.matchMedia(HOVER_MEDIA_QUERY);
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getHoverMediaSnapshot(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia(HOVER_MEDIA_QUERY).matches;
+}
+
+export function useSupportsHoverTilt(): boolean {
+  return useSyncExternalStore(
+    subscribeHoverMedia,
+    getHoverMediaSnapshot,
+    () => false
+  );
+}
+
+const DESKTOP_MEDIA_QUERY = '(min-width: 768px)';
+
+function subscribeDesktopMedia(callback: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return () => {};
+  }
+  const mq = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getDesktopMediaSnapshot(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+export function useIsDesktop(): boolean {
+  return useSyncExternalStore(
+    subscribeDesktopMedia,
+    getDesktopMediaSnapshot,
+    () => false
+  );
+}
 
 interface Reveal3DProps {
   children: React.ReactNode;
@@ -15,11 +62,11 @@ interface Reveal3DProps {
   yOffset?: number;
 }
 
-export function Reveal3D({
+export const Reveal3D = memo(function Reveal3D({
   children,
   className = '',
   delay = 0,
-  yOffset = 28,
+  yOffset = 20,
 }: Reveal3DProps) {
   const prefersReduced = useReducedMotion();
 
@@ -29,21 +76,20 @@ export function Reveal3D({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, rotateX: 6, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.72,
-        delay,
+        duration: 0.48,
+        delay: Math.min(delay, 0.2),
         ease: [0.16, 1, 0.3, 1],
       }}
-      style={{ transformPerspective: 1100, transformOrigin: '50% 100%' }}
       className={className}
     >
       {children}
     </motion.div>
   );
-}
+});
 
 interface TiltCard3DProps {
   children: React.ReactNode;
@@ -51,29 +97,35 @@ interface TiltCard3DProps {
   maxTilt?: number;
 }
 
-export function TiltCard3D({
+const TiltCardInteractive = memo(function TiltCardInteractive({
   children,
   className = '',
   maxTilt = 4.5,
 }: TiltCard3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  const rectRef = useRef<DOMRect | null>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [maxTilt, -maxTilt]), {
-    stiffness: 220,
-    damping: 24,
+    stiffness: 240,
+    damping: 26,
   });
   const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-maxTilt, maxTilt]), {
-    stiffness: 220,
-    damping: 24,
+    stiffness: 240,
+    damping: 26,
   });
 
+  const handleMouseEnter = () => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  };
+
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    const rect = rectRef.current;
+    if (!rect || rect.width === 0 || rect.height === 0) return;
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
     x.set(px);
@@ -81,6 +133,7 @@ export function TiltCard3D({
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
     x.set(0);
     y.set(0);
   };
@@ -89,56 +142,39 @@ export function TiltCard3D({
     <div className="perspective-stage h-full">
       <motion.div
         ref={cardRef}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={
-          prefersReduced
-            ? undefined
-            : {
-                rotateX,
-                rotateY,
-                transformStyle: 'preserve-3d',
-              }
-        }
-        whileHover={prefersReduced ? undefined : { y: -4 }}
-        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`h-full will-change-transform ${className}`}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        whileHover={{ y: -3 }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        className={`h-full ${className}`}
       >
         {children}
       </motion.div>
     </div>
   );
-}
+});
 
-interface ParallaxLayerProps {
-  children: React.ReactNode;
-  className?: string;
-  speed?: number;
-}
-
-export function ParallaxLayer({
+export const TiltCard3D = memo(function TiltCard3D({
   children,
   className = '',
-  speed = 45,
-}: ParallaxLayerProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  maxTilt = 4.5,
+}: TiltCard3DProps) {
   const prefersReduced = useReducedMotion();
+  const supportsHover = useSupportsHoverTilt();
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [-speed, speed]);
+  if (prefersReduced || !supportsHover) {
+    return <div className={`h-full ${className}`}>{children}</div>;
+  }
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div
-        style={prefersReduced ? undefined : { y }}
-        className="w-full h-full will-change-transform"
-      >
-        {children}
-      </motion.div>
-    </div>
+    <TiltCardInteractive className={className} maxTilt={maxTilt}>
+      {children}
+    </TiltCardInteractive>
   );
-}
+});

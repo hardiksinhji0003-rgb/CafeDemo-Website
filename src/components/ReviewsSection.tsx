@@ -1,15 +1,24 @@
-import { useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal3D, TiltCard3D } from './Motion3D';
 
-export function ReviewsSection() {
+export const ReviewsSection = memo(function ReviewsSection() {
   const { t } = useLanguage();
   const sliderRef = useRef<HTMLDivElement>(null);
+  const syncRafRef = useRef<number>(0);
   const [activeSlide, setActiveSlide] = useState(0);
 
   const highlights = t.reviews.highlights;
+
+  useEffect(() => {
+    return () => {
+      if (syncRafRef.current !== 0) {
+        window.cancelAnimationFrame(syncRafRef.current);
+      }
+    };
+  }, []);
 
   const scrollByCard = (direction: 'prev' | 'next') => {
     const container = sliderRef.current;
@@ -30,13 +39,18 @@ export function ReviewsSection() {
   };
 
   const handleScrollSync = () => {
-    const container = sliderRef.current;
-    if (!container) return;
-    const cardWidth = container.firstElementChild
-      ? (container.firstElementChild as HTMLElement).offsetWidth + 20
-      : 360;
-    const index = Math.round(container.scrollLeft / cardWidth);
-    setActiveSlide(Math.max(0, Math.min(index, highlights.length - 1)));
+    if (syncRafRef.current !== 0) return;
+    syncRafRef.current = window.requestAnimationFrame(() => {
+      syncRafRef.current = 0;
+      const container = sliderRef.current;
+      if (!container) return;
+      const cardWidth = container.firstElementChild
+        ? (container.firstElementChild as HTMLElement).offsetWidth + 20
+        : 360;
+      const index = Math.round(container.scrollLeft / cardWidth);
+      const clamped = Math.max(0, Math.min(index, highlights.length - 1));
+      setActiveSlide((prev) => (prev === clamped ? prev : clamped));
+    });
   };
 
   return (
@@ -95,10 +109,10 @@ export function ReviewsSection() {
               href={RESTAURANT_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
             >
               <span>{t.reviews.viewProfileBtn}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -142,7 +156,7 @@ export function ReviewsSection() {
               className="snap-start shrink-0 w-[86%] sm:w-[62%] md:w-[46%] lg:w-[38%]"
             >
               <TiltCard3D maxTilt={4}>
-                <article className="h-full bg-[#0B0E0D]/75 border border-[#C9A96E]/25 hover:border-[#C9A96E]/55 rounded-sm p-7 flex flex-col justify-between transition-colors">
+                <article className="h-full bg-[#0B0E0D]/75 border border-[#C9A96E]/25 hover:border-[#C9A96E]/55 rounded-sm p-5 sm:p-7 flex flex-col justify-between transition-colors">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <span className="text-xs uppercase tracking-widest text-[#C9A96E]">
@@ -181,4 +195,4 @@ export function ReviewsSection() {
       </div>
     </section>
   );
-}
+});

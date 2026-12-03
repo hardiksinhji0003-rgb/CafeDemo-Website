@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { UtensilsCrossed } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -7,14 +7,33 @@ interface ResilientImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
-export function ResilientImage({
+function getModernVariants(src: string): { avif?: string; webp?: string } {
+  if (!/\.(png|jpe?g)$/i.test(src)) {
+    return {};
+  }
+  const base = src.replace(/\.(png|jpe?g)$/i, '');
+  return {
+    avif: `${base}.avif`,
+    webp: `${base}.webp`,
+  };
+}
+
+export const ResilientImage = memo(function ResilientImage({
   src,
   alt,
   className = '',
   fallbackTitle = 'Cafe Pride',
   loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
+  width,
+  height,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -36,14 +55,24 @@ export function ResilientImage({
     );
   }
 
+  const { avif, webp } = getModernVariants(src);
+
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <picture className="contents">
+      {avif && <source srcSet={avif} type="image/avif" />}
+      {webp && <source srcSet={webp} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={decoding}
+        fetchPriority={fetchPriority}
+        referrerPolicy="no-referrer"
+        onError={() => setHasError(true)}
+        className={className}
+      />
+    </picture>
   );
-}
+});

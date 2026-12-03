@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, ChevronDown, Globe, Menu, Phone, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageCode, SUPPORTED_LANGUAGES } from '../i18n/translations';
 
-export function Navbar() {
+const SECTION_IDS = ['home', 'about', 'menu', 'gallery', 'reviews', 'contact'] as const;
+
+export const Navbar = memo(function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -14,38 +16,70 @@ export function Navbar() {
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const navLinks = [
-    { label: t.nav.home, href: '#home' },
-    { label: t.nav.about, href: '#about' },
-    { label: t.nav.menu, href: '#menu' },
-    { label: t.nav.gallery, href: '#gallery' },
-    { label: t.nav.reviews, href: '#reviews' },
-    { label: t.nav.contact, href: '#contact' },
-  ];
+  const navLinks = useMemo(
+    () => [
+      { label: t.nav.home, href: '#home' },
+      { label: t.nav.about, href: '#about' },
+      { label: t.nav.menu, href: '#menu' },
+      { label: t.nav.gallery, href: '#gallery' },
+      { label: t.nav.reviews, href: '#reviews' },
+      { label: t.nav.contact, href: '#contact' },
+    ],
+    [t.nav]
+  );
 
   const currentLangOption =
     SUPPORTED_LANGUAGES.find((item) => item.code === lang) ||
     SUPPORTED_LANGUAGES[0];
 
   useEffect(() => {
-    const ids = ['home', 'about', 'menu', 'gallery', 'reviews', 'contact'];
+    let rafId = 0;
+    const syncScrolled = () => {
+      rafId = 0;
+      const isNowScrolled = window.scrollY > 36;
+      setScrolled((prev) => (prev === isNowScrolled ? prev : isNowScrolled));
+    };
+
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-
-      const sections = ids.map((id) => document.getElementById(id));
-      const scrollMarker = window.scrollY + 140;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = sections[i];
-        if (el && el.offsetTop <= scrollMarker) {
-          setActiveId(ids[i]);
-          break;
-        }
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(syncScrolled);
       }
     };
 
+    syncScrolled();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const visibleMap = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+          const id = SECTION_IDS[i];
+          if ((visibleMap.get(id) ?? 0) > 0) {
+            setActiveId(id);
+            break;
+          }
+        }
+      },
+      { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.15] }
+    );
+
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -84,26 +118,29 @@ export function Navbar() {
     };
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = useCallback((href: string) => {
     setMobileOpen(false);
     setLangMenuOpen(false);
     const target = document.getElementById(href.slice(1));
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
-  const handleSelectLanguage = (code: LanguageCode) => {
-    setLang(code);
-    setLangMenuOpen(false);
-  };
+  const handleSelectLanguage = useCallback(
+    (code: LanguageCode) => {
+      setLang(code);
+      setLangMenuOpen(false);
+    },
+    [setLang]
+  );
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#0B0E0D]/92 backdrop-blur-md border-b border-[#C9A96E]/20 py-3.5'
+            ? 'bg-[#0B0E0D]/95 backdrop-blur-sm border-b border-[#C9A96E]/20 py-3.5'
             : 'bg-gradient-to-b from-[#0B0E0D]/80 via-[#0B0E0D]/35 to-transparent py-4'
         }`}
       >
@@ -123,7 +160,7 @@ export function Navbar() {
           {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-6 xl:gap-7"
+            className="hidden lg:flex items-center gap-4 xl:gap-7"
           >
             {navLinks.map((item) => {
               const isActive = activeId === item.href.slice(1);
@@ -135,7 +172,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`relative py-1 text-sm font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] rounded-sm ${
+                  className={`relative py-1 text-[13px] xl:text-sm font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] rounded-sm ${
                     isActive
                       ? 'text-[#DFC592]'
                       : 'text-[#F5F1E8]/85 hover:text-[#F5F1E8]'
@@ -254,7 +291,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 lg:hidden bg-[#0B0E0D]/96 backdrop-blur-xl flex flex-col justify-between pt-24 pb-8 px-6 overflow-y-auto"
+            className="fixed inset-0 z-40 lg:hidden bg-[#0B0E0D]/98 flex flex-col justify-between pt-24 pb-8 px-6 overflow-y-auto"
           >
             <div>
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
@@ -333,4 +370,4 @@ export function Navbar() {
       </AnimatePresence>
     </>
   );
-}
+});
