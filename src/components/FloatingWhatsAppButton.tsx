@@ -1,12 +1,11 @@
 import { memo } from 'react';
+import { RESTAURANT_INFO } from '../data/restaurantData';
 import { useLanguage } from '../i18n/LanguageContext';
-
-const WHATSAPP_NUMBER = '919875274952';
 
 export const FloatingWhatsAppButton = memo(function FloatingWhatsAppButton() {
   const { t } = useLanguage();
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(
     t.whatsapp.greeting
   )}`;
 
@@ -18,7 +17,7 @@ export const FloatingWhatsAppButton = memo(function FloatingWhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={t.whatsapp.ariaLabel}
         title={t.whatsapp.hoverLabel}
-        className="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#0D241C] border border-[#C9A96E]/60 text-[#F5F1E8] shadow-md hover:bg-[#133529] hover:border-[#DFC592] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E0D]"
+        className="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#121216] border border-[#C9A45C]/65 text-[#F6F2EA] shadow-md hover:bg-[#18171C] hover:border-[#EA7D3A] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96827] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C]"
       >
         {/* Subtle outer pulse ring */}
         <span
@@ -36,7 +35,7 @@ export const FloatingWhatsAppButton = memo(function FloatingWhatsAppButton() {
         </svg>
 
         {/* Subtle desktop hover label */}
-        <span className="pointer-events-none hidden md:block absolute left-full ml-3 px-3 py-1.5 rounded-sm bg-[#0D241C] border border-[#C9A96E]/35 text-xs font-medium text-[#F5F1E8] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-md">
+        <span className="pointer-events-none hidden md:block absolute left-full ml-3 px-3 py-1.5 rounded-sm bg-[#121216] border border-[#C9A45C]/35 text-xs font-medium text-[#F6F2EA] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-md">
           {t.whatsapp.hoverLabel}
         </span>
       </a>

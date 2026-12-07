@@ -20,7 +20,7 @@ export const ScrollProgressBar = memo(function ScrollProgressBar() {
           scaleX: prefersReduced ? scrollYProgress : smoothProgress,
           transformOrigin: '0% 50%',
         }}
-        className="h-full w-full bg-gradient-to-r from-[#9A7B4F] via-[#C9A96E] to-[#DFC592] will-change-transform"
+        className="h-full w-full bg-gradient-to-r from-[#8A3D14] via-[#D96827] to-[#C9A45C] will-change-transform"
       />
     </div>
   );

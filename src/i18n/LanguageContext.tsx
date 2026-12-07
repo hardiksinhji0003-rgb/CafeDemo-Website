@@ -13,7 +13,7 @@ import {
   TranslationSchema,
 } from './translations';
 
-const STORAGE_KEY = 'cafe_pride_language';
+const STORAGE_KEY = 'black_birds_cafe_language';
 
 interface LanguageContextValue {
   lang: LanguageCode;

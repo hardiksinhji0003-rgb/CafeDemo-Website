@@ -1,5 +1,3 @@
-import { RESTAURANT_IMAGES, RESTAURANT_INFO } from '../data/restaurantData';
-
 export type LanguageCode = 'en' | 'gu' | 'hi';
 
 export interface LanguageOption {
@@ -29,14 +27,23 @@ export interface LocalizedMenuCategoryCopy {
   items: Record<string, LocalizedMenuItemCopy>;
 }
 
+export interface FaqItemCopy {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface TranslationSchema {
   documentTitle: string;
   nav: {
     home: string;
     about: string;
+    experience: string;
+    celebrations: string;
     menu: string;
     gallery: string;
     reviews: string;
+    faq: string;
     contact: string;
     reserveCta: string;
     languageLabel: string;
@@ -51,15 +58,15 @@ export interface TranslationSchema {
     headline: string;
     subhead: string;
     exploreMenu: string;
-    reserveTable: string;
+    contactUs: string;
     ratingLabel: string;
     reviewsSuffix: string;
-    signatureSpaceLabel: string;
-    signatureSpaceValue: string;
-    avgSpendLabel: string;
-    avgSpendValue: string;
-    eveningServiceLabel: string;
-    eveningServiceValue: string;
+    hoursLabel: string;
+    hoursValue: string;
+    servicesLabel: string;
+    servicesValue: string;
+    locationLabel: string;
+    locationValue: string;
     scrollAria: string;
   };
   about: {
@@ -69,34 +76,48 @@ export interface TranslationSchema {
     pillars: Array<{ index: string; title: string; detail: string }>;
     servicesHeading: string;
     services: string[];
-    conveniencesHeading: string;
-    conveniences: string[];
+    highlightsHeading: string;
+    highlights: string[];
     imageCaption: string;
-    priceValue: string;
+    hoursShort: string;
   };
-  rooftop: {
+  experience: {
     eyebrow: string;
     headline: string;
     description: string;
-    requestBtn: string;
+    bookBtn: string;
     viewLocationBtn: string;
     cardTitle: string;
-    terraceTag: string;
-    terraceTitle: string;
-    terraceDesc: string;
-    groupTitle: string;
-    groupDesc: string;
+    insetTag: string;
+    insetTitle: string;
+    insetDesc: string;
+    diningTitle: string;
+    diningDesc: string;
     hoursTitle: string;
     hoursDesc: string;
     cardFooterLeft: string;
+  };
+  celebrations: {
+    eyebrow: string;
+    headline: string;
+    description: string;
+    planBtn: string;
+    cards: Array<{
+      id: string;
+      index: string;
+      tag: string;
+      title: string;
+      description: string;
+      detail: string;
+    }>;
   };
   menu: {
     eyebrow: string;
     headline: string;
     noticeStrong: string;
     noticeBody: string;
-    avgSpendValue: string;
-    editableSlotsNote: string;
+    categoriesOverviewLabel: string;
+    slotsStatusNote: string;
     categories: Record<string, LocalizedMenuCategoryCopy>;
   };
   gallery: {
@@ -106,9 +127,9 @@ export interface TranslationSchema {
     photographsSuffix: string;
     filters: {
       all: string;
-      spaces: string;
-      culinary: string;
-      beverages: string;
+      ambience: string;
+      food: string;
+      celebrations: string;
     };
     wideHeading: string;
     wideCountSuffix: string;
@@ -138,12 +159,18 @@ export interface TranslationSchema {
       verifiedDetail: string;
     }>;
   };
+  faq: {
+    eyebrow: string;
+    headline: string;
+    subhead: string;
+    items: FaqItemCopy[];
+  };
   reservation: {
     eyebrow: string;
     headline: string;
     description: string;
-    eveningTitle: string;
-    eveningSub: string;
+    hoursTitle: string;
+    hoursSub: string;
     deskTitle: string;
     demoLabel: string;
     demoNote: string;
@@ -153,7 +180,7 @@ export interface TranslationSchema {
     guestNameLabel: string;
     phoneLabel: string;
     dateTimeLabel: string;
-    partySizeLabel: string;
+    occasionLabel: string;
     specialRequestLabel: string;
     callBtnPrefix: string;
     whatsappBtn: string;
@@ -166,12 +193,12 @@ export interface TranslationSchema {
     phonePlaceholder: string;
     dateInputLabel: string;
     timeInputLabel: string;
-    guestsInputLabel: string;
+    occasionInputLabel: string;
     requestInputLabel: string;
     requestPlaceholder: string;
     submitBtn: string;
     footerHint: string;
-    guestOptions: string[];
+    occasionOptions: string[];
     errors: {
       invalidName: string;
       invalidPhone: string;
@@ -184,8 +211,10 @@ export interface TranslationSchema {
     addressLabel: string;
     addressValue: string;
     phoneLabel: string;
-    closingLabel: string;
-    closingValue: string;
+    hoursLabel: string;
+    hoursValue: string;
+    servicesLabel: string;
+    servicesValue: string;
     callBtnPrefix: string;
     directionsBtn: string;
     whatsappBtn: string;
@@ -210,1031 +239,1158 @@ export interface TranslationSchema {
 export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
   en: {
     documentTitle:
-      'Cafe Pride — Fusion Restaurant & Rooftop Dining in Sargasan, Gandhinagar',
+      "Black Bird's Cafe — Cafe & Restaurant in Naroda, Ahmedabad",
     nav: {
       home: 'Home',
       about: 'About',
+      experience: 'Experience',
+      celebrations: 'Celebrations',
       menu: 'Menu',
       gallery: 'Gallery',
       reviews: 'Reviews',
+      faq: 'FAQ',
       contact: 'Contact',
-      reserveCta: 'Reserve a Table',
+      reserveCta: 'Book a Table',
       languageLabel: 'Language',
       openMenuAria: 'Open navigation menu',
       closeMenuAria: 'Close navigation menu',
       callLabel: 'Call',
     },
     hero: {
-      kickerCategory: 'Fusion Restaurant',
-      kickerLocation: 'Sargasan, Gandhinagar',
-      kickerHighlight: 'Rooftop Seating',
-      headline: 'An Elevated Dining Experience',
+      kickerCategory: 'Cafe & Restaurant',
+      kickerLocation: 'Naroda, Ahmedabad',
+      kickerHighlight: 'Dine-in & Takeaway',
+      headline: "Crafted Comfort & Bold Cafe Flavors",
       subhead:
-        'Discover the Art of Fusion Dining at Cafe Pride. Set above The Plutus in Sargasan with open-air rooftop seating, refined ambiance, and warm evening hospitality until 11:00 PM.',
-      exploreMenu: 'Explore Our Menu',
-      reserveTable: 'Reserve Your Table',
+        "Welcome to Black Bird's Cafe at Pearl Villa and Plaza, Near Shalby Hospital, Naroda. Enjoy freshly prepared pizzas, thick shakes, pasta, snacks, and memorable celebrations every day from 10:00 AM to 11:00 PM.",
+      exploreMenu: 'Explore Menu',
+      contactUs: 'Contact Us',
       ratingLabel: 'Google Rating',
       reviewsSuffix: 'Reviews',
-      signatureSpaceLabel: 'Signature Space',
-      signatureSpaceValue: 'Rooftop Seating',
-      avgSpendLabel: 'Average Dining Spend',
-      avgSpendValue: '₹600–₹800 per person',
-      eveningServiceLabel: 'Evening Service',
-      eveningServiceValue: 'Open until 11:00 PM',
-      scrollAria: 'Scroll to About Cafe Pride',
+      hoursLabel: 'Opening Hours',
+      hoursValue: 'Every day · 10:00 AM – 11:00 PM',
+      servicesLabel: 'Service Modes',
+      servicesValue: 'Dine-in & Takeaway',
+      locationLabel: 'Address',
+      locationValue: 'Pearl Villa & Plaza, Naroda',
+      scrollAria: "Scroll to About Black Bird's Cafe",
     },
     about: {
-      eyebrow: 'About Cafe Pride · Sargasan',
-      headline: "More Than Dining. It's an Experience.",
+      eyebrow: "About Black Bird's Cafe · Naroda",
+      headline: 'Where Great Food Meets Every Celebration.',
       description:
-        'Positioned at The Plutus, Sargasan, Gandhinagar above Pantaloons and Croma, Cafe Pride brings a refined modern fusion dining experience to the city. Every visit balances relaxed rooftop comfort with attentive service, welcoming both intimate evenings and lively group gatherings until 11:00 PM.',
+        "Located at 325, Pearl Villa and Plaza, Near Shalby Hospital in Naroda, Ahmedabad, Black Bird's Cafe blends warm cafe hospitality with a versatile multi-category kitchen. Open every day from 10:00 AM to 11:00 PM, we welcome casual coffee meetups, family dine-in evenings, quick takeaways, and joyful group celebrations.",
       pillars: [
         {
           index: '01',
-          title: 'Fusion Restaurant',
+          title: 'Cafe & Restaurant',
           detail:
-            'A contemporary culinary approach blending regional warmth with modern global dining sensibility.',
+            'Serving fresh pizzas, burgers, sandwiches, thick shakes, Maggi, pasta, frankies, Chinese fast food, coffee, and mocktails.',
         },
         {
           index: '02',
-          title: 'Rooftop Seating',
+          title: 'Dine-in & Takeaway',
           detail:
-            'Elevated open-air dining at The Plutus, designed for unhurried evenings under the Gandhinagar sky.',
+            'Relax at our Naroda cafe tables with attentive service or pick up your freshly prepared favorites on the go.',
         },
         {
           index: '03',
-          title: 'Group Dining & Family-Friendly',
+          title: 'Open Daily 10 AM – 11 PM',
           detail:
-            'Spacious table arrangements tailored equally for lively group celebrations and comfortable family meals good for kids.',
+            'Consistent every-day service from morning coffee cravings at 10:00 AM through late-evening dinners until 11:00 PM.',
         },
         {
           index: '04',
-          title: 'Comfortable Atmosphere',
+          title: 'Built for Celebrations',
           detail:
-            'Thoughtful hospitality supported by free parking, free street parking, and seamless NFC mobile payments.',
+            'A welcoming destination in Naroda for Birthday Parties, Anniversary Celebrations, and all types of celebrations.',
         },
       ],
-      servicesHeading: 'Dining & Order Services',
-      services: [
-        'Dine-in',
-        'Kerbside Pickup',
-        'Delivery',
-        'Takeaway',
-        'No-contact Delivery',
+      servicesHeading: 'Verified Services',
+      services: ['Dine-in', 'Takeaway'],
+      highlightsHeading: 'Occasions & Business Highlights',
+      highlights: [
+        'Birthday Parties',
+        'Anniversary Celebrations',
+        'All Types of Celebrations',
+        'Cafe & Restaurant · Naroda',
       ],
-      conveniencesHeading: 'Guest Conveniences',
-      conveniences: [
-        'Rooftop Seating',
-        'Group Dining',
-        'Good for Kids',
-        'Free Parking',
-        'Free Street Parking',
-        'NFC Mobile Payments',
-      ],
-      imageCaption: 'Cafe Pride Dining Hall · Sargasan',
-      priceValue: '₹600–₹800 per person',
+      imageCaption: "Black Bird's Cafe · Naroda, Ahmedabad",
+      hoursShort: '10:00 AM – 11:00 PM',
     },
-    rooftop: {
-      eyebrow: 'Special Highlight · Rooftop Seating',
-      headline: 'Your Perfect Spot Above the Ordinary.',
+    experience: {
+      eyebrow: 'The Cafe Experience · Pearl Villa & Plaza',
+      headline: 'Warm Ambience. Unhurried Evenings.',
       description:
-        "Elevated above Pantaloons and Croma at The Plutus in Sargasan, Cafe Pride's rooftop seating transforms everyday dining into an open-air evening ritual—crafted for relaxed conversations, group celebrations, and family dinners until 11:00 PM.",
-      requestBtn: 'Request Rooftop Table',
-      viewLocationBtn: 'View Location',
-      cardTitle: 'Rooftop Highlights',
-      terraceTag: 'Open-Air Terrace',
-      terraceTitle: 'Evening Seating at The Plutus',
-      terraceDesc:
-        'Warmly lit outdoor dining ambiance welcoming guests until 11:00 PM.',
-      groupTitle: 'Group & Family Seating',
-      groupDesc:
-        'Welcoming layout suitable for group dining and family evenings good for kids.',
-      hoursTitle: 'Evenings Until 11:00 PM',
-      hoursDesc:
-        'Dine-in rooftop service available through late evening, with free parking downstairs at The Plutus.',
-      cardFooterLeft: 'Cafe Pride · Rooftop Seating',
+        "From daytime thick shakes and coffee conversations to vibrant evening dinners with friends and family, Black Bird's Cafe offers a distinct black-and-amber atmosphere designed for comfort in the heart of Naroda.",
+      bookBtn: 'Book a Table or Party',
+      viewLocationBtn: 'View on Google Maps',
+      cardTitle: "Black Bird's Atmosphere",
+      insetTag: 'Naroda Destination',
+      insetTitle: 'Pearl Villa & Plaza',
+      insetDesc:
+        'Conveniently situated near Shalby Hospital for effortless everyday visits and group gatherings.',
+      diningTitle: 'Freshly Prepared Menu Variety',
+      diningDesc:
+        'Nine crowd-favorite food & beverage categories served hot for Dine-in and packed fresh for Takeaway.',
+      hoursTitle: 'Daily Opening Hours',
+      hoursDesc: 'Open every day from 10:00 AM to 11:00 PM.',
+      cardFooterLeft: '325, Pearl Villa and Plaza · Naroda',
+    },
+    celebrations: {
+      eyebrow: 'Special Celebrations · Signboard Highlights',
+      headline: 'Celebrate Every Milestone With Us',
+      description:
+        "Whether you are planning an intimate surprise or a lively group gathering in Naroda, Black Bird's Cafe hosts your special moments with warmth and custom hospitality.",
+      planBtn: 'Inquire for Celebration',
+      cards: [
+        {
+          id: 'birthday',
+          index: '01',
+          tag: 'Milestone Moments',
+          title: 'Birthday Parties',
+          description:
+            'Gather friends and family at Pearl Villa and Plaza for joyful birthday celebrations paired with pizzas, shakes, mocktails, and group favorites.',
+          detail: 'Dine-in Group Hosting · 10:00 AM – 11:00 PM',
+        },
+        {
+          id: 'anniversary',
+          index: '02',
+          tag: 'Memorable Evenings',
+          title: 'Anniversary Celebrations',
+          description:
+            'Celebrate another cherished year together over warm cafe lighting, handcrafted pasta, coffee, and attentive table hospitality.',
+          detail: 'Table Reservation Inquiry Available',
+        },
+        {
+          id: 'all-celebrations',
+          index: '03',
+          tag: 'Custom Gatherings',
+          title: 'All Types of Celebrations',
+          description:
+            'From college farewells and team treats to family get-togethers and festive meetups, every celebration finds a welcoming table here.',
+          detail: 'Naroda, Ahmedabad · +91 93166 76958',
+        },
+      ],
     },
     menu: {
-      eyebrow: 'Culinary Showcase · Editable Structure',
-      headline: 'Curated Fusion Menu Architecture',
-      noticeStrong: 'Menu Preview Template:',
+      eyebrow: "Food Categories & Menu · Black Bird's Cafe",
+      headline: 'Explore All Nine Cafe Categories',
+      noticeStrong: 'Authentic Menu Structure:',
       noticeBody:
-        "Featuring Cafe Pride's dish photography paired with editable title and price placeholders until final menu confirmation. Verified average spend:",
-      avgSpendValue: '₹600–₹800 per person',
-      editableSlotsNote: '4 Editable Slots · Dine-in & Takeaway',
+        "All 9 Black Bird's Cafe food & beverage categories are organized below. Exact dish titles and prices will be populated strictly from uploaded original menu photos without guessing or inventing entries.",
+      categoriesOverviewLabel: 'Quick Category Showcase',
+      slotsStatusNote: 'Ready for Uploaded Menu Photos',
       categories: {
-        starters: {
-          name: 'Small Plates & Starters',
-          subtitle: 'Category Layout · Editable Culinary Slots',
-          imageCaption: 'Cafe Pride Kitchen · Crispy Glazed Platter Showcase',
+        pizza: {
+          name: 'Pizza',
+          subtitle: 'Category 01 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Pizza Showcase",
           items: {
-            'starter-01': {
-              title: 'Starter Dish Slot 01 (Editable)',
+            'pizza-01': {
+              title: 'Pizza Menu Items (From Menu Photo)',
               description:
-                'Prepared placeholder for the grilled trio platter pictured here — insert confirmed dish name, marinade notes, and portion details.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                "Upload Black Bird's Cafe pizza menu image to display exact pizza names and verified prices here.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
             },
-            'starter-02': {
-              title: 'Starter Dish Slot 02 (Editable)',
+            'pizza-02': {
+              title: 'Classic & Special Pizzas (From Menu Photo)',
               description:
-                'Prepared placeholder for the wok-tossed crispy vegetable dish shown — replace with confirmed dish title and spice level.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'starter-03': {
-              title: 'Starter Dish Slot 03 (Editable)',
-              description:
-                'Prepared placeholder for the glazed cottage cheese appetizer shown — update with confirmed dish name and sauce description.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'starter-04': {
-              title: 'Starter Dish Slot 04 (Editable)',
-              description:
-                'Prepared placeholder for the Mediterranean-style mezze & dip pairing shown — customize with confirmed ingredients and pricing.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                'Ready to populate additional pizza options directly from your uploaded menu card.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
             },
           },
         },
-        mains: {
-          name: 'Fusion Mains & Platters',
-          subtitle: 'Category Layout · Editable Culinary Slots',
-          imageCaption: 'Cafe Pride Dining Hall · Main Course Table Service',
+        burgers: {
+          name: 'Burgers',
+          subtitle: 'Category 02 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Burgers Showcase",
           items: {
-            'main-01': {
-              title: 'Main Course Slot 01 (Editable)',
+            'burgers-01': {
+              title: 'Burger Menu Items (From Menu Photo)',
               description:
-                'Prepared placeholder for the gourmet penne pasta dish pictured — update with confirmed sauce style, toppings, and price.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                "Upload Black Bird's Cafe burger menu photo to display verified burger names and exact prices.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
             },
-            'main-02': {
-              title: 'Main Course Slot 02 (Editable)',
+            'burgers-02': {
+              title: 'Cafe Signature Burgers (From Menu Photo)',
               description:
-                'Prepared placeholder for the signature artisanal pizza shown — replace with confirmed crust size, toppings, and price.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'main-03': {
-              title: 'Main Course Slot 03 (Editable)',
-              description:
-                'Prepared placeholder for the classic cheese pizza pictured — customize with confirmed house name and price.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'main-04': {
-              title: 'Main Course Slot 04 (Editable)',
-              description:
-                'Prepared placeholder for the full sharing platter shown — ideal for group dining and rooftop gatherings.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                'Prepared to match your original burger section word-for-word once uploaded.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
             },
           },
         },
-        beverages: {
-          name: 'Beverages & Quick Bites',
-          subtitle: 'Category Layout · Editable Beverage & Bite Slots',
-          imageCaption: 'Cafe Pride Lounge · Evening Refreshments & Service',
+        sandwiches: {
+          name: 'Sandwiches',
+          subtitle: 'Category 03 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Sandwiches Showcase",
           items: {
-            'bev-01': {
-              title: 'Beverage Slot 01 (Editable)',
+            'sandwiches-01': {
+              title: 'Sandwich Menu Items (From Menu Photo)',
               description:
-                'Prepared placeholder for Cafe Pride’s signature layered mocktails shown — insert confirmed drink names and pricing.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                "Upload Black Bird's Cafe sandwich menu image to display exact grilled & club sandwich pricing.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
             },
-            'bev-02': {
-              title: 'Cafe Bite Slot 02 (Editable)',
+            'sandwiches-02': {
+              title: 'Club & Grilled Sandwiches (From Menu Photo)',
               description:
-                'Prepared placeholder for the artisan stuffed wrap and dip pictured — update with filling options and price.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'bev-03': {
-              title: 'Sharing Bite Slot 03 (Editable)',
-              description:
-                'Prepared placeholder for crisp flatbread strips & dip pairings shown — tailored for relaxed evening tables.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
-            },
-            'bev-04': {
-              title: 'Beverage Slot 04 (Editable)',
-              description:
-                'Prepared placeholder for specialty coffees, coolers, or mocktail pairings served until 11:00 PM.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                'Ready to list every sandwich item verbatim from your original cafe menu card.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
             },
           },
         },
-        desserts: {
-          name: 'Desserts & Finales',
-          subtitle: 'Category Layout · Editable Dessert Slots',
-          imageCaption: 'Cafe Pride Dining Hall · Evening Dessert Service',
+        'thick-shakes': {
+          name: 'Thick Shakes',
+          subtitle: 'Category 04 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Thick Shakes Showcase",
           items: {
-            'des-01': {
-              title: 'Dessert Slot 01 (Editable)',
+            'shakes-01': {
+              title: 'Thick Shake Items (From Menu Photo)',
               description:
-                'Prepared placeholder for the pistachio-garnished dessert spheres shown on a speckled plate — add confirmed dessert name and price.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                "Upload Black Bird's Cafe shake menu photo to showcase verified flavors and pricing.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
             },
-            'des-02': {
-              title: 'Dessert Slot 02 (Editable)',
+            'shakes-02': {
+              title: 'Signature Thick Shakes (From Menu Photo)',
               description:
-                'Prepared placeholder for warm sweets and patisserie favorites suited for family and group dining.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                'Prepared for thick shake selections straight from your beverage menu.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
             },
-            'des-03': {
-              title: 'Dessert Slot 03 (Editable)',
+          },
+        },
+        maggi: {
+          name: 'Maggi',
+          subtitle: 'Category 05 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Maggi Showcase",
+          items: {
+            'maggi-01': {
+              title: 'Maggi Varieties (From Menu Photo)',
               description:
-                'Prepared placeholder for chilled desserts available for dine-in, takeaway, or delivery until 11:00 PM.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                "Upload Black Bird's Cafe Maggi section photo to populate exact varieties and verified prices.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
             },
-            'des-04': {
-              title: 'Dessert Slot 04 (Editable)',
+            'maggi-02': {
+              title: 'Special Cafe Maggi (From Menu Photo)',
               description:
-                'Prepared placeholder for celebratory table desserts and after-dinner pairings.',
-              priceLabel: '₹ — Editable',
-              note: 'Placeholder · Ready for Menu Update',
+                'Ready to list every Maggi entry accurately from your menu image.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
+            },
+          },
+        },
+        pasta: {
+          name: 'Pasta',
+          subtitle: 'Category 06 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Pasta Showcase",
+          items: {
+            'pasta-01': {
+              title: 'Pasta Menu Items (From Menu Photo)',
+              description:
+                "Upload Black Bird's Cafe pasta menu image to show exact pasta styles and verified pricing.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
+            },
+            'pasta-02': {
+              title: 'Saucy & Baked Pasta (From Menu Photo)',
+              description:
+                'Ready to mirror exact pasta names and prices from your uploaded menu.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
+            },
+          },
+        },
+        frankie: {
+          name: 'Frankie',
+          subtitle: 'Category 07 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Frankie Showcase",
+          items: {
+            'frankie-01': {
+              title: 'Frankie Menu Items (From Menu Photo)',
+              description:
+                "Upload Black Bird's Cafe frankie menu image to show exact roll flavors and prices.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
+            },
+            'frankie-02': {
+              title: 'Loaded Frankie Rolls (From Menu Photo)',
+              description:
+                'Ready to display verified frankie options directly from your menu photo.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
+            },
+          },
+        },
+        chinese: {
+          name: 'Chinese / Fast Food',
+          subtitle: 'Category 08 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Chinese & Fast Food Showcase",
+          items: {
+            'chinese-01': {
+              title: 'Chinese & Fast Food Items (From Menu Photo)',
+              description:
+                "Upload Black Bird's Cafe Chinese/Fast Food menu photo to display exact dishes and prices.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
+            },
+            'chinese-02': {
+              title: 'Indo-Chinese & Fast Food (From Menu Photo)',
+              description:
+                'Ready for noodles, starters, and fast-food entries directly from your menu card.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
+            },
+          },
+        },
+        'coffee-mocktails': {
+          name: 'Coffee & Mocktails',
+          subtitle: 'Category 09 · Verified Menu Photo Pending',
+          imageCaption: "Black Bird's Cafe · Coffee & Mocktails Showcase",
+          items: {
+            'coffee-01': {
+              title: 'Coffee & Mocktail Items (From Menu Photo)',
+              description:
+                "Upload Black Bird's Cafe coffee & mocktails menu photo to show verified drinks and pricing.",
+              priceLabel: '₹ — Menu Photo',
+              note: 'Zero Invented Prices',
+            },
+            'coffee-02': {
+              title: 'Hot Coffees & Cool Mocktails (From Menu Photo)',
+              description:
+                'Ready for coffee classics and refreshing mocktails from your uploaded menu.',
+              priceLabel: '₹ — Menu Photo',
+              note: 'Dine-in & Takeaway',
             },
           },
         },
       },
     },
     gallery: {
-      eyebrow: 'Cafe Pride Visual Gallery',
-      headline: 'Inside the Space & Kitchen',
+      eyebrow: "Visual Showcase · Black Bird's Cafe",
+      headline: 'Cafe Ambience, Food & Celebrations',
       subhead:
-        "Explore Cafe Pride's dining rooms, rooftop evening atmosphere, fusion culinary plates, and signature beverages at The Plutus, Sargasan.",
-      photographsSuffix: 'Photographs',
+        "Preview dedicated visual showcase frames for Black Bird's Cafe in Naroda. Click any frame to inspect it in fullscreen lightbox mode.",
+      photographsSuffix: 'Showcase Frames',
       filters: {
         all: 'All',
-        spaces: 'Spaces & Ambience',
-        culinary: 'Culinary Plates',
-        beverages: 'Beverages & Sweets',
+        ambience: 'Cafe & Ambience',
+        food: 'Food & Beverages',
+        celebrations: 'Celebrations',
       },
-      wideHeading: 'Featured Architectural & Culinary Views',
-      wideCountSuffix: 'Views',
-      squareHeading: 'Culinary Dishes, Mocktails & Table Highlights',
-      squareCountSuffix: 'Photos',
+      wideHeading: 'Featured Wide Frames',
+      wideCountSuffix: 'Frames',
+      squareHeading: 'Culinary & Celebration Grid',
+      squareCountSuffix: 'Frames',
       items: {
-        'gal-wide-1': {
-          title: 'Main Dining Room & Linear Ceiling',
-          caption:
-            'Cafe Pride · Warm architectural ceiling lighting and curved terracotta seating',
+        'bbc-wide-1': {
+          title: "Black Bird's Cafe Exterior & Signboard",
+          caption: "Black Bird's Cafe · 325, Pearl Villa and Plaza, Naroda, Ahmedabad",
         },
-        'gal-wide-2': {
-          title: 'Crispy Glazed Fusion Platter',
-          caption:
-            'Cafe Pride · Wok-glazed bites finished with sesame, scallions, and cherry tomatoes',
+        'bbc-wide-2': {
+          title: 'Signature Cafe Dining Hall',
+          caption: "Black Bird's Cafe · Welcoming indoor seating for friends and families",
         },
-        'gal-wide-3': {
-          title: 'Panoramic Evening Lounge',
-          caption:
-            'Cafe Pride · Open dining floor overlooking twilight windows at The Plutus',
+        'bbc-wide-3': {
+          title: 'Signature Food & Beverage Spread',
+          caption: "Black Bird's Cafe · Freshly prepared pizzas, shakes, pasta, and cafe bites",
         },
-        'gal-wide-4': {
-          title: 'Grand Hall & Wall Relief',
-          caption:
-            'Cafe Pride · Spacious group dining arrangement with sculpted feature wall',
+        'bbc-sq-1': {
+          title: 'Birthday Party Setup',
+          caption: "Black Bird's Cafe · Dedicated space for Birthday Parties in Naroda",
         },
-        'gal-wide-5': {
-          title: 'Brass-Trimmed Table Gallery',
-          caption:
-            'Cafe Pride · Crisp glassware, folded burgundy linens, and fresh floral vases',
+        'bbc-sq-2': {
+          title: 'Anniversary Celebration Decor',
+          caption: "Black Bird's Cafe · Intimate table decor for Anniversary Celebrations",
         },
-        'gal-sq-1': {
-          title: 'Rooftop Evening Florals',
-          caption:
-            'Cafe Pride · Open-air rooftop tables illuminated for evening dining',
+        'bbc-sq-3': {
+          title: 'Handcrafted Pizzas & Pasta',
+          caption: "Black Bird's Cafe · Served fresh from the kitchen every day",
         },
-        'gal-sq-2': {
-          title: 'Signature Layered Mocktails',
-          caption: 'Cafe Pride · Vibrant layered refreshments served chilled',
+        'bbc-sq-4': {
+          title: 'Burgers, Sandwiches & Frankie',
+          caption: "Black Bird's Cafe · Popular dine-in and takeaway cafe classics",
         },
-        'gal-sq-3': {
-          title: 'Tandoori Starter Trio',
-          caption:
-            'Cafe Pride · Three-style grilled appetizers with mint chutney',
+        'bbc-sq-5': {
+          title: 'Thick Shakes, Coffee & Mocktails',
+          caption: "Black Bird's Cafe · Chilled thick shakes and handcrafted refreshers",
         },
-        'gal-sq-4': {
-          title: 'Artisanal Penne Pasta',
-          caption:
-            'Cafe Pride · Herb-tossed penne with olives and cherry tomatoes',
-        },
-        'gal-sq-5': {
-          title: 'Gourmet Garden Pizza',
-          caption:
-            'Cafe Pride · Stone-baked vegetable and olive pizza on wooden board',
-        },
-        'gal-sq-6': {
-          title: 'Wok-Tossed Chili Greens',
-          caption:
-            'Cafe Pride · Crispy wok vegetables glazed with sesame and scallions',
-        },
-        'gal-sq-7': {
-          title: 'Glazed Paneer Presentation',
-          caption:
-            'Cafe Pride · Seared paneer medallions over spiced reduction',
-        },
-        'gal-sq-8': {
-          title: 'Mediterranean Sharing Platter',
-          caption:
-            'Cafe Pride · House dips, crisps, falafel bites, and herb salad',
-        },
-        'gal-sq-9': {
-          title: 'Pistachio Dessert Spheres',
-          caption:
-            'Cafe Pride · Rich chocolate-dusted spheres plated with pistachio',
-        },
-        'gal-sq-10': {
-          title: 'Stuffed Artisan Wrap',
-          caption:
-            'Cafe Pride · Folded warm wrap plated with creamy dipping sauce',
-        },
-        'gal-sq-11': {
-          title: 'Classic Cheese Board Pizza',
-          caption:
-            'Cafe Pride · Served hot on dark hardwood peel with table seasonings',
-        },
-        'gal-sq-12': {
-          title: 'Hummus & Herb Tabbouleh',
-          caption: 'Cafe Pride · Freshly plated mezze bowl detail',
-        },
-        'gal-sq-13': {
-          title: 'Crisp Lavash & Dips',
-          caption: 'Cafe Pride · Hand-cut lavash ribbons with trio dips',
-        },
-        'gal-sq-14': {
-          title: 'Intimate Four-Seat Table',
-          caption:
-            'Cafe Pride · Comfortable dining seating arranged for small groups',
-        },
-        'gal-sq-15': {
-          title: 'Hospitality Table Bouquet',
-          caption: 'Cafe Pride · Fresh floral welcome in the main dining hall',
+        'bbc-sq-6': {
+          title: 'Group & Family Celebrations',
+          caption: "Black Bird's Cafe · Hosting all types of celebrations until 11:00 PM",
         },
       },
-      closeLightboxAria: 'Close lightbox',
-      prevImageAria: 'Previous image',
-      nextImageAria: 'Next image',
+      closeLightboxAria: 'Close gallery preview',
+      prevImageAria: 'Previous frame',
+      nextImageAria: 'Next frame',
     },
     reviews: {
-      eyebrow: 'Verified Guest Standing',
-      headline: 'Recognized Across Sargasan & Gandhinagar',
+      eyebrow: 'Google Business Profile · Verified Rating',
+      headline: 'Rated 4.4 Stars by 479 Guests',
       description:
-        "Every highlight below reflects Cafe Pride's verified Google Business Profile standing and guest-loved dining features—never fabricated quotes. Read authentic guest feedback directly on Google Maps.",
-      ratingOutOf: '/ 5 Google Rating',
-      reviewsCountLabel: '114 Google Reviews',
-      viewProfileBtn: 'View Google Profile',
+        "Black Bird's Cafe holds a 4.4-star Google rating across 479 reviews, reflecting consistent guest appreciation in Naroda, Ahmedabad.",
+      ratingOutOf: '/ 5',
+      reviewsCountLabel: '479 Google Reviews',
+      viewProfileBtn: 'View on Google Maps',
       sliderLabel: 'Verified Profile Highlights',
-      prevAria: 'Previous highlight',
-      nextAria: 'Next highlight',
+      prevAria: 'Previous highlight card',
+      nextAria: 'Next highlight card',
       highlights: [
         {
-          id: 'hl-1',
+          id: 'bbc-rev-1',
           index: '01',
-          title: '4.7-Star Google Reputation',
-          category: 'Verified Google Business Profile',
+          title: '4.4-Star Google Rating',
+          category: 'Google Business Profile',
           summary:
-            'Rated 4.7 out of 5 stars across 114 Google reviews, reflecting consistent guest appreciation for Cafe Pride’s fusion kitchen and hospitality in Sargasan.',
-          verifiedDetail: '4.7 ★ Rating · 114 Google Reviews',
+            "Trusted by local diners across Naroda with an established 4.4-star average across 479 Google Business Profile reviews.",
+          verifiedDetail: '4.4 ★ Rating · 479 Google Reviews',
         },
         {
-          id: 'hl-2',
+          id: 'bbc-rev-2',
           index: '02',
-          title: 'Signature Rooftop Seating',
-          category: 'Dining Environment',
+          title: 'Birthday & Anniversary Venue',
+          category: 'Special Celebrations',
           summary:
-            'An open-air rooftop setting elevated above The Plutus, ideal for relaxed evening conversations and dining until 11:00 PM.',
-          verifiedDetail: 'Rooftop Seating · Open until 11:00 PM',
+            'Recognized in Naroda for hosting Birthday Parties, Anniversary Celebrations, and all types of milestone gatherings.',
+          verifiedDetail: 'Birthday Parties · Anniversaries',
         },
         {
-          id: 'hl-3',
+          id: 'bbc-rev-3',
           index: '03',
-          title: 'Built for Groups & Families',
-          category: 'Guest Experience',
+          title: 'Nine Food & Beverage Categories',
+          category: 'Cafe & Restaurant Menu',
           summary:
-            'Thoughtfully arranged for group dining celebrations and welcoming for guests of all ages with a family-friendly atmosphere.',
-          verifiedDetail: 'Group Dining · Good for Kids',
+            'Offering Pizza, Burgers, Sandwiches, Thick Shakes, Maggi, Pasta, Frankie, Chinese / Fast Food, and Coffee & Mocktails.',
+          verifiedDetail: 'Freshly Prepared · Dine-in & Takeaway',
         },
         {
-          id: 'hl-4',
+          id: 'bbc-rev-4',
           index: '04',
-          title: 'Accessible Luxury Value',
-          category: 'Pricing & Convenience',
+          title: 'Open Daily 10 AM – 11 PM',
+          category: 'Every-Day Reliability',
           summary:
-            'Modern fusion dining positioned comfortably at ₹600–₹800 per person, supported by free parking and seamless NFC mobile payments.',
-          verifiedDetail: '₹600–₹800 per person · Free Parking · NFC Payments',
+            'Consistent opening hours every single day from 10:00 AM to 11:00 PM for morning coffee through evening dinner.',
+          verifiedDetail: 'Every day · 10:00 AM – 11:00 PM',
         },
         {
-          id: 'hl-5',
+          id: 'bbc-rev-5',
           index: '05',
-          title: 'Five Flexible Service Modes',
-          category: 'Service Options',
+          title: 'Prime Naroda Location',
+          category: 'Pearl Villa & Plaza',
           summary:
-            'Enjoy full table service via Dine-in, or order conveniently through Kerbside Pickup, Takeaway, Delivery, and No-contact Delivery.',
-          verifiedDetail: 'Dine-in · Takeaway · Delivery · Kerbside Pickup',
+            'Easy-to-reach address at 325, Pearl Villa and Plaza, Near Shalby Hospital, Naroda, Ahmedabad 382350.',
+          verifiedDetail: 'Near Shalby Hospital · Naroda',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Frequently Asked Questions · Black Bird's Cafe",
+      headline: 'Helpful Information Before You Visit',
+      subhead:
+        'Verified answers regarding opening hours, dining services, celebration bookings, food categories, and location in Naroda.',
+      items: [
+        {
+          id: 'faq-hours',
+          question: "What are Black Bird's Cafe opening hours?",
+          answer:
+            "Black Bird's Cafe is open every day of the week from 10:00 AM to 11:00 PM.",
+        },
+        {
+          id: 'faq-services',
+          question: 'Which dining services are available?',
+          answer:
+            "We offer both Dine-in and Takeaway services for all food and beverage categories.",
+        },
+        {
+          id: 'faq-celebrations',
+          question: 'Can we book Birthday Parties or Anniversary Celebrations?',
+          answer:
+            'Yes. We host Birthday Parties, Anniversary Celebrations, and all types of celebrations. Call +91 93166 76958 or message us on WhatsApp to plan your gathering.',
+        },
+        {
+          id: 'faq-menu',
+          question: 'What food and drink categories are served?',
+          answer:
+            'Our cafe categories include Pizza, Burgers, Sandwiches, Thick Shakes, Maggi, Pasta, Frankie, Chinese / Fast Food, and Coffee & Mocktails.',
+        },
+        {
+          id: 'faq-location',
+          question: "Where is Black Bird's Cafe located in Ahmedabad?",
+          answer:
+            '325, Pearl Villa and Plaza, Near Shalby Hospital, Naroda, Ahmedabad, Gujarat 382350.',
         },
       ],
     },
     reservation: {
-      eyebrow: 'Table Inquiry · Demonstration Interface',
-      headline: 'Reserve Your Evening at Cafe Pride',
+      eyebrow: 'Table & Celebration Inquiry',
+      headline: 'Plan Your Visit or Celebration',
       description:
-        'Planning an intimate rooftop dinner, family outing, or group dining gathering in Sargasan? Prepare your table inquiry below or speak directly with our team at Cafe Pride.',
-      eveningTitle: 'Evening Dining Until 11:00 PM',
-      eveningSub: 'Rooftop Seating · Group Dining · Good for Kids',
-      deskTitle: 'Direct Reservations Desk',
-      demoLabel: 'Presentation Demo Notice:',
+        "Book a casual table or inquire about Birthday Parties, Anniversary Celebrations, and group gatherings at Black Bird's Cafe in Naroda.",
+      hoursTitle: 'Opening Hours',
+      hoursSub: 'Every day, 10:00 AM – 11:00 PM (Dine-in & Takeaway)',
+      deskTitle: 'Direct Cafe Desk',
+      demoLabel: 'Direct Confirmation:',
       demoNote:
-        'This online form demonstrates the interactive booking experience and is not connected to a live reservation backend. Please call 090332 46071 to finalize your booking directly.',
-      previewTag: 'Demo Submission Preview · Not Confirmed Online',
-      previewHeading: 'Please Call to Confirm Your Table',
+        "This inquiry preview helps prepare your booking summary. Click Call Now or Send via WhatsApp to confirm directly with Black Bird's Cafe.",
+      previewTag: 'Inquiry Summary Ready',
+      previewHeading: 'Send Your Request to Confirm',
       previewBody:
-        'This website is a presentation demonstration and is not linked to an automated booking system. No reservation has been confirmed yet—kindly contact Cafe Pride directly using the options below.',
+        'Send your prepared details directly via WhatsApp or call +91 93166 76958 for immediate confirmation.',
       guestNameLabel: 'Guest Name',
       phoneLabel: 'Phone Number',
-      dateTimeLabel: 'Date & Preferred Time',
-      partySizeLabel: 'Party Size',
+      dateTimeLabel: 'Preferred Date & Time',
+      occasionLabel: 'Occasion / Party Size',
       specialRequestLabel: 'Special Request',
       callBtnPrefix: 'Call',
       whatsappBtn: 'Send via WhatsApp',
-      modifyBtn: 'Modify Reservation Details',
-      formTitle: 'Table Request Details',
-      formTag: 'Rooftop & Indoor',
-      nameInputLabel: 'Customer Name',
-      namePlaceholder: 'Your full name',
-      phoneInputLabel: 'Phone Number',
-      phonePlaceholder: 'e.g. 98765 43210',
-      dateInputLabel: 'Date',
-      timeInputLabel: 'Preferred Time',
-      guestsInputLabel: 'Number of Guests',
-      requestInputLabel: 'Special Request (Optional)',
+      modifyBtn: 'Modify Inquiry Details',
+      formTitle: 'Book a Table or Event',
+      formTag: 'Naroda, Ahmedabad',
+      nameInputLabel: 'Full Name *',
+      namePlaceholder: 'Your name',
+      phoneInputLabel: 'Mobile Number *',
+      phonePlaceholder: '+91 93166 76958',
+      dateInputLabel: 'Date *',
+      timeInputLabel: 'Time',
+      occasionInputLabel: 'Occasion / Guests',
+      requestInputLabel: 'Celebration Notes or Takeaway Note (Optional)',
       requestPlaceholder:
-        'Rooftop seating preference, family table, or group dining occasion...',
-      submitBtn: 'Request a Reservation',
-      footerHint: 'Open until 11:00 PM · Free Parking',
-      guestOptions: [
-        '2 Guests',
-        '3 Guests',
-        '4 Guests',
-        '5 Guests',
-        '6 Guests',
-        '8+ Guests (Group Dining)',
+        'Birthday setup, anniversary table, cake timing, or takeaway preference...',
+      submitBtn: 'Prepare Inquiry',
+      footerHint: 'For instant response, call +91 93166 76958.',
+      occasionOptions: [
+        'Dine-in · 2 Guests',
+        'Dine-in · 4 Guests',
+        'Birthday Party Celebration',
+        'Anniversary Celebration',
+        'Group Gathering (6+ Guests)',
+        'Takeaway Order Inquiry',
       ],
       errors: {
-        invalidName: 'Please enter your full name.',
-        invalidPhone: 'Please enter a valid 10-digit phone number.',
-        invalidDate: 'Please choose a preferred dining date.',
+        invalidName: 'Please enter your name (at least 2 characters).',
+        invalidPhone: 'Please enter a valid 10-digit contact number.',
+        invalidDate: 'Please choose your preferred date.',
       },
     },
     contact: {
-      eyebrow: 'Visit & Connect',
-      headline: 'Find Cafe Pride in Sargasan',
-      addressLabel: 'Restaurant Address',
+      eyebrow: 'Location & Contact · Naroda',
+      headline: "Visit Black Bird's Cafe in Ahmedabad",
+      addressLabel: 'Address',
       addressValue:
-        'The Plutus, Opp. Ashka Hospital, Above Pantaloons and Croma, Sargasan, Gandhinagar, Gujarat 382419, India.',
-      phoneLabel: 'Phone',
-      closingLabel: 'Closing Time',
-      closingValue: 'Open until 11:00 PM',
-      callBtnPrefix: 'Call',
+        '325, Pearl Villa and Plaza, Near Shalby Hospital, Naroda, Ahmedabad, Gujarat 382350.',
+      phoneLabel: 'Phone & WhatsApp',
+      hoursLabel: 'Opening Hours',
+      hoursValue: 'Every day, 10:00 AM – 11:00 PM',
+      servicesLabel: 'Services',
+      servicesValue: 'Dine-in · Takeaway · Celebrations',
+      callBtnPrefix: 'Call Now',
       directionsBtn: 'Get Directions',
-      whatsappBtn: 'Contact on WhatsApp',
-      mapAmenities: 'Free Parking · Free Street Parking · NFC Mobile Payments',
+      whatsappBtn: 'WhatsApp Inquiry',
+      mapAmenities: 'Near Shalby Hospital · Pearl Villa & Plaza · Naroda',
       openMapsBtn: 'Open in Google Maps',
     },
     footer: {
       tagline:
-        'Fusion Restaurant featuring rooftop seating in Sargasan, Gandhinagar. Open until 11:00 PM.',
+        "Black Bird's Cafe — Cafe & Restaurant in Naroda, Ahmedabad serving Dine-in, Takeaway, Birthday Parties, and Anniversary Celebrations every day.",
       exploreHeading: 'Explore',
       locationHeading: 'Location & Contact',
       mapsBtn: 'Google Maps',
       rightsReserved: 'All rights reserved.',
-      cityLine: 'Sargasan, Gandhinagar · Gujarat 382419',
+      cityLine: 'Naroda, Ahmedabad · Open Daily 10:00 AM – 11:00 PM',
     },
     whatsapp: {
-      ariaLabel: 'Chat with Cafe Pride on WhatsApp',
-      hoverLabel: 'Chat on WhatsApp',
+      ariaLabel: "Chat with Black Bird's Cafe on WhatsApp",
+      hoverLabel: 'WhatsApp Inquiry',
       greeting:
-        'Hello Cafe Pride, I would like to inquire about table reservations and dining details.',
+        "Hello Black Bird's Cafe, I would like to inquire about a table, takeaway order, or celebration booking in Naroda.",
     },
   },
-
   gu: {
     documentTitle:
-      'Cafe Pride — સરગાસણ, ગાંધીનગરમાં ફ્યુઝન રેસ્ટોરન્ટ અને રૂફટોપ ડાઇનિંગ',
+      "Black Bird's Cafe — નરોડા, અમદાવાદમાં કેફે અને રેસ્ટોરન્ટ",
     nav: {
       home: 'હોમ',
       about: 'અમારા વિશે',
+      experience: 'અનુભવ',
+      celebrations: 'સેલિબ્રેશન',
       menu: 'મેનુ',
       gallery: 'ગેલેરી',
       reviews: 'રિવ્યૂઝ',
+      faq: 'પ્રશ્નો',
       contact: 'સંપર્ક',
       reserveCta: 'ટેબલ બુક કરો',
       languageLabel: 'ભાષા',
       openMenuAria: 'નેવિગેશન મેનુ ખોલો',
       closeMenuAria: 'નેવિગેશન મેનુ બંધ કરો',
-      callLabel: 'કૉલ કરો',
+      callLabel: 'કોલ કરો',
     },
     hero: {
-      kickerCategory: 'ફ્યુઝન રેસ્ટોરન્ટ',
-      kickerLocation: 'સરગાસણ, ગાંધીનગર',
-      kickerHighlight: 'રૂફટોપ સીટિંગ',
-      headline: 'એક ભવ્ય ડાઇનિંગ અનુભવ',
+      kickerCategory: 'કેફે અને રેસ્ટોરન્ટ',
+      kickerLocation: 'નરોડા, અમદાવાદ',
+      kickerHighlight: 'ડાઇન-ઇન અને ટેકઅવે',
+      headline: 'સ્વાદિષ્ટ કેફે ફૂડ અને યાદગાર પળો',
       subhead:
-        'Cafe Pride ખાતે ફ્યુઝન ડાઇનિંગની કલાનો અનુભવ કરો. સરગાસણના The Plutus ખાતે ઓપન-એર રૂફટોપ સીટિંગ, ઉત્કૃષ્ટ વાતાવરણ અને રાત્રે 11:00 PM સુધી ઉષ્માભરી આતિથ્ય સેવા સાથે.',
-      exploreMenu: 'અમારું મેનુ જુઓ',
-      reserveTable: 'તમારું ટેબલ બુક કરો',
+        "નરોડામાં શેલ્બી હોસ્પિટલ પાસે, પર્લ વિલા એન્ડ પ્લાઝા ખાતે Black Bird's Cafe માં આપનું સ્વાગત છે. દરરોજ સવારે 10:00 થી રાત્રે 11:00 વાગ્યા સુધી તાજા પિઝા, થિક શેક, પાસ્તા અને ખાસ ઉજવણીઓનો આનંદ માણો.",
+      exploreMenu: 'મેનુ જુઓ',
+      contactUs: 'સંપર્ક કરો',
       ratingLabel: 'Google રેટિંગ',
       reviewsSuffix: 'રિવ્યૂઝ',
-      signatureSpaceLabel: 'વિશેષ આકર્ષણ',
-      signatureSpaceValue: 'રૂફટોપ સીટિંગ',
-      avgSpendLabel: 'સરેરાશ ખર્ચ',
-      avgSpendValue: '₹600–₹800 પ્રતિ વ્યક્તિ',
-      eveningServiceLabel: 'સાંજની સેવા',
-      eveningServiceValue: 'રાત્રે 11:00 PM સુધી ખુલ્લું',
-      scrollAria: 'Cafe Pride વિશે વધુ વાંચવા નીચે જાઓ',
+      hoursLabel: 'ખુલવાનો સમય',
+      hoursValue: 'દરરોજ · 10:00 AM – 11:00 PM',
+      servicesLabel: 'સેવાઓ',
+      servicesValue: 'ડાઇન-ઇન અને ટેકઅવે',
+      locationLabel: 'સરનામું',
+      locationValue: 'પર્લ વિલા એન્ડ પ્લાઝા, નરોડા',
+      scrollAria: "Black Bird's Cafe વિશે વધુ જુઓ",
     },
     about: {
-      eyebrow: 'Cafe Pride વિશે · સરગાસણ',
-      headline: 'માત્ર ભોજન નહીં, એક યાદગાર અનુભવ.',
+      eyebrow: "Black Bird's Cafe વિશે · નરોડા",
+      headline: 'જ્યાં ઉત્તમ સ્વાદ અને દરેક ઉજવણી સાથે મળે છે.',
       description:
-        'સરગાસણ, ગાંધીનગરમાં The Plutus ખાતે Pantaloons અને Croma ની ઉપર આવેલું Cafe Pride શહેરમાં આધુનિક ફ્યુઝન ડાઇનિંગનો શ્રેષ્ઠ અનુભવ આપે છે. અહીંની દરેક મુલાકાત રૂફટોપ આરામ અને કાળજીપૂર્વકની સેવાનું સંતુલન રજૂ કરે છે—રાત્રે 11:00 PM સુધી પરિવાર અને મિત્રો સાથેના ખાસ અવસરો માટે આદર્શ.',
+        "અમદાવાદના નરોડામાં 325, પર્લ વિલા એન્ડ પ્લાઝા, શેલ્બી હોસ્પિટલ પાસે સ્થિત Black Bird's Cafe આરામદાયક વાતાવરણ અને 9 વિવિધ ફૂડ કેટેગરી સાથે આતિથ્ય પીરસે છે. દરરોજ સવારે 10:00 થી રાત્રે 11:00 સુધી પરિવાર, મિત્રો અને ઉજવણીઓ માટે આવકારદાયક સ્થળ.",
       pillars: [
         {
           index: '01',
-          title: 'ફ્યુઝન રેસ્ટોરન્ટ',
+          title: 'કેફે અને રેસ્ટોરન્ટ',
           detail:
-            'આધુનિક વૈશ્વિક સ્વાદ અને સ્થાનિક ઉષ્માના સંગમ સાથેની સમકાલીન રસોઈ શૈલી.',
+            'તાજા પિઝા, બર્ગર, સેન્ડવિચ, થિક શેક, મેગી, પાસ્તા, ફ્રેન્કી, ચાઇનીઝ ફાસ્ટ ફૂડ, કોફી અને મોકટેલ્સ.',
         },
         {
           index: '02',
-          title: 'રૂફટોપ સીટિંગ',
+          title: 'ડાઇન-ઇન અને ટેકઅવે',
           detail:
-            'The Plutus ના ઊંચાઈવાળા ઓપન-એર રૂફટોપ પર ગાંધીનગરની ખુલ્લી હવા નીચે શાંત સાંજનું ભોજન.',
+            'અમારા નરોડા કેફેમાં આરામથી બેસીને ભોજન માણો અથવા તાજું પેકિંગ ટેકઅવે દ્વારા સાથે લઈ જાઓ.',
         },
         {
           index: '03',
-          title: 'ગ્રુપ ડાઇનિંગ અને ફેમિલી-ફ્રેન્ડલી',
+          title: 'દરરોજ 10 AM – 11 PM',
           detail:
-            'મિત્રોના ગ્રુપ સેલિબ્રેશન અને બાળકો સહિતના પરિવાર માટે આરામદાયક વિશાળ બેઠક વ્યવસ્થા.',
+            'સવારની કોફીથી લઈને રાત્રિના ડિનર સુધી અઠવાડિયાના સાતેય દિવસ સતત સેવા.',
         },
         {
           index: '04',
-          title: 'આરામદાયક વાતાવરણ',
+          title: 'ઉજવણી માટે ખાસ સ્થળ',
           detail:
-            'ફ્રી પાર્કિંગ, ફ્રી સ્ટ્રીટ પાર્કિંગ અને ઝડપી NFC મોબાઇલ પેમેન્ટ સુવિધા સાથેની ઉમદા મહેમાનગતિ.',
+            'બર્થડે પાર્ટી, એનિવર્સરી સેલિબ્રેશન અને તમામ પ્રકારની ઉજવણીઓ માટે યોગ્ય વ્યવસ્થા.',
         },
       ],
-      servicesHeading: 'ડાઇનિંગ અને ઓર્ડર સેવાઓ',
-      services: [
-        'ડાઇન-ઇન',
-        'કર્બસાઇડ પિકઅપ',
-        'ડિલિવરી',
-        'ટેકઅવે',
-        'નો-કોન્ટેક્ટ ડિલિવરી',
+      servicesHeading: 'ઉપલબ્ધ સેવાઓ',
+      services: ['ડાઇન-ઇન', 'ટેકઅવે'],
+      highlightsHeading: 'ખાસ ઉજવણી અને સુવિધાઓ',
+      highlights: [
+        'બર્થડે પાર્ટીઝ',
+        'એનિવર્સરી સેલિબ્રેશન્સ',
+        'તમામ પ્રકારના સેલિબ્રેશન્સ',
+        'કેફે અને રેસ્ટોરન્ટ · નરોડા',
       ],
-      conveniencesHeading: 'મહેમાન સુવિધાઓ',
-      conveniences: [
-        'રૂફટોપ સીટિંગ',
-        'ગ્રુપ ડાઇનિંગ',
-        'બાળકો માટે અનુકૂળ',
-        'ફ્રી પાર્કિંગ',
-        'ફ્રી સ્ટ્રીટ પાર્કિંગ',
-        'NFC મોબાઇલ પેમેન્ટ્સ',
-      ],
-      imageCaption: 'Cafe Pride ડાઇનિંગ હૉલ · સરગાસણ',
-      priceValue: '₹600–₹800 પ્રતિ વ્યક્તિ',
+      imageCaption: "Black Bird's Cafe · નરોડા, અમદાવાદ",
+      hoursShort: '10:00 AM – 11:00 PM',
     },
-    rooftop: {
-      eyebrow: 'વિશેષ આકર્ષણ · રૂફટોપ સીટિંગ',
-      headline: 'સામાન્યથી ઉપર, તમારું પરફેક્ટ સ્થળ.',
+    experience: {
+      eyebrow: 'કેફે અનુભવ · પર્લ વિલા એન્ડ પ્લાઝા',
+      headline: 'આકર્ષક માહોલ. આરામદાયક સાંજ.',
       description:
-        'સરગાસણના The Plutus માં Pantaloons અને Croma ની ઉપર આવેલું Cafe Pride નું રૂફટોપ સીટિંગ રોજિંદા ભોજનને ખુલ્લા આકાશ નીચેની સુંદર સાંજમાં બદલી નાખે છે—રાત્રે 11:00 PM સુધી નિરાંતની વાતો, ગ્રુપ સેલિબ્રેશન અને ફેમિલી ડિનર માટે શ્રેષ્ઠ.',
-      requestBtn: 'રૂફટોપ ટેબલની વિનંતી કરો',
-      viewLocationBtn: 'સ્થાન જુઓ',
-      cardTitle: 'રૂફટોપ વિશેષતાઓ',
-      terraceTag: 'ઓપન-એર ટેરેસ',
-      terraceTitle: 'The Plutus ખાતે સાંજની બેઠક',
-      terraceDesc:
-        'રાત્રે 11:00 PM સુધી મહેમાનો માટે ગરમાગરમ રોશની સાથેનું આઉટડોર ડાઇનિંગ વાતાવરણ.',
-      groupTitle: 'ગ્રુપ અને ફેમિલી સીટિંગ',
-      groupDesc:
-        'ગ્રુપ ડાઇનિંગ અને બાળકો સાથેના પરિવારની સાંજ માટે અનુકૂળ અને સ્વાગતપૂર્ણ વ્યવસ્થા.',
-      hoursTitle: 'રાત્રે 11:00 PM સુધી ખુલ્લું',
-      hoursDesc:
-        'મોડી સાંજ સુધી રૂફટોપ ડાઇન-ઇન સેવા ઉપલબ્ધ, નીચે The Plutus ખાતે ફ્રી પાર્કિંગની સુવિધા સાથે.',
-      cardFooterLeft: 'Cafe Pride · રૂફટોપ સીટિંગ',
+        "મિત્રો સાથે કોફી અને થિક શેકની મુલાકાત હોય કે પરિવાર સાથે સાંજનું ભોજન, Black Bird's Cafe નરોડાના હૃદયમાં આધુનિક બ્લેક અને બર્ન્ટ ઓરેન્જ માહોલમાં શ્રેષ્ઠ અનુભવ આપે છે.",
+      bookBtn: 'ટેબલ કે પાર્ટી બુક કરો',
+      viewLocationBtn: 'Google Maps પર જુઓ',
+      cardTitle: "Black Bird's એમ્બિયન્સ",
+      insetTag: 'નરોડાનું પ્રિય સ્થળ',
+      insetTitle: 'પર્લ વિલા એન્ડ પ્લાઝા',
+      insetDesc:
+        'શેલ્બી હોસ્પિટલ નજીક સરળતાથી પહોંચી શકાય તેવું લોકેશન, મિત્રો અને પરિવાર માટે યોગ્ય.',
+      diningTitle: 'તાજું અને વિવિધતાસભર ફૂડ',
+      diningDesc:
+        'નવ લોકપ્રિય કેટેગરીમાં ડાઇન-ઇન અને ટેકઅવે માટે ગરમાગરમ વાનગીઓ.',
+      hoursTitle: 'દૈનિક સમય',
+      hoursDesc: 'દરરોજ સવારે 10:00 થી રાત્રે 11:00 વાગ્યા સુધી ખુલ્લું.',
+      cardFooterLeft: '325, પર્લ વિલા એન્ડ પ્લાઝા · નરોડા',
+    },
+    celebrations: {
+      eyebrow: 'સ્પેશિયલ સેલિબ્રેશન્સ · ખાસ ઉજવણી',
+      headline: 'તમારી દરેક ખાસ પળની ઉજવણી અમારી સાથે',
+      description:
+        "નરોડામાં મિત્રો સાથે સરપ્રાઇઝ પાર્ટી હોય કે પરિવારની ખાસ ઉજવણી, Black Bird's Cafe દરેક અવસરને યાદગાર બનાવે છે.",
+      planBtn: 'ઉજવણી માટે પૂછપરછ કરો',
+      cards: [
+        {
+          id: 'birthday',
+          index: '01',
+          tag: 'ખુશીની પળો',
+          title: 'બર્થડે પાર્ટીઝ',
+          description:
+            'પિઝા, થિક શેક, મોકટેલ્સ અને મનપસંદ વાનગીઓ સાથે પરિવાર અને મિત્રો સાથે યાદગાર બર્થડે પાર્ટીની ઉજવણી કરો.',
+          detail: 'ગ્રુપ ડાઇન-ઇન · 10:00 AM – 11:00 PM',
+        },
+        {
+          id: 'anniversary',
+          index: '02',
+          tag: 'યાદગાર સાંજ',
+          title: 'એનિવર્સરી સેલિબ્રેશન્સ',
+          description:
+            'પ્રેમભર્યા માહોલમાં પાસ્તા, કોફી અને સુંદર ટેબલ સજાવટ સાથે એનિવર્સરીની ખાસ સાંજ ઉજવો.',
+          detail: 'ટેબલ બુકિંગ પૂછપરછ ઉપલબ્ધ',
+        },
+        {
+          id: 'all-celebrations',
+          index: '03',
+          tag: 'દરેક પ્રસંગ',
+          title: 'તમામ પ્રકારના સેલિબ્રેશન્સ',
+          description:
+            'ફેરવેલ, ફેમિલી ગેટ-ટુગેધર કે ગ્રુપ મીટઅપ — દરેક પ્રસંગ માટે અમારું કેફે હંમેશા આવકારે છે.',
+          detail: 'નરોડા, અમદાવાદ · +91 93166 76958',
+        },
+      ],
     },
     menu: {
-      eyebrow: 'રસોઈ પ્રદર્શન · સંપાદનયોગ્ય માળખું',
-      headline: 'ક્યુરેટેડ ફ્યુઝન મેનુ વ્યવસ્થા',
-      noticeStrong: 'મેનુ પ્રિવ્યૂ ટેમ્પલેટ:',
+      eyebrow: "ફૂડ કેટેગરીઝ અને મેનુ · Black Bird's Cafe",
+      headline: 'અમારી નવ કેફે કેટેગરીઝ જુઓ',
+      noticeStrong: 'અસલ મેનુ માળખું:',
       noticeBody:
-        'અંતિમ મેનુની પુષ્ટિ થાય ત્યાં સુધી Cafe Pride ની વાનગીઓના ફોટોગ્રાફ્સ સાથે સંપાદનયોગ્ય નામ અને કિંમતના પ્લેસહોલ્ડર્સ દર્શાવેલ છે. સરેરાશ ખર્ચ:',
-      avgSpendValue: '₹600–₹800 પ્રતિ વ્યક્તિ',
-      editableSlotsNote: '4 સંપાદનયોગ્ય સ્લોટ · ડાઇન-ઇન અને ટેકઅવે',
+        "નીચે Black Bird's Cafe ની તમામ 9 કેટેગરી ગોઠવવામાં આવી છે. અસલ મેનુ ફોટો અપલોડ થયા બાદ તેના પરથી સાચા નામ અને ભાવ અહીં ઉમેરાશે (કોઈ અંદાજિત વાનગી કે ભાવ ઉમેર્યા નથી).",
+      categoriesOverviewLabel: 'ઝડપી કેટેગરી પસંદગી',
+      slotsStatusNote: 'અપલોડ કરેલ મેનુ ફોટો માટે તૈયાર',
       categories: {
-        starters: {
-          name: 'સ્મોલ પ્લેટ્સ અને સ્ટાર્ટર્સ',
-          subtitle: 'કેટેગરી લેઆઉટ · સંપાદનયોગ્ય વાનગી સ્લોટ્સ',
-          imageCaption: 'Cafe Pride કિચન · ક્રિસ્પી ગ્લેઝ્ડ પ્લેટર',
+        pizza: {
+          name: 'Pizza (પિઝા)',
+          subtitle: 'કેટેગરી 01 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · પિઝા વિભાગ",
           items: {
-            'starter-01': {
-              title: 'સ્ટાર્ટર વાનગી સ્લોટ 01 (સંપાદનયોગ્ય)',
+            'pizza-01': {
+              title: 'પિઝા મેનુ આઇટમ્સ (મેનુ ફોટોમાંથી)',
               description:
-                'અહીં દર્શાવેલ ગ્રિલ્ડ ટ્રાયો પ્લેટર માટેનો પ્લેસહોલ્ડર — અંતિમ વાનગીનું નામ, મસાલાની વિગત અને પોર્શન સાઇઝ ઉમેરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'અસલ પિઝા મેનુ ફોટો અપલોડ થતાં જ સાચા નામ અને ભાવ અહીં દર્શાવાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
             },
-            'starter-02': {
-              title: 'સ્ટાર્ટર વાનગી સ્લોટ 02 (સંપાદનયોગ્ય)',
+            'pizza-02': {
+              title: 'ક્લાસિક અને સ્પેશિયલ પિઝા',
               description:
-                'દર્શાવેલ ક્રિસ્પી વોક-ટોસ્ડ વેજિટેબલ વાનગી માટેનો પ્લેસહોલ્ડર — કન્ફર્મ નામ અને સ્વાદની વિગતથી બદલો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'starter-03': {
-              title: 'સ્ટાર્ટર વાનગી સ્લોટ 03 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ ગ્લેઝ્ડ પનીર એપેટાઇઝર માટેનો પ્લેસહોલ્ડર — પુષ્ટિ થયેલ વાનગીના નામ અને સોસની વિગત સાથે અપડેટ કરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'starter-04': {
-              title: 'સ્ટાર્ટર વાનગી સ્લોટ 04 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ મેડિટેરેનિયન શૈલીના મેઝે અને ડિપ કોમ્બિનેશન માટેનો પ્લેસહોલ્ડર — ઘટકો અને કિંમત ઉમેરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'તમારા મેનુ કાર્ડ મુજબ વધારાની પિઝા વાનગીઓ ઉમેરવા માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
             },
           },
         },
-        mains: {
-          name: 'ફ્યુઝન મેઇન્સ અને પ્લેટર્સ',
-          subtitle: 'કેટેગરી લેઆઉટ · સંપાદનયોગ્ય વાનગી સ્લોટ્સ',
-          imageCaption: 'Cafe Pride ડાઇનિંગ હૉલ · મેઇન કોર્સ ટેબલ સેવા',
+        burgers: {
+          name: 'Burgers (બર્ગર)',
+          subtitle: 'કેટેગરી 02 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · બર્ગર વિભાગ",
           items: {
-            'main-01': {
-              title: 'મેઇન કોર્સ સ્લોટ 01 (સંપાદનયોગ્ય)',
+            'burgers-01': {
+              title: 'બર્ગર મેનુ આઇટમ્સ (મેનુ ફોટોમાંથી)',
               description:
-                'દર્શાવેલ ગોર્મેટ પેને પાસ્તા વાનગી માટેનો પ્લેસહોલ્ડર — સોસ, ટોપિંગ્સ અને કિંમત સાથે અપડેટ કરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'બર્ગર મેનુ ફોટો અપલોડ થતાં જ સાચા બર્ગર નામ અને ભાવ અહીં દેખાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
             },
-            'main-02': {
-              title: 'મેઇન કોર્સ સ્લોટ 02 (સંપાદનયોગ્ય)',
+            'burgers-02': {
+              title: 'સિગ્નેચર બર્ગર સ્લોટ',
               description:
-                'દર્શાવેલ આર્ટિસનલ પિઝા માટેનો પ્લેસહોલ્ડર — ક્રસ્ટ સાઇઝ, ટોપિંગ્સ અને કિંમત ઉમેરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'main-03': {
-              title: 'મેઇન કોર્સ સ્લોટ 03 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ ક્લાસિક ચીઝ પિઝા માટેનો પ્લેસહોલ્ડર — રેસ્ટોરન્ટના સત્તાવાર નામ અને કિંમતથી કસ્ટમાઇઝ કરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'main-04': {
-              title: 'મેઇન કોર્સ સ્લોટ 04 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ શેરિંગ પ્લેટર માટેનો પ્લેસહોલ્ડર — ગ્રુપ ડાઇનિંગ અને રૂફટોપ મેળાવડા માટે ઉત્તમ.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'તમારા અસલ મેનુ કાર્ડ મુજબ બર્ગરની વિગતો દર્શાવવા તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
             },
           },
         },
-        beverages: {
-          name: 'બેવરેજિસ અને ક્વિક બાઇટ્સ',
-          subtitle: 'કેટેગરી લેઆઉટ · સંપાદનયોગ્ય પીણાં સ્લોટ્સ',
-          imageCaption: 'Cafe Pride લાઉન્જ · સાંજના રિફ્રેશમેન્ટ્સ અને સેવા',
+        sandwiches: {
+          name: 'Sandwiches (સેન્ડવિચ)',
+          subtitle: 'કેટેગરી 03 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · સેન્ડવિચ વિભાગ",
           items: {
-            'bev-01': {
-              title: 'બેવરેજ સ્લોટ 01 (સંપાદનયોગ્ય)',
+            'sandwiches-01': {
+              title: 'સેન્ડવિચ મેનુ આઇટમ્સ (મેનુ ફોટોમાંથી)',
               description:
-                'દર્શાવેલ Cafe Pride ના સિગ્નેચર લેયર્ડ મોકટેલ્સ માટેનો પ્લેસહોલ્ડર — પીણાંના નામ અને કિંમત ઉમેરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'મેનુ ફોટો અપલોડ કર્યા પછી ગ્રિલ્ડ અને ક્લબ સેન્ડવિચના ચોક્કસ ભાવ અહીં ઉમેરાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
             },
-            'bev-02': {
-              title: 'કાફે બાઇટ સ્લોટ 02 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ સ્ટફ્ડ રેપ અને ડિપ માટેનો પ્લેસહોલ્ડર — ફિલિંગ વિકલ્પો અને કિંમત સાથે અપડેટ કરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'bev-03': {
-              title: 'શેરિંગ બાઇટ સ્લોટ 03 (સંપાદનયોગ્ય)',
-              description:
-                'દર્શાવેલ ક્રિસ્પ લવાશ અને ડિપ જોડી માટેનો પ્લેસહોલ્ડર — સાંજના હળવા નાસ્તા માટે અનુકૂળ.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
-            },
-            'bev-04': {
-              title: 'બેવરેજ સ્લોટ 04 (સંપાદનયોગ્ય)',
-              description:
-                'રાત્રે 11:00 PM સુધી પીરસાતી સ્પેશિયાલિટી કોફી, કૂલર્સ અથવા મોકટેલ માટેનો પ્લેસહોલ્ડર.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+            'sandwiches-02': {
+              title: 'ગ્રિલ્ડ અને ક્લબ સેન્ડવિચ સ્લોટ',
+              description: 'અસલ મેનુ મુજબ સેન્ડવિચની વિગતો માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
             },
           },
         },
-        desserts: {
-          name: 'ડેઝર્ટ્સ અને મીઠાઈ',
-          subtitle: 'કેટેગરી લેઆઉટ · સંપાદનયોગ્ય ડેઝર્ટ સ્લોટ્સ',
-          imageCaption: 'Cafe Pride ડાઇનિંગ હૉલ · સાંજની ડેઝર્ટ સેવા',
+        'thick-shakes': {
+          name: 'Thick Shakes (થિક શેક)',
+          subtitle: 'કેટેગરી 04 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · થિક શેક વિભાગ",
           items: {
-            'des-01': {
-              title: 'ડેઝર્ટ સ્લોટ 01 (સંપાદનયોગ્ય)',
+            'shakes-01': {
+              title: 'થિક શેક આઇટમ્સ (મેનુ ફોટોમાંથી)',
               description:
-                'દર્શાવેલ પિસ્તા ગાર્નિશ કરેલ ડેઝર્ટ માટેનો પ્લેસહોલ્ડર — સત્તાવાર નામ અને કિંમત ઉમેરો.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'મેનુ ફોટો અપલોડ થયા બાદ તમામ થિક શેક ફ્લેવર્સ અને ભાવ અહીં ઉમેરાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
             },
-            'des-02': {
-              title: 'ડેઝર્ટ સ્લોટ 02 (સંપાદનયોગ્ય)',
-              description:
-                'પરિવાર અને ગ્રુપ ડાઇનિંગ માટે ગરમ મીઠાઈ અને પેટીસરી વિકલ્પો માટેનો પ્લેસહોલ્ડર.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+            'shakes-02': {
+              title: 'સ્પેશિયલ થિક શેક સ્લોટ',
+              description: 'તમારા બેવરેજ મેનુ મુજબ વિગતો ઉમેરવા તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
             },
-            'des-03': {
-              title: 'ડેઝર્ટ સ્લોટ 03 (સંપાદનયોગ્ય)',
+          },
+        },
+        maggi: {
+          name: 'Maggi (મેગી)',
+          subtitle: 'કેટેગરી 05 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · મેગી વિભાગ",
+          items: {
+            'maggi-01': {
+              title: 'મેગી વેરાયટી (મેનુ ફોટોમાંથી)',
               description:
-                'રાત્રે 11:00 PM સુધી ડાઇન-ઇન, ટેકઅવે અથવા ડિલિવરી માટે ઉપલબ્ધ ચિલ્ડ ડેઝર્ટ્સ માટેનો પ્લેસહોલ્ડર.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'મેગી મેનુ ફોટો અપલોડ કર્યા પછી અસલ નામ અને ભાવ અહીં દર્શાવાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
             },
-            'des-04': {
-              title: 'ડેઝર્ટ સ્લોટ 04 (સંપાદનયોગ્ય)',
+            'maggi-02': {
+              title: 'સ્પેશિયલ કેફે મેગી સ્લોટ',
+              description: 'મેનુ કાર્ડ મુજબની મેગી વાનગીઓ માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
+            },
+          },
+        },
+        pasta: {
+          name: 'Pasta (પાસ્તા)',
+          subtitle: 'કેટેગરી 06 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · પાસ્તા વિભાગ",
+          items: {
+            'pasta-01': {
+              title: 'પાસ્તા મેનુ આઇટમ્સ (મેનુ ફોટોમાંથી)',
               description:
-                'ખાસ પ્રસંગો માટે ટેબલ ડેઝર્ટ્સ અને ડિનર પછીના મીઠા વિકલ્પો માટેનો પ્લેસહોલ્ડર.',
-              priceLabel: '₹ — સંપાદનયોગ્ય',
-              note: 'પ્લેસહોલ્ડર · મેનુ અપડેટ માટે તૈયાર',
+                'પાસ્તા મેનુ ફોટો અપલોડ થતાં જ ચોક્કસ સોસ અને ભાવ અહીં ઉમેરાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
+            },
+            'pasta-02': {
+              title: 'બેક્ડ અને સોસી પાસ્તા સ્લોટ',
+              description: 'અસલ મેનુમાંથી પાસ્તાની વાનગીઓ માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
+            },
+          },
+        },
+        frankie: {
+          name: 'Frankie (ફ્રેન્કી)',
+          subtitle: 'કેટેગરી 07 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · ફ્રેન્કી વિભાગ",
+          items: {
+            'frankie-01': {
+              title: 'ફ્રેન્કી મેનુ આઇટમ્સ (મેનુ ફોટોમાંથી)',
+              description:
+                'ફ્રેન્કી મેનુ ફોટો અપલોડ થતાં જ અસલ ફ્રેન્કી અને ભાવ અહીં દેખાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
+            },
+            'frankie-02': {
+              title: 'લોડેડ ફ્રેન્કી રોલ્સ સ્લોટ',
+              description: 'મેનુ કાર્ડ મુજબ ફ્રેન્કીના પ્રકારો માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
+            },
+          },
+        },
+        chinese: {
+          name: 'Chinese / Fast Food',
+          subtitle: 'કેટેગરી 08 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · ચાઇનીઝ અને ફાસ્ટ ફૂડ",
+          items: {
+            'chinese-01': {
+              title: 'ચાઇનીઝ અને ફાસ્ટ ફૂડ (મેનુ ફોટોમાંથી)',
+              description:
+                'મેનુ ફોટો અપલોડ થયા બાદ ચાઇનીઝ અને ફાસ્ટ ફૂડના અસલ ભાવ અહીં ઉમેરાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
+            },
+            'chinese-02': {
+              title: 'નૂડલ્સ અને સ્ટાર્ટર્સ સ્લોટ',
+              description: 'તમારા મેનુ કાર્ડ મુજબ વિગતો દર્શાવવા તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
+            },
+          },
+        },
+        'coffee-mocktails': {
+          name: 'Coffee & Mocktails',
+          subtitle: 'કેટેગરી 09 · અસલ મેનુ ફોટો બાકી',
+          imageCaption: "Black Bird's Cafe · કોફી અને મોકટેલ્સ",
+          items: {
+            'coffee-01': {
+              title: 'કોફી અને મોકટેલ્સ (મેનુ ફોટોમાંથી)',
+              description:
+                'બેવરેજ મેનુ ફોટો અપલોડ થયા બાદ ચોક્કસ કોફી અને મોકટેલ ભાવ ઉમેરાશે.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ચોક્કસ મેનુ વિગત માટે',
+            },
+            'coffee-02': {
+              title: 'હોટ કોફી અને મોકટેલ સ્લોટ',
+              description: 'મેનુ કાર્ડ મુજબ પીણાંની યાદી માટે તૈયાર.',
+              priceLabel: '₹ — મેનુ ફોટો',
+              note: 'ડાઇન-ઇન અને ટેકઅવે',
             },
           },
         },
       },
     },
     gallery: {
-      eyebrow: 'Cafe Pride વિઝ્યુઅલ ગેલેરી',
-      headline: 'રેસ્ટોરન્ટ અને રસોડાની ઝલક',
+      eyebrow: "ફોટો ગેલેરી · Black Bird's Cafe",
+      headline: 'કેફે વાતાવરણ, ફૂડ અને સેલિબ્રેશન્સ',
       subhead:
-        'સરગાસણના The Plutus ખાતે Cafe Pride ના ડાઇનિંગ રૂમ, રૂફટોપ સાંજનું વાતાવરણ, ફ્યુઝન વાનગીઓ અને સિગ્નેચર પીણાંઓ જુઓ.',
-      photographsSuffix: 'તસવીરો',
+        "નરોડામાં Black Bird's Cafe ના અસલ ફોટોગ્રાફ્સ માટે તૈયાર શોકેસ. ફુલસ્ક્રીન વ્યૂ માટે કોઈપણ ફ્રેમ પર ક્લિક કરો.",
+      photographsSuffix: 'શોકેસ ફ્રેમ્સ',
       filters: {
-        all: 'બધું',
-        spaces: 'સ્થળ અને વાતાવરણ',
-        culinary: 'વાનગીઓ',
-        beverages: 'પીણાં અને મીઠાઈ',
+        all: 'બધા',
+        ambience: 'કેફે અને માહોલ',
+        food: 'ફૂડ અને પીણાં',
+        celebrations: 'સેલિબ્રેશન્સ',
       },
-      wideHeading: 'મુખ્ય આર્કિટેક્ચર અને રસોઈ દ્રશ્યો',
-      wideCountSuffix: 'દ્રશ્યો',
-      squareHeading: 'વાનગીઓ, મોકટેલ્સ અને ટેબલ હાઇલાઇટ્સ',
-      squareCountSuffix: 'તસવીરો',
+      wideHeading: 'મુખ્ય વાઇડ ફ્રેમ્સ',
+      wideCountSuffix: 'ફ્રેમ્સ',
+      squareHeading: 'ફૂડ અને સેલિબ્રેશન ગ્રિડ',
+      squareCountSuffix: 'ફ્રેમ્સ',
       items: {
-        'gal-wide-1': {
-          title: 'મુખ્ય ડાઇનિંગ રૂમ અને લાઇટિંગ',
-          caption: 'Cafe Pride · સુંદર સિલિંગ લાઇટિંગ અને આરામદાયક બેઠક વ્યવસ્થા',
+        'bbc-wide-1': {
+          title: "Black Bird's Cafe બહારનો ભાગ અને સાઇનબોર્ડ",
+          caption: "Black Bird's Cafe · 325, પર્લ વિલા એન્ડ પ્લાઝા, નરોડા, અમદાવાદ",
         },
-        'gal-wide-2': {
-          title: 'ક્રિસ્પી ગ્લેઝ્ડ ફ્યુઝન પ્લેટર',
-          caption: 'Cafe Pride · તલ, લીલી ડુંગળી અને ચેરી ટામેટાં સાથે સજાવેલ વાનગી',
+        'bbc-wide-2': {
+          title: 'સિગ્નેચર કેફે ડાઇનિંગ હોલ',
+          caption: "Black Bird's Cafe · મિત્રો અને પરિવાર માટે આરામદાયક બેઠક વ્યવસ્થા",
         },
-        'gal-wide-3': {
-          title: 'સાંજનો પેનોરેમિક લાઉન્જ',
-          caption: 'Cafe Pride · The Plutus ની બારીઓ પાસે સાંજનું ખુલ્લું ડાઇનિંગ',
+        'bbc-wide-3': {
+          title: 'ફૂડ અને બેવરેજ સ્પ્રેડ',
+          caption: "Black Bird's Cafe · તાજા પિઝા, શેક, પાસ્તા અને નાસ્તા",
         },
-        'gal-wide-4': {
-          title: 'ગ્રાન્ડ હૉલ અને વૉલ આર્ટ',
-          caption: 'Cafe Pride · ગ્રુપ ડાઇનિંગ માટે વિશાળ અને ભવ્ય વ્યવસ્થા',
+        'bbc-sq-1': {
+          title: 'બર્થડે પાર્ટી સેટઅપ',
+          caption: "Black Bird's Cafe · નરોડામાં બર્થડે પાર્ટીઝ માટે ખાસ જગ્યા",
         },
-        'gal-wide-5': {
-          title: 'બ્રાસ-ટ્રિમ્ડ ટેબલ સેટિંગ',
-          caption: 'Cafe Pride · સુંદર ગ્લાસવેર, બર્ગન્ડી નેપકિન્સ અને તાજા ફૂલો',
+        'bbc-sq-2': {
+          title: 'એનિવર્સરી સેલિબ્રેશન ડેકોર',
+          caption: "Black Bird's Cafe · એનિવર્સરી ઉજવણી માટે સુંદર ટેબલ વ્યવસ્થા",
         },
-        'gal-sq-1': {
-          title: 'રૂફટોપ સાંજની સજાવટ',
-          caption: 'Cafe Pride · સાંજના ભોજન માટે રોશન ઓપન-એર રૂફટોપ ટેબલ્સ',
+        'bbc-sq-3': {
+          title: 'હેન્ડક્રાફ્ટેડ પિઝા અને પાસ્તા',
+          caption: "Black Bird's Cafe · રસોડામાંથી દરરોજ તાજા પીરસવામાં આવે છે",
         },
-        'gal-sq-2': {
-          title: 'સિગ્નેચર લેયર્ડ મોકટેલ્સ',
-          caption: 'Cafe Pride · ઠંડા અને તાજગીભર્યા રંગીન મોકટેલ્સ',
+        'bbc-sq-4': {
+          title: 'બર્ગર, સેન્ડવિચ અને ફ્રેન્કી',
+          caption: "Black Bird's Cafe · ડાઇન-ઇન અને ટેકઅવે માટે લોકપ્રિય વિકલ્પો",
         },
-        'gal-sq-3': {
-          title: 'તંદૂરી સ્ટાર્ટર ટ્રાયો',
-          caption: 'Cafe Pride · લીલી ચટણી સાથે ત્રણ પ્રકારના ગ્રિલ્ડ સ્ટાર્ટર્સ',
+        'bbc-sq-5': {
+          title: 'થિક શેક, કોફી અને મોકટેલ્સ',
+          caption: "Black Bird's Cafe · ઠંડા થિક શેક અને તાજગીભર્યા મોકટેલ્સ",
         },
-        'gal-sq-4': {
-          title: 'આર્ટિસનલ પેને પાસ્તા',
-          caption: 'Cafe Pride · ઓલિવ્સ અને હર્બ્સ સાથે સ્વાદિષ્ટ પેને પાસ્તા',
-        },
-        'gal-sq-5': {
-          title: 'ગોર્મેટ ગાર્ડન પિઝા',
-          caption: 'Cafe Pride · લાકડાના બોર્ડ પર પીરસેલા શાકભાજી અને ઓલિવ પિઝા',
-        },
-        'gal-sq-6': {
-          title: 'વોક-ટોસ્ડ ચિલી ગ્રીન્સ',
-          caption: 'Cafe Pride · તલ અને સ્પ્રિંગ ઓનિયન સાથે ક્રિસ્પી વેજિટેબલ્સ',
-        },
-        'gal-sq-7': {
-          title: 'ગ્લેઝ્ડ પનીર પ્રેઝન્ટેશન',
-          caption: 'Cafe Pride · મસાલેદાર સોસ સાથે પનીરની ખાસ રજૂઆત',
-        },
-        'gal-sq-8': {
-          title: 'મેડિટેરેનિયન શેરિંગ પ્લેટર',
-          caption: 'Cafe Pride · હાઉસ ડિપ્સ, ક્રિસ્પ્સ અને હર્બ સલાડ સાથેનું પ્લેટર',
-        },
-        'gal-sq-9': {
-          title: 'પિસ્તા ડેઝર્ટ સ્ફિયર્સ',
-          caption: 'Cafe Pride · પિસ્તા અને ચોકલેટથી સજાવેલ મીઠાઈ',
-        },
-        'gal-sq-10': {
-          title: 'સ્ટફ્ડ આર્ટિસન રેપ',
-          caption: 'Cafe Pride · ક્રીમી ડિપિંગ સોસ સાથે ગરમાગરમ રેપ',
-        },
-        'gal-sq-11': {
-          title: 'ક્લાસિક ચીઝ બોર્ડ પિઝા',
-          caption: 'Cafe Pride · ડાર્ક હાર્ડવુડ બોર્ડ પર ગરમાગરમ પિઝા',
-        },
-        'gal-sq-12': {
-          title: 'હમસ અને હર્બ તબૂલે',
-          caption: 'Cafe Pride · તાજું તૈયાર કરેલ મેઝે બાઉલ',
-        },
-        'gal-sq-13': {
-          title: 'ક્રિસ્પ લવાશ અને ડિપ્સ',
-          caption: 'Cafe Pride · ત્રણ પ્રકારના ડિપ્સ સાથે ક્રિસ્પી લવાશ સ્ટ્રિપ્સ',
-        },
-        'gal-sq-14': {
-          title: 'ફોર-સીટર ડાઇનિંગ ટેબલ',
-          caption: 'Cafe Pride · નાના પરિવારો અને મિત્રો માટે આરામદાયક ટેબલ',
-        },
-        'gal-sq-15': {
-          title: 'હોસ્પિટાલિટી ટેબલ બુકે',
-          caption: 'Cafe Pride · મુખ્ય ડાઇનિંગ હૉલમાં તાજા ફૂલોનું સ્વાગત',
+        'bbc-sq-6': {
+          title: 'ગ્રુપ અને ફેમિલી સેલિબ્રેશન્સ',
+          caption: "Black Bird's Cafe · રાત્રે 11:00 સુધી તમામ પ્રકારની ઉજવણીઓ",
         },
       },
-      closeLightboxAria: 'લાઇટબોક્સ બંધ કરો',
-      prevImageAria: 'પાછલી તસવીર',
-      nextImageAria: 'આગલી તસવીર',
+      closeLightboxAria: 'ગેલેરી પ્રિવ્યૂ બંધ કરો',
+      prevImageAria: 'પાછલી ફ્રેમ',
+      nextImageAria: 'આગલી ફ્રેમ',
     },
     reviews: {
-      eyebrow: 'ચકાસાયેલ મહેમાન પ્રતિષ્ઠા',
-      headline: 'સરગાસણ અને ગાંધીનગરમાં પ્રશંસનીય',
+      eyebrow: 'Google બિઝનેસ પ્રોફાઇલ · પ્રમાણિત રેટિંગ',
+      headline: '479 મહેમાનો દ્વારા 4.4 સ્ટાર રેટિંગ',
       description:
-        'નીચે આપેલ દરેક મુદ્દો Cafe Pride ના ચકાસાયેલ Google બિઝનેસ પ્રોફાઇલ અને મહેમાનો દ્વારા પસંદ કરાયેલ સુવિધાઓ પર આધારિત છે—કોઈ કાલ્પનિક પ્રશંસાપત્રો વિના. Google Maps પર વાસ્તવિક રિવ્યૂઝ વાંચો.',
-      ratingOutOf: '/ 5 Google રેટિંગ',
-      reviewsCountLabel: '114 Google રિવ્યૂઝ',
-      viewProfileBtn: 'Google પ્રોફાઇલ જુઓ',
-      sliderLabel: 'ચકાસાયેલ પ્રોફાઇલ હાઇલાઇટ્સ',
-      prevAria: 'પાછલી હાઇલાઇટ',
-      nextAria: 'આગલી હાઇલાઇટ',
+        "Black Bird's Cafe ને Google બિઝનેસ પ્રોફાઇલ પર 479 રિવ્યૂઝમાંથી 4.4 સ્ટાર રેટિંગ પ્રાપ્ત છે.",
+      ratingOutOf: '/ 5',
+      reviewsCountLabel: '479 Google રિવ્યૂઝ',
+      viewProfileBtn: 'Google Maps પર જુઓ',
+      sliderLabel: 'પ્રમાણિત વિશેષતાઓ',
+      prevAria: 'પાછલું કાર્ડ',
+      nextAria: 'આગલું કાર્ડ',
       highlights: [
         {
-          id: 'hl-1',
+          id: 'bbc-rev-1',
           index: '01',
-          title: '4.7-સ્ટાર Google પ્રતિષ્ઠા',
-          category: 'ચકાસાયેલ Google બિઝનેસ પ્રોફાઇલ',
+          title: '4.4-સ્ટાર Google રેટિંગ',
+          category: 'Google બિઝનેસ પ્રોફાઇલ',
           summary:
-            '114 Google રિવ્યૂઝમાં 5 માંથી 4.7 સ્ટાર રેટિંગ, જે સરગાસણમાં Cafe Pride ના ફ્યુઝન ભોજન અને આતિથ્ય માટે મહેમાનોનો વિશ્વાસ દર્શાવે છે.',
-          verifiedDetail: '4.7 ★ રેટિંગ · 114 Google રિવ્યૂઝ',
+            'નરોડાના મહેમાનો તરફથી 479 Google રિવ્યૂઝ સાથે મજબૂત 4.4 સ્ટાર સરેરાશ રેટિંગ.',
+          verifiedDetail: '4.4 ★ રેટિંગ · 479 Google રિવ્યૂઝ',
         },
         {
-          id: 'hl-2',
+          id: 'bbc-rev-2',
           index: '02',
-          title: 'વિશેષ રૂફટોપ સીટિંગ',
-          category: 'ડાઇનિંગ વાતાવરણ',
+          title: 'બર્થડે અને એનિવર્સરી સ્થળ',
+          category: 'સ્પેશિયલ સેલિબ્રેશન્સ',
           summary:
-            'The Plutus ની ઉપર આવેલું ઓપન-એર રૂફટોપ સેટિંગ, જે રાત્રે 11:00 PM સુધી નિરાંતની વાતો અને ભોજન માટે આદર્શ છે.',
-          verifiedDetail: 'રૂફટોપ સીટિંગ · 11:00 PM સુધી ખુલ્લું',
+            'બર્થડે પાર્ટીઝ, એનિવર્સરી સેલિબ્રેશન્સ અને તમામ પ્રકારની ઉજવણીઓ માટે નરોડામાં જાણીતું.',
+          verifiedDetail: 'બર્થડે પાર્ટીઝ · એનિવર્સરી',
         },
         {
-          id: 'hl-3',
+          id: 'bbc-rev-3',
           index: '03',
-          title: 'ગ્રુપ અને પરિવાર માટે ઉત્તમ',
-          category: 'મહેમાન અનુભવ',
+          title: 'નવ ફૂડ અને બેવરેજ કેટેગરી',
+          category: 'કેફે અને રેસ્ટોરન્ટ મેનુ',
           summary:
-            'ગ્રુપ ડાઇનિંગ સેલિબ્રેશન અને બાળકો સહિતના સમગ્ર પરિવાર માટે આરામદાયક અને આવકારદાયક વાતાવરણ.',
-          verifiedDetail: 'ગ્રુપ ડાઇનિંગ · બાળકો માટે અનુકૂળ',
+            'પિઝા, બર્ગર, સેન્ડવિચ, થિક શેક, મેગી, પાસ્તા, ફ્રેન્કી, ચાઇનીઝ, કોફી અને મોકટેલ્સ.',
+          verifiedDetail: 'ડાઇન-ઇન અને ટેકઅવે',
         },
         {
-          id: 'hl-4',
+          id: 'bbc-rev-4',
           index: '04',
-          title: 'સુલભ લક્ઝરી મૂલ્ય',
-          category: 'કિંમત અને સુવિધા',
+          title: 'દરરોજ 10 AM – 11 PM ખુલ્લું',
+          category: 'દૈનિક સમય',
           summary:
-            'ફ્રી પાર્કિંગ અને NFC મોબાઇલ પેમેન્ટ્સ સાથે ₹600–₹800 પ્રતિ વ્યક્તિના સરેરાશ ખર્ચમાં આધુનિક ફ્યુઝન ડાઇનિંગ.',
-          verifiedDetail: '₹600–₹800 પ્રતિ વ્યક્તિ · ફ્રી પાર્કિંગ · NFC પેમેન્ટ',
+            'સવારે 10:00 થી રાત્રે 11:00 સુધી દરરોજ નિયમિત કેફે અને રેસ્ટોરન્ટ સેવા.',
+          verifiedDetail: 'દરરોજ · 10:00 AM – 11:00 PM',
         },
         {
-          id: 'hl-5',
+          id: 'bbc-rev-5',
           index: '05',
-          title: 'પાંચ લવચીક સેવા વિકલ્પો',
-          category: 'સેવા વિકલ્પો',
+          title: 'નરોડાનું સરળ લોકેશન',
+          category: 'પર્લ વિલા એન્ડ પ્લાઝા',
           summary:
-            'ડાઇન-ઇન દ્વારા પૂર્ણ ટેબલ સેવાનો આનંદ લો અથવા કર્બસાઇડ પિકઅપ, ટેકઅવે, ડિલિવરી અને નો-કોન્ટેક્ટ ડિલિવરી દ્વારા ઓર્ડર કરો.',
-          verifiedDetail: 'ડાઇન-ઇન · ટેકઅવે · ડિલિવરી · કર્બસાઇડ પિકઅપ',
+            '325, પર્લ વિલા એન્ડ પ્લાઝા, શેલ્બી હોસ્પિટલ પાસે, નરોડા, અમદાવાદ 382350.',
+          verifiedDetail: 'શેલ્બી હોસ્પિટલ નજીક · નરોડા',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "વારંવાર પૂછાતા પ્રશ્નો · Black Bird's Cafe",
+      headline: 'મુલાકાત પહેલાંની ઉપયોગી માહિતી',
+      subhead:
+        'કેફેના સમય, ડાઇન-ઇન અને ટેકઅવે, સેલિબ્રેશન બુકિંગ, મેનુ કેટેગરી અને સરનામા વિશે સ્પષ્ટ જવાબો.',
+      items: [
+        {
+          id: 'faq-hours',
+          question: "Black Bird's Cafe ખુલવાનો સમય શું છે?",
+          answer:
+            "Black Bird's Cafe અઠવાડિયાના તમામ દિવસોમાં સવારે 10:00 થી રાત્રે 11:00 વાગ્યા સુધી ખુલ્લું રહે છે.",
+        },
+        {
+          id: 'faq-services',
+          question: 'કઈ સેવાઓ ઉપલબ્ધ છે?',
+          answer:
+            'તમામ ફૂડ અને બેવરેજ માટે ડાઇન-ઇન અને ટેકઅવે બંને સેવાઓ ઉપલબ્ધ છે.',
+        },
+        {
+          id: 'faq-celebrations',
+          question: 'શું અહીં બર્થડે કે એનિવર્સરી પાર્ટી બુક કરી શકાય છે?',
+          answer:
+            'હા. અહીં બર્થડે પાર્ટીઝ, એનિવર્સરી સેલિબ્રેશન્સ અને તમામ પ્રકારના સેલિબ્રેશન્સ યોજાય છે. બુકિંગ માટે +91 93166 76958 પર કોલ અથવા WhatsApp કરો.',
+        },
+        {
+          id: 'faq-menu',
+          question: 'કેફેમાં કઈ ફૂડ કેટેગરીઝ મળે છે?',
+          answer:
+            'અહીં પિઝા, બર્ગર, સેન્ડવિચ, થિક શેક, મેગી, પાસ્તા, ફ્રેન્કી, ચાઇનીઝ / ફાસ્ટ ફૂડ, અને કોફી તથા મોકટેલ્સ ઉપલબ્ધ છે.',
+        },
+        {
+          id: 'faq-location',
+          question: "અમદાવાદમાં Black Bird's Cafe ક્યાં આવેલું છે?",
+          answer:
+            '325, પર્લ વિલા એન્ડ પ્લાઝા, શેલ્બી હોસ્પિટલ પાસે, નરોડા, અમદાવાદ, ગુજરાત 382350.',
         },
       ],
     },
     reservation: {
-      eyebrow: 'ટેબલ પૂછપરછ · ડેમો ઇન્ટરફેસ',
-      headline: 'Cafe Pride ખાતે તમારી સાંજ રિઝર્વ કરો',
+      eyebrow: 'ટેબલ અને સેલિબ્રેશન પૂછપરછ',
+      headline: 'તમારી મુલાકાત કે ઉજવણી બુક કરો',
       description:
-        'સરગાસણમાં રૂફટોપ ડિનર, ફેમિલી આઉટિંગ અથવા ગ્રુપ ડાઇનિંગનું આયોજન કરી રહ્યા છો? નીચે તમારી ટેબલ વિનંતી તૈયાર કરો અથવા સીધો અમારી ટીમનો સંપર્ક કરો.',
-      eveningTitle: 'રાત્રે 11:00 PM સુધી સાંજનું ભોજન',
-      eveningSub: 'રૂફટોપ સીટિંગ · ગ્રુપ ડાઇનિંગ · બાળકો માટે અનુકૂળ',
-      deskTitle: 'સીધો રિઝર્વેશન ડેસ્ક',
-      demoLabel: 'પ્રેઝન્ટેશન ડેમો સૂચના:',
+        "નરોડામાં Black Bird's Cafe ખાતે ટેબલ રિઝર્વેશન, બર્થડે પાર્ટી, એનિવર્સરી સેલિબ્રેશન કે ગ્રુપ બુકિંગ માટે પૂછપરછ મોકલો.",
+      hoursTitle: 'ખુલવાનો સમય',
+      hoursSub: 'દરરોજ સવારે 10:00 થી રાત્રે 11:00 (ડાઇન-ઇન અને ટેકઅવે)',
+      deskTitle: 'ડાયરેક્ટ કેફે ડેસ્ક',
+      demoLabel: 'સીધી પુષ્ટિ:',
       demoNote:
-        'આ ઓનલાઇન ફોર્મ ઇન્ટરેક્ટિવ બુકિંગ અનુભવ દર્શાવવા માટે છે અને લાઇવ રિઝર્વેશન સિસ્ટમ સાથે જોડાયેલ નથી. તમારું બુકિંગ કન્ફર્મ કરવા કૃપા કરીને 090332 46071 પર કૉલ કરો.',
-      previewTag: 'ડેમો સબમિશન પ્રિવ્યૂ · ઓનલાઇન કન્ફર્મ નથી',
-      previewHeading: 'ટેબલ કન્ફર્મ કરવા કૃપા કરીને કૉલ કરો',
+        "આ ફોર્મ તમારી પૂછપરછની વિગતો તૈયાર કરે છે. તાત્કાલિક કન્ફર્મેશન માટે Call Now અથવા WhatsApp પર મોકલો બટન પર ક્લિક કરો.",
+      previewTag: 'પૂછપરછ વિગત તૈયાર છે',
+      previewHeading: 'કન્ફર્મ કરવા માટે વિગત મોકલો',
       previewBody:
-        'આ વેબસાઇટ એક પ્રેઝન્ટેશન ડેમો છે અને સ્વચાલિત બુકિંગ સિસ્ટમ સાથે જોડાયેલ નથી. હજુ સુધી કોઈ રિઝર્વેશન કન્ફર્મ થયું નથી—કૃપા કરીને નીચેના વિકલ્પો દ્વારા Cafe Pride નો સીધો સંપર્ક કરો.',
+        'તમારી વિગતો WhatsApp દ્વારા મોકલો અથવા +91 93166 76958 પર કોલ કરીને સીધું કન્ફર્મ કરો.',
       guestNameLabel: 'મહેમાનનું નામ',
       phoneLabel: 'ફોન નંબર',
-      dateTimeLabel: 'તારીખ અને પસંદગીનો સમય',
-      partySizeLabel: 'મહેમાનોની સંખ્યા',
+      dateTimeLabel: 'તારીખ અને સમય',
+      occasionLabel: 'પ્રસંગ / મહેમાનો',
       specialRequestLabel: 'ખાસ વિનંતી',
-      callBtnPrefix: 'કૉલ કરો',
-      whatsappBtn: 'WhatsApp દ્વારા મોકલો',
+      callBtnPrefix: 'કોલ કરો',
+      whatsappBtn: 'WhatsApp પર મોકલો',
       modifyBtn: 'વિગતો બદલો',
-      formTitle: 'ટેબલ વિનંતીની વિગતો',
-      formTag: 'રૂફટોપ અને ઇન્ડોર',
-      nameInputLabel: 'ગ્રાહકનું નામ',
-      namePlaceholder: 'તમારું પૂરું નામ',
-      phoneInputLabel: 'ફોન નંબર',
-      phonePlaceholder: 'દા.ત. 98765 43210',
-      dateInputLabel: 'તારીખ',
-      timeInputLabel: 'પસંદગીનો સમય',
-      guestsInputLabel: 'મહેમાનોની સંખ્યા',
-      requestInputLabel: 'ખાસ વિનંતી (વૈકલ્પિક)',
-      requestPlaceholder:
-        'રૂફટોપ સીટિંગ પસંદગી, ફેમિલી ટેબલ અથવા ગ્રુપ ડાઇનિંગ પ્રસંગ...',
-      submitBtn: 'રિઝર્વેશનની વિનંતી કરો',
-      footerHint: 'રાત્રે 11:00 PM સુધી ખુલ્લું · ફ્રી પાર્કિંગ',
-      guestOptions: [
-        '2 મહેમાનો',
-        '3 મહેમાનો',
-        '4 મહેમાનો',
-        '5 મહેમાનો',
-        '6 મહેમાનો',
-        '8+ મહેમાનો (ગ્રુપ ડાઇનિંગ)',
+      formTitle: 'ટેબલ કે ઇવેન્ટ બુક કરો',
+      formTag: 'નરોડા, અમદાવાદ',
+      nameInputLabel: 'પૂરું નામ *',
+      namePlaceholder: 'તમારું નામ',
+      phoneInputLabel: 'મોબાઇલ નંબર *',
+      phonePlaceholder: '+91 93166 76958',
+      dateInputLabel: 'તારીખ *',
+      timeInputLabel: 'સમય',
+      occasionInputLabel: 'પ્રસંગ / મહેમાનો',
+      requestInputLabel: 'સેલિબ્રેશન અથવા ખાસ નોંધ (વૈકલ્પિક)',
+      requestPlaceholder: 'બર્થડે સજાવટ, એનિવર્સરી ટેબલ, કેક સમય...',
+      submitBtn: 'પૂછપરછ તૈયાર કરો',
+      footerHint: 'તાત્કાલિક મદદ માટે +91 93166 76958 પર કોલ કરો.',
+      occasionOptions: [
+        'ડાઇન-ઇન · 2 મહેમાનો',
+        'ડાઇન-ઇન · 4 મહેમાનો',
+        'બર્થડે પાર્ટી સેલિબ્રેશન',
+        'એનિવર્સરી સેલિબ્રેશન',
+        'ગ્રુપ ગેધરિંગ (6+ મહેમાનો)',
+        'ટેકઅવે ઓર્ડર પૂછપરછ',
       ],
       errors: {
-        invalidName: 'કૃપા કરીને તમારું પૂરું નામ દાખલ કરો.',
-        invalidPhone: 'કૃપા કરીને માન્ય 10-અંકનો ફોન નંબર દાખલ કરો.',
-        invalidDate: 'કૃપા કરીને ભોજન માટેની તારીખ પસંદ કરો.',
+        invalidName: 'કૃપા કરીને તમારું નામ દાખલ કરો (ઓછામાં ઓછા 2 અક્ષરો).',
+        invalidPhone: 'કૃપા કરીને માન્ય 10-અંકનો મોબાઇલ નંબર દાખલ કરો.',
+        invalidDate: 'કૃપા કરીને તારીખ પસંદ કરો.',
       },
     },
     contact: {
-      eyebrow: 'મુલાકાત અને સંપર્ક',
-      headline: 'સરગાસણમાં Cafe Pride શોધો',
-      addressLabel: 'રેસ્ટોરન્ટનું સરનામું',
+      eyebrow: 'લોકેશન અને સંપર્ક · નરોડા',
+      headline: "અમદાવાદમાં Black Bird's Cafe ની મુલાકાત લો",
+      addressLabel: 'સરનામું',
       addressValue:
-        'The Plutus, Ashka Hospital ની સામે, Pantaloons અને Croma ની ઉપર, સરગાસણ, ગાંધીનગર, ગુજરાત 382419, ભારત.',
-      phoneLabel: 'ફોન',
-      closingLabel: 'બંધ થવાનો સમય',
-      closingValue: 'રાત્રે 11:00 PM સુધી ખુલ્લું',
-      callBtnPrefix: 'કૉલ કરો',
-      directionsBtn: 'દિશાઓ મેળવો',
-      whatsappBtn: 'WhatsApp પર સંપર્ક કરો',
-      mapAmenities: 'ફ્રી પાર્કિંગ · ફ્રી સ્ટ્રીટ પાર્કિંગ · NFC મોબાઇલ પેમેન્ટ્સ',
+        '325, પર્લ વિલા એન્ડ પ્લાઝા, શેલ્બી હોસ્પિટલ પાસે, નરોડા, અમદાવાદ, ગુજરાત 382350.',
+      phoneLabel: 'ફોન અને WhatsApp',
+      hoursLabel: 'ખુલવાનો સમય',
+      hoursValue: 'દરરોજ, સવારે 10:00 – રાત્રે 11:00',
+      servicesLabel: 'સેવાઓ',
+      servicesValue: 'ડાઇન-ઇન · ટેકઅવે · સેલિબ્રેશન્સ',
+      callBtnPrefix: 'કોલ કરો',
+      directionsBtn: 'રસ્તો જુઓ',
+      whatsappBtn: 'WhatsApp પૂછપરછ',
+      mapAmenities: 'શેલ્બી હોસ્પિટલ પાસે · પર્લ વિલા એન્ડ પ્લાઝા · નરોડા',
       openMapsBtn: 'Google Maps માં ખોલો',
     },
     footer: {
       tagline:
-        'સરગાસણ, ગાંધીનગરમાં રૂફટોપ સીટિંગ સાથેનું ફ્યુઝન રેસ્ટોરન્ટ. રાત્રે 11:00 PM સુધી ખુલ્લું.',
-      exploreHeading: 'અન્વેષણ કરો',
-      locationHeading: 'સ્થાન અને સંપર્ક',
+        "Black Bird's Cafe — નરોડા, અમદાવાદમાં ડાઇન-ઇન, ટેકઅવે, બર્થડે પાર્ટીઝ અને એનિવર્સરી સેલિબ્રેશન્સ માટેનું વિશ્વસનીય કેફે અને રેસ્ટોરન્ટ.",
+      exploreHeading: 'એક્સપ્લોર',
+      locationHeading: 'લોકેશન અને સંપર્ક',
       mapsBtn: 'Google Maps',
       rightsReserved: 'સર્વ હક સ્વાધીન.',
-      cityLine: 'સરગાસણ, ગાંધીનગર · ગુજરાત 382419',
+      cityLine: 'નરોડા, અમદાવાદ · દરરોજ 10:00 AM – 11:00 PM',
     },
     whatsapp: {
-      ariaLabel: 'WhatsApp પર Cafe Pride સાથે વાત કરો',
-      hoverLabel: 'WhatsApp પર ચેટ કરો',
+      ariaLabel: "WhatsApp પર Black Bird's Cafe સાથે વાત કરો",
+      hoverLabel: 'WhatsApp પૂછપરછ',
       greeting:
-        'નમસ્તે Cafe Pride, હું ટેબલ રિઝર્વેશન અને ડાઇનિંગ વિગતો વિશે પૂછપરછ કરવા માંગુ છું.',
+        "નમસ્તે Black Bird's Cafe, હું નરોડામાં ટેબલ, ટેકઅવે અથવા સેલિબ્રેશન બુકિંગ વિશે પૂછપરછ કરવા માંગુ છું.",
     },
   },
-
   hi: {
     documentTitle:
-      'Cafe Pride — सरगासन, गांधीनगर में फ्यूज़न रेस्टोरेंट और रूफटॉप डाइनिंग',
+      "Black Bird's Cafe — नरोदा, अहमदाबाद में कैफ़े और रेस्टोरेंट",
     nav: {
       home: 'होम',
       about: 'हमारे बारे में',
+      experience: 'अनुभव',
+      celebrations: 'सेलिब्रेशन',
       menu: 'मेनू',
       gallery: 'गैलरी',
-      reviews: 'समीक्षाएं',
+      reviews: 'रिव्यूज़',
+      faq: 'सवाल-जवाब',
       contact: 'संपर्क',
       reserveCta: 'टेबल बुक करें',
       languageLabel: 'भाषा',
@@ -1243,536 +1399,549 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       callLabel: 'कॉल करें',
     },
     hero: {
-      kickerCategory: 'फ्यूज़न रेस्टोरेंट',
-      kickerLocation: 'सरगासन, गांधीनगर',
-      kickerHighlight: 'रूफटॉप सीटिंग',
-      headline: 'एक भव्य डाइनिंग अनुभव',
+      kickerCategory: 'कैफ़े और रेस्टोरेंट',
+      kickerLocation: 'नरोदा, अहमदाबाद',
+      kickerHighlight: 'डाइन-इन और टेकअवे',
+      headline: 'बेहतरीन कैफ़े स्वाद और यादगार पल',
       subhead:
-        'Cafe Pride में फ्यूज़न डाइनिंग की कला का अनुभव करें। सरगासन स्थित The Plutus में ओपन-एयर रूफटॉप सीटिंग, परिष्कृत माहौल और रात 11:00 PM तक आत्मीय आतिथ्य के साथ।',
-      exploreMenu: 'हमारा मेनू देखें',
-      reserveTable: 'अपनी टेबल बुक करें',
+        "नरोदा में शेलबी हॉस्पिटल के पास, पर्ल विला एंड प्लाज़ा स्थित Black Bird's Cafe में आपका स्वागत है। हर दिन सुबह 10:00 से रात 11:00 बजे तक ताज़ा पिज़्ज़ा, थिक शेक, पास्ता और खास सेलिब्रेशन का आनंद लें।",
+      exploreMenu: 'मेनू देखें',
+      contactUs: 'संपर्क करें',
       ratingLabel: 'Google रेटिंग',
-      reviewsSuffix: 'समीक्षाएं',
-      signatureSpaceLabel: 'विशेष आकर्षण',
-      signatureSpaceValue: 'रूफटॉप सीटिंग',
-      avgSpendLabel: 'औसत खर्च',
-      avgSpendValue: '₹600–₹800 प्रति व्यक्ति',
-      eveningServiceLabel: 'शाम की सेवा',
-      eveningServiceValue: 'रात 11:00 PM तक खुला',
-      scrollAria: 'Cafe Pride के बारे में पढ़ने के लिए नीचे स्क्रॉल करें',
+      reviewsSuffix: 'रिव्यूज़',
+      hoursLabel: 'खुलने का समय',
+      hoursValue: 'हर दिन · 10:00 AM – 11:00 PM',
+      servicesLabel: 'सेवाएं',
+      servicesValue: 'डाइन-इन और टेकअवे',
+      locationLabel: 'पता',
+      locationValue: 'पर्ल विला एंड प्लाज़ा, नरोदा',
+      scrollAria: "Black Bird's Cafe के बारे में पढ़ें",
     },
     about: {
-      eyebrow: 'Cafe Pride के बारे में · सरगासन',
-      headline: 'सिर्फ भोजन नहीं, यह एक अनुभव है।',
+      eyebrow: "Black Bird's Cafe के बारे में · नरोदा",
+      headline: 'जहाँ शानदार स्वाद और हर जश्न एक साथ मिलते हैं।',
       description:
-        'सरगासन, गांधीनगर में The Plutus पर Pantaloons और Croma के ऊपर स्थित, Cafe Pride शहर में आधुनिक फ्यूज़न डाइनिंग का एक परिष्कृत अनुभव लाता है। हर मुलाकात रूफटॉप आराम और सजग सेवा का संतुलन पेश करती है—रात 11:00 PM तक अंतरंग शामों और ग्रुप डाइनिंग दोनों के लिए उपयुक्त।',
+        "अहमदाबाद के नरोदा में 325, पर्ल विला एंड प्लाज़ा, शेलबी हॉस्पिटल के पास स्थित Black Bird's Cafe आरामदायक माहौल और 9 लोकप्रिय फ़ूड कैटेगरी के साथ आपका स्वागत करता है। हर दिन सुबह 10:00 से रात 11:00 बजे तक डाइन-इन, टेकअवे और खास सेलिब्रेशन के लिए उपयुक्त स्थान।",
       pillars: [
         {
           index: '01',
-          title: 'फ्यूज़न रेस्टोरेंट',
+          title: 'कैफ़े और रेस्टोरेंट',
           detail:
-            'आधुनिक वैश्विक स्वाद और पारंपरिक आत्मीयता के संगम के साथ समकालीन पाक कला।',
+            'ताज़ा पिज़्ज़ा, बर्गर, सैंडविच, थिक शेक, मैगी, पास्ता, फ्रैंकी, चाइनीज़ फ़ास्ट फ़ूड, कॉफ़ी और मॉकटेल्स।',
         },
         {
           index: '02',
-          title: 'रूफटॉप सीटिंग',
+          title: 'डाइन-इन और टेकअवे',
           detail:
-            'The Plutus के खुले आकाश के नीचे गांधीनगर की शांत शामों में सुकून भरे भोजन का आनंद।',
+            'हमारे नरोदा कैफ़े में आराम से बैठकर भोजन का आनंद लें या ताज़ा पैक टेकअवे ऑर्डर साथ ले जाएं।',
         },
         {
           index: '03',
-          title: 'ग्रुप डाइनिंग और परिवार के अनुकूल',
+          title: 'हर दिन 10 AM – 11 PM',
           detail:
-            'समूह उत्सवों और बच्चों सहित परिवारों के आरामदायक भोजन के लिए विशाल और सुविधाजनक बैठक व्यवस्था।',
+            'सुबह 10:00 बजे की कॉफ़ी से लेकर रात 11:00 बजे के डिनर तक सप्ताह के सातों दिन सेवा।',
         },
         {
           index: '04',
-          title: 'आरामदायक वातावरण',
+          title: 'हर जश्न के लिए तैयार',
           detail:
-            'फ्री पार्किंग, फ्री स्ट्रीट पार्किंग और सहज NFC मोबाइल पेमेंट्स द्वारा समर्थित उत्कृष्ट आतिथ्य।',
+            'बर्थडे पार्टी, एनिवर्सरी सेलिब्रेशन और हर तरह के खास अवसरों के लिए शानदार व्यवस्था।',
         },
       ],
-      servicesHeading: 'डाइनिंग और ऑर्डर सेवाएं',
-      services: [
-        'डाइन-इन',
-        'कर्बसाइड पिकअप',
-        'डिलीवरी',
-        'टेकअवे',
-        'नो-कॉन्टैक्ट डिलीवरी',
+      servicesHeading: 'उपलब्ध सेवाएं',
+      services: ['डाइन-इन', 'टेकअवे'],
+      highlightsHeading: 'सेलिब्रेशन और मुख्य विशेषताएं',
+      highlights: [
+        'बर्थडे पार्टीज़',
+        'एनिवर्सरी सेलिब्रेशन्स',
+        'सभी प्रकार के सेलिब्रेशन',
+        'कैफ़े और रेस्टोरेंट · नरोदा',
       ],
-      conveniencesHeading: 'अतिथि सुविधाएं',
-      conveniences: [
-        'रूफटॉप सीटिंग',
-        'ग्रुप डाइनिंग',
-        'बच्चों के लिए उपयुक्त',
-        'फ्री पार्किंग',
-        'फ्री स्ट्रीट पार्किंग',
-        'NFC मोबाइल पेमेंट्स',
-      ],
-      imageCaption: 'Cafe Pride डाइनिंग हॉल · सरगासन',
-      priceValue: '₹600–₹800 प्रति व्यक्ति',
+      imageCaption: "Black Bird's Cafe · नरोदा, अहमदाबाद",
+      hoursShort: '10:00 AM – 11:00 PM',
     },
-    rooftop: {
-      eyebrow: 'विशेष आकर्षण · रूफटॉप सीटिंग',
-      headline: 'साधारण से ऊपर, आपका आदर्श स्थान।',
+    experience: {
+      eyebrow: 'कैफ़े अनुभव · पर्ल विला एंड प्लाज़ा',
+      headline: 'सुकून भरा माहौल। यादगार शामें।',
       description:
-        'सरगासन के The Plutus में Pantaloons और Croma के ऊपर स्थित, Cafe Pride की रूफटॉप सीटिंग रोज़मर्रा के भोजन को खुले आकाश के नीचे एक खुशनुमा शाम में बदल देती है—रात 11:00 PM तक सुकून भरी बातचीत, ग्रुप सेलिब्रेशन और फैमिली डिनर के लिए उपयुक्त।',
-      requestBtn: 'रूफटॉप टेबल का अनुरोध करें',
-      viewLocationBtn: 'स्थान देखें',
-      cardTitle: 'रूफटॉप विशेषताएं',
-      terraceTag: 'ओपन-एयर टेरेस',
-      terraceTitle: 'The Plutus पर शाम की बैठक',
-      terraceDesc:
-        'रात 11:00 PM तक मेहमानों का स्वागत करता हुआ गर्म रोशनी वाला आउटडोर डाइनिंग माहौल।',
-      groupTitle: 'ग्रुप और फैमिली सीटिंग',
-      groupDesc:
-        'ग्रुप डाइनिंग और बच्चों सहित परिवार की शामों के लिए स्वागतपूर्ण और आरामदायक लेआउट।',
-      hoursTitle: 'रात 11:00 PM तक खुला',
-      hoursDesc:
-        'देर शाम तक रूफटॉप डाइन-इन सेवा उपलब्ध, नीचे The Plutus में फ्री पार्किंग सुविधा के साथ।',
-      cardFooterLeft: 'Cafe Pride · रूफटॉप सीटिंग',
+        "दोस्तों के साथ कॉफ़ी व थिक शेक की मुलाक़ात हो या परिवार के साथ रात का डिनर, Black Bird's Cafe नरोदा में अपने खास मैट-ब्लैक और बर्नट ऑरेंज अंदाज के साथ बेहतरीन माहौल देता है।",
+      bookBtn: 'टेबल या पार्टी बुक करें',
+      viewLocationBtn: 'Google Maps पर देखें',
+      cardTitle: "Black Bird's एम्बिएंस",
+      insetTag: 'नरोदा का पसंदीदा कैफ़े',
+      insetTitle: 'पर्ल विला एंड प्लाज़ा',
+      insetDesc:
+        'शेलबी हॉस्पिटल के पास आसान पहुँच के साथ रोज़ाना और ग्रुप सेलिब्रेशन के लिए उपयुक्त।',
+      diningTitle: 'ताज़ा और विविध मेन्यू',
+      diningDesc:
+        'नौ लोकप्रिय फ़ूड व बेवरेज कैटेगरी डाइन-इन और टेकअवे दोनों के लिए ताज़ा तैयार।',
+      hoursTitle: 'दैनिक समय',
+      hoursDesc: 'हर दिन सुबह 10:00 से रात 11:00 बजे तक खुला।',
+      cardFooterLeft: '325, पर्ल विला एंड प्लाज़ा · नरोदा',
+    },
+    celebrations: {
+      eyebrow: 'स्पेशल सेलिब्रेशन्स · खास आयोजन',
+      headline: 'हर खास मौके का जश्न हमारे साथ मनाएं',
+      description:
+        "नरोदा में दोस्तों के साथ सरप्राइज़ पार्टी हो या परिवार का खास दिन, Black Bird's Cafe आपकी हर खुशी को यादगार बनाता है।",
+      planBtn: 'सेलिब्रेशन के लिए पूछें',
+      cards: [
+        {
+          id: 'birthday',
+          index: '01',
+          tag: 'खुशियों के पल',
+          title: 'बर्थडे पार्टीज़',
+          description:
+            'पिज़्ज़ा, थिक शेक, मॉकटेल्स और स्वादिष्ट स्नैक्स के साथ परिवार व दोस्तों संग शानदार जन्मदिन मनाएं।',
+          detail: 'ग्रुप डाइन-इन · 10:00 AM – 11:00 PM',
+        },
+        {
+          id: 'anniversary',
+          index: '02',
+          tag: 'यादगार शाम',
+          title: 'एनिवर्सरी सेलिब्रेशन्स',
+          description:
+            'गर्मजोशी भरे कैफ़े माहौल में पास्ता, कॉफ़ी और आत्मीय सेवा के साथ सालगिरह की शाम खास बनाएं।',
+          detail: 'टेबल बुकिंग पूछताछ उपलब्ध',
+        },
+        {
+          id: 'all-celebrations',
+          index: '03',
+          tag: 'हर खास अवसर',
+          title: 'सभी प्रकार के सेलिब्रेशन',
+          description:
+            'फ़ेयरवेल, टीम ट्रीट या फ़ैमिली गेट-टुगेदर — हर छोटे-बड़े जश्न के लिए यहाँ एक स्वागतपूर्ण टेबल तैयार है।',
+          detail: 'नरोदा, अहमदाबाद · +91 93166 76958',
+        },
+      ],
     },
     menu: {
-      eyebrow: 'पाक प्रदर्शनी · संपादन योग्य संरचना',
-      headline: 'क्यूरेटेड फ्यूज़न मेनू आर्किटेक्चर',
-      noticeStrong: 'मेनू प्रीव्यू टेम्पलेट:',
+      eyebrow: "फ़ूड कैटेगरी और मेन्यू · Black Bird's Cafe",
+      headline: 'सभी नौ कैफ़े कैटेगरी देखें',
+      noticeStrong: 'सटीक मेन्यू संरचना:',
       noticeBody:
-        'अंतिम मेनू पुष्टि होने तक Cafe Pride के व्यंजनों की तस्वीरों के साथ संपादन योग्य नाम और मूल्य प्लेसहोल्डर प्रदर्शित हैं। औसत खर्च:',
-      avgSpendValue: '₹600–₹800 प्रति व्यक्ति',
-      editableSlotsNote: '4 संपादन योग्य स्लॉट · डाइन-इन और टेकअवे',
+        "नीचे Black Bird's Cafe की सभी 9 कैटेगरी दी गई हैं। असली मेन्यू फ़ोटो अपलोड करने के बाद सटीक व्यंजन नाम और कीमतें वहीं से जोड़ी जाएंगी (कोई काल्पनिक कीमत नहीं जोड़ी गई है)।",
+      categoriesOverviewLabel: 'कैटेगरी चयन',
+      slotsStatusNote: 'मेन्यू फ़ोटो अपलोड के लिए तैयार',
       categories: {
-        starters: {
-          name: 'स्मॉल प्लेट्स और स्टार्टर्स',
-          subtitle: 'श्रेणी लेआउट · संपादन योग्य व्यंजन स्लॉट',
-          imageCaption: 'Cafe Pride किचन · क्रिस्पी ग्लेज़्ड प्लैटर',
+        pizza: {
+          name: 'Pizza (पिज़्ज़ा)',
+          subtitle: 'कैटेगरी 01 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · पिज़्ज़ा सेक्शन",
           items: {
-            'starter-01': {
-              title: 'स्टार्टर डिश स्लॉट 01 (संपादन योग्य)',
+            'pizza-01': {
+              title: 'पिज़्ज़ा मेन्यू आइटम्स (मेन्यू फ़ोटो से)',
               description:
-                'यहाँ दिखाए गए ग्रिल्ड ट्रायो प्लैटर के लिए प्लेसहोल्डर — पुष्ट व्यंजन का नाम, मसाले और मात्रा विवरण जोड़ें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'असली पिज़्ज़ा मेन्यू फ़ोटो अपलोड होने के बाद सटीक नाम और कीमतें यहाँ दिखेंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
             },
-            'starter-02': {
-              title: 'स्टार्टर डिश स्लॉट 02 (संपादन योग्य)',
-              description:
-                'दिखाए गए वोक-टॉस्ड क्रिस्पी वेजिटेबल व्यंजन के लिए प्लेसहोल्डर — पुष्ट नाम और स्वाद विवरण से बदलें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'starter-03': {
-              title: 'स्टार्टर डिश स्लॉट 03 (संपादन योग्य)',
-              description:
-                'दिखाए गए ग्लेज़्ड पनीर ऐपेटाइज़र के लिए प्लेसहोल्डर — पुष्ट व्यंजन नाम और सॉस विवरण अपडेट करें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'starter-04': {
-              title: 'स्टार्टर डिश स्लॉट 04 (संपादन योग्य)',
-              description:
-                'दिखाए गए मेडिटेरेनियन शैली के मेज़े और डिप पेयरिंग के लिए प्लेसहोल्डर — सामग्री और मूल्य जोड़ें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+            'pizza-02': {
+              title: 'क्लासिक और स्पेशल पिज़्ज़ा स्लॉट',
+              description: 'मेन्यू कार्ड के अनुसार अतिरिक्त पिज़्ज़ा विकल्पों के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
             },
           },
         },
-        mains: {
-          name: 'फ्यूज़न मेन्स और प्लैटर्स',
-          subtitle: 'श्रेणी लेआउट · संपादन योग्य व्यंजन स्लॉट',
-          imageCaption: 'Cafe Pride डाइनिंग हॉल · मेन कोर्स टेबल सेवा',
+        burgers: {
+          name: 'Burgers (बर्गर)',
+          subtitle: 'कैटेगरी 02 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · बर्गर सेक्शन",
           items: {
-            'main-01': {
-              title: 'मेन कोर्स स्लॉट 01 (संपादन योग्य)',
+            'burgers-01': {
+              title: 'बर्गर मेन्यू आइटम्स (मेन्यू फ़ोटो से)',
               description:
-                'दिखाए गए गॉरमेट पेने पास्ता के लिए प्लेसहोल्डर — सॉस शैली, टॉपिंग और मूल्य के साथ अपडेट करें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'बर्गर मेन्यू फ़ोटो अपलोड होते ही सही नाम और कीमतें यहाँ जोड़ी जाएंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
             },
-            'main-02': {
-              title: 'मेन कोर्स स्लॉट 02 (संपादन योग्य)',
-              description:
-                'दिखाए गए आर्टिसनल पिज़्ज़ा के लिए प्लेसहोल्डर — क्रस्ट साइज, टॉपिंग और मूल्य जोड़ें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'main-03': {
-              title: 'मेन कोर्स स्लॉट 03 (संपादन योग्य)',
-              description:
-                'दिखाए गए क्लासिक चीज़ पिज़्ज़ा के लिए प्लेसहोल्डर — रेस्टोरेंट के आधिकारिक नाम और मूल्य से कस्टमाइज़ करें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'main-04': {
-              title: 'मेन कोर्स स्लॉट 04 (संपादन योग्य)',
-              description:
-                'दिखाए गए शेयरिंग प्लैटर के लिए प्लेसहोल्डर — ग्रुप डाइनिंग और रूफटॉप मुलाकातों के लिए आदर्श।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+            'burgers-02': {
+              title: 'कैफ़े सिग्नेचर बर्गर स्लॉट',
+              description: 'आपके असली मेन्यू के अनुसार बर्गर सूची के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
             },
           },
         },
-        beverages: {
-          name: 'बेवरेजेज और क्विक बाइट्स',
-          subtitle: 'श्रेणी लेआउट · संपादन योग्य पेय स्लॉट',
-          imageCaption: 'Cafe Pride लाउंज · शाम के रिफ्रेशमेंट और सेवा',
+        sandwiches: {
+          name: 'Sandwiches (सैंडविच)',
+          subtitle: 'कैटेगरी 03 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · सैंडविच सेक्शन",
           items: {
-            'bev-01': {
-              title: 'बेवरेज स्लॉट 01 (संपादन योग्य)',
+            'sandwiches-01': {
+              title: 'सैंडविच मेन्यू आइटम्स (मेन्यू फ़ोटो से)',
               description:
-                'दिखाए गए Cafe Pride के सिग्नेचर लेयर्ड मॉकटेल्स के लिए प्लेसहोल्डर — पेय नाम और मूल्य जोड़ें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'मेन्यू फ़ोटो अपलोड होने के बाद ग्रिल्ड व क्लब सैंडविच की सटीक कीमतें यहाँ दिखेंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
             },
-            'bev-02': {
-              title: 'कैफे बाइट स्लॉट 02 (संपादन योग्य)',
-              description:
-                'दिखाए गए स्टफ्ड रैप और डिप के लिए प्लेसहोल्डर — फिलिंग विकल्प और मूल्य अपडेट करें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'bev-03': {
-              title: 'शेयरिंग बाइट स्लॉट 03 (संपादन योग्य)',
-              description:
-                'दिखाए गए क्रिस्प लवाश स्ट्रिप्स और डिप पेयरिंग के लिए प्लेसहोल्डर — सुकून भरी शाम के लिए उपयुक्त।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
-            },
-            'bev-04': {
-              title: 'बेवरेज स्लॉट 04 (संपादन योग्य)',
-              description:
-                'रात 11:00 PM तक परोसी जाने वाली स्पेशलिटी कॉफी, कूलर्स या मॉकटेल्स के लिए प्लेसहोल्डर।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+            'sandwiches-02': {
+              title: 'ग्रिल्ड और क्लब सैंडविच स्लॉट',
+              description: 'असली मेन्यू कार्ड के अनुसार विवरण के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
             },
           },
         },
-        desserts: {
-          name: 'डेज़र्ट और मिठाइयाँ',
-          subtitle: 'श्रेणी लेआउट · संपादन योग्य डेज़र्ट स्लॉट',
-          imageCaption: 'Cafe Pride डाइनिंग हॉल · शाम की डेज़र्ट सेवा',
+        'thick-shakes': {
+          name: 'Thick Shakes (थिक शेक)',
+          subtitle: 'कैटेगरी 04 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · थिक शेक सेक्शन",
           items: {
-            'des-01': {
-              title: 'डेज़र्ट स्लॉट 01 (संपादन योग्य)',
+            'shakes-01': {
+              title: 'थिक शेक आइटम्स (मेन्यू फ़ोटो से)',
               description:
-                'दिखाए गए पिस्ता-गार्निश्ड डेज़र्ट के लिए प्लेसहोल्डर — पुष्ट नाम और मूल्य जोड़ें।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'मेन्यू फ़ोटो अपलोड के बाद सभी थिक शेक फ़्लेवर और कीमतें यहाँ जोड़ी जाएंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
             },
-            'des-02': {
-              title: 'डेज़र्ट स्लॉट 02 (संपादन योग्य)',
-              description:
-                'परिवार और ग्रुप डाइनिंग के लिए उपयुक्त गर्म मिठाइयों और पेटीसरी विकल्पों के लिए प्लेसहोल्डर।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+            'shakes-02': {
+              title: 'स्पेशल थिक शेक स्लॉट',
+              description: 'बेवरेज मेन्यू के अनुसार अपडेट करने के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
             },
-            'des-03': {
-              title: 'डेज़र्ट स्लॉट 03 (संपादन योग्य)',
+          },
+        },
+        maggi: {
+          name: 'Maggi (मैगी)',
+          subtitle: 'कैटेगरी 05 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · मैगी सेक्शन",
+          items: {
+            'maggi-01': {
+              title: 'मैगी वेरायटी (मेन्यू फ़ोटो से)',
               description:
-                'रात 11:00 PM तक डाइन-इन, टेकअवे या डिलीवरी के लिए उपलब्ध चिल्ड डेज़र्ट्स के लिए प्लेसहोल्डर।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'मैगी मेन्यू फ़ोटो अपलोड होने के बाद सटीक वेरायटी और कीमतें दिखेंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
             },
-            'des-04': {
-              title: 'डेज़र्ट स्लॉट 04 (संपादन योग्य)',
+            'maggi-02': {
+              title: 'स्पेशल कैफ़े मैगी स्लॉट',
+              description: 'मेन्यू कार्ड के अनुसार मैगी आइटम्स के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
+            },
+          },
+        },
+        pasta: {
+          name: 'Pasta (पास्ता)',
+          subtitle: 'कैटेगरी 06 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · पास्ता सेक्शन",
+          items: {
+            'pasta-01': {
+              title: 'पास्ता मेन्यू आइटम्स (मेन्यू फ़ोटो से)',
               description:
-                'विशेष अवसरों के लिए टेबल डेज़र्ट्स और डिनर के बाद की मिठाइयों के लिए प्लेसहोल्डर।',
-              priceLabel: '₹ — संपादन योग्य',
-              note: 'प्लेसहोल्डर · मेनू अपडेट के लिए तैयार',
+                'पास्ता मेन्यू फ़ोटो अपलोड होते ही सही नाम व कीमतें यहाँ प्रदर्शित होंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
+            },
+            'pasta-02': {
+              title: 'सॉसी और बेक्ड पास्ता स्लॉट',
+              description: 'असली मेन्यू से पास्ता विकल्पों को जोड़ने के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
+            },
+          },
+        },
+        frankie: {
+          name: 'Frankie (फ्रैंकी)',
+          subtitle: 'कैटेगरी 07 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · फ्रैंकी सेक्शन",
+          items: {
+            'frankie-01': {
+              title: 'फ्रैंकी मेन्यू आइटम्स (मेन्यू फ़ोटो से)',
+              description:
+                'फ्रैंकी मेन्यू फ़ोटो अपलोड होने के बाद सटीक रोल व कीमतें यहाँ दिखेंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
+            },
+            'frankie-02': {
+              title: 'लोडेड फ्रैंकी रोल्स स्लॉट',
+              description: 'मेन्यू कार्ड के अनुसार फ्रैंकी विकल्पों के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
+            },
+          },
+        },
+        chinese: {
+          name: 'Chinese / Fast Food',
+          subtitle: 'कैटेगरी 08 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · चाइनीज़ व फ़ास्ट फ़ूड",
+          items: {
+            'chinese-01': {
+              title: 'चाइनीज़ और फ़ास्ट फ़ूड (मेन्यू फ़ोटो से)',
+              description:
+                'मेन्यू फ़ोटो अपलोड करने के बाद चाइनीज़ व फ़ास्ट फ़ूड की सही कीमतें यहाँ जुड़ेंगी।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
+            },
+            'chinese-02': {
+              title: 'नूडल्स और स्टार्टर्स स्लॉट',
+              description: 'मेन्यू कार्ड के अनुसार सूची प्रदर्शित करने के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
+            },
+          },
+        },
+        'coffee-mocktails': {
+          name: 'Coffee & Mocktails',
+          subtitle: 'कैटेगरी 09 · मेन्यू फ़ोटो प्रतीक्षित',
+          imageCaption: "Black Bird's Cafe · कॉफ़ी और मॉकटेल्स",
+          items: {
+            'coffee-01': {
+              title: 'कॉफ़ी और मॉकटेल्स (मेन्यू फ़ोटो से)',
+              description:
+                'बेवरेज मेन्यू फ़ोटो अपलोड होने के बाद कॉफ़ी व मॉकटेल्स के सही दाम यहाँ दिखेंगे।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'कोई अनुमानित कीमत नहीं',
+            },
+            'coffee-02': {
+              title: 'हॉट कॉफ़ी और मॉकटेल्स स्लॉट',
+              description: 'असली मेन्यू के अनुसार पेय सूची के लिए तैयार।',
+              priceLabel: '₹ — मेन्यू फ़ोटो',
+              note: 'डाइन-इन और टेकअवे',
             },
           },
         },
       },
     },
     gallery: {
-      eyebrow: 'Cafe Pride विज़ुअल गैलरी',
-      headline: 'परिसर और रसोई की झलक',
+      eyebrow: "फ़ोटो गैलरी · Black Bird's Cafe",
+      headline: 'कैफ़े माहौल, फ़ूड और सेलिब्रेशन्स',
       subhead:
-        'सरगासन के The Plutus में Cafe Pride के डाइनिंग रूम, रूफटॉप शाम के माहौल, फ्यूज़न व्यंजनों और सिग्नेचर पेय पदार्थों का अवलोकन करें।',
-      photographsSuffix: 'तस्वीरें',
+        "नरोदा में Black Bird's Cafe की असली तस्वीरों के लिए तैयार शोकेस फ़्रेम। फ़ुलस्क्रीन देखने के लिए किसी भी कार्ड पर क्लिक करें।",
+      photographsSuffix: 'शोकेस फ़्रेम',
       filters: {
         all: 'सभी',
-        spaces: 'स्थान और माहौल',
-        culinary: 'व्यंजन',
-        beverages: 'पेय और मिठाइयाँ',
+        ambience: 'कैफ़े और माहौल',
+        food: 'फ़ूड और पेय',
+        celebrations: 'सेलिब्रेशन्स',
       },
-      wideHeading: 'प्रमुख वास्तुकला और पाक दृश्य',
-      wideCountSuffix: 'दृश्य',
-      squareHeading: 'व्यंजन, मॉकटेल्स और टेबल झलकियाँ',
-      squareCountSuffix: 'तस्वीरें',
+      wideHeading: 'मुख्य वाइड फ़्रेम',
+      wideCountSuffix: 'फ़्रेम',
+      squareHeading: 'फ़ूड और सेलिब्रेशन ग्रिड',
+      squareCountSuffix: 'फ़्रेम',
       items: {
-        'gal-wide-1': {
-          title: 'मुख्य डाइनिंग रूम और सीलिंग लाइटिंग',
-          caption: 'Cafe Pride · गर्म सीलिंग लाइटिंग और आरामदायक टेराकोटा सीटिंग',
+        'bbc-wide-1': {
+          title: "Black Bird's Cafe एक्सटीरियर और साइनबोर्ड",
+          caption: "Black Bird's Cafe · 325, पर्ल विला एंड प्लाज़ा, नरोदा, अहमदाबाद",
         },
-        'gal-wide-2': {
-          title: 'क्रिस्पी ग्लेज़्ड फ्यूज़न प्लैटर',
-          caption: 'Cafe Pride · तिल, स्प्रिंग अनियन और चेरी टमाटर से सजी डिश',
+        'bbc-wide-2': {
+          title: 'सिग्नेचर कैफ़े डाइनिंग हॉल',
+          caption: "Black Bird's Cafe · दोस्तों और परिवार के लिए आरामदायक सिटिंग",
         },
-        'gal-wide-3': {
-          title: 'पैनोरमिक ईवनिंग लाउंज',
-          caption: 'Cafe Pride · The Plutus की शाम की खिड़कियों के पास खुला डाइनिंग फ्लोर',
+        'bbc-wide-3': {
+          title: 'सिग्नेचर फ़ूड और बेवरेज स्प्रेड',
+          caption: "Black Bird's Cafe · ताज़ा पिज़्ज़ा, शेक, पास्ता और स्नैक्स",
         },
-        'gal-wide-4': {
-          title: 'ग्रैंड हॉल और वॉल आर्ट',
-          caption: 'Cafe Pride · ग्रुप डाइनिंग के लिए भव्य और विशाल व्यवस्था',
+        'bbc-sq-1': {
+          title: 'बर्थडे पार्टी सेटअप',
+          caption: "Black Bird's Cafe · नरोदा में बर्थडे पार्टी के लिए खास स्थान",
         },
-        'gal-wide-5': {
-          title: 'ब्रास-ट्रिम्ड टेबल गैलरी',
-          caption: 'Cafe Pride · शानदार ग्लासवेयर, बरगंडी नैपकिन और ताजे फूल',
+        'bbc-sq-2': {
+          title: 'एनिवर्सरी सेलिब्रेशन डेकोर',
+          caption: "Black Bird's Cafe · एनिवर्सरी जश्न के लिए खूबसूरत टेबल व्यवस्था",
         },
-        'gal-sq-1': {
-          title: 'रूफटॉप शाम की सजावट',
-          caption: 'Cafe Pride · शाम के डिनर के लिए रोशन ओपन-एयर रूफटॉप टेबल',
+        'bbc-sq-3': {
+          title: 'हैंडक्राफ़्टेड पिज़्ज़ा और पास्ता',
+          caption: "Black Bird's Cafe · रसोई से हर दिन ताज़ा परोसा जाता है",
         },
-        'gal-sq-2': {
-          title: 'सिग्नेचर लेयर्ड मॉकटेल्स',
-          caption: 'Cafe Pride · ठंडे और ताज़गी भरे रंगीन मॉकटेल्स',
+        'bbc-sq-4': {
+          title: 'बर्गर, सैंडविच और फ्रैंकी',
+          caption: "Black Bird's Cafe · डाइन-इन और टेकअवे के पसंदीदा व्यंजन",
         },
-        'gal-sq-3': {
-          title: 'तंदूरी स्टार्टर ट्रायो',
-          caption: 'Cafe Pride · हरी चटनी के साथ तीन तरह के ग्रिल्ड स्टार्टर्स',
+        'bbc-sq-5': {
+          title: 'थिक शेक, कॉफ़ी और मॉकटेल्स',
+          caption: "Black Bird's Cafe · ठंडे थिक शेक और रिफ्रेशिंग मॉकटेल्स",
         },
-        'gal-sq-4': {
-          title: 'आर्टिसनल पेने पास्ता',
-          caption: 'Cafe Pride · ऑलिव और हर्ब्स के साथ स्वादिष्ट पेने पास्ता',
-        },
-        'gal-sq-5': {
-          title: 'गॉरमेट गार्डन पिज़्ज़ा',
-          caption: 'Cafe Pride · लकड़ी के बोर्ड पर परोसा गया वेजिटेबल व ऑलिव पिज़्ज़ा',
-        },
-        'gal-sq-6': {
-          title: 'वोक-टॉस्ड चिली ग्रीन्स',
-          caption: 'Cafe Pride · तिल और हरे प्याज़ के साथ क्रिस्पी वोक सब्ज़ियाँ',
-        },
-        'gal-sq-7': {
-          title: 'ग्लेज़्ड पनीर प्रस्तुति',
-          caption: 'Cafe Pride · मसालेदार सॉस के साथ पनीर की खास प्रस्तुति',
-        },
-        'gal-sq-8': {
-          title: 'मेडिटेरेनियन शेयरिंग प्लैटर',
-          caption: 'Cafe Pride · हाउस डिप्स, क्रिस्प्स और हर्ब सलाद के साथ प्लैटर',
-        },
-        'gal-sq-9': {
-          title: 'पिस्ता डेज़र्ट स्फीयर्स',
-          caption: 'Cafe Pride · पिस्ता और चॉकलेट से सजी मिठाई',
-        },
-        'gal-sq-10': {
-          title: 'स्टफ्ड आर्टिसन रैप',
-          caption: 'Cafe Pride · क्रीमी डिपिंग सॉस के साथ गरमागरम रैप',
-        },
-        'gal-sq-11': {
-          title: 'क्लासिक चीज़ बोर्ड पिज़्ज़ा',
-          caption: 'Cafe Pride · डार्क हार्डवुड बोर्ड पर गरमागरम पिज़्ज़ा',
-        },
-        'gal-sq-12': {
-          title: 'हमस और हर्ब तबूले',
-          caption: 'Cafe Pride · ताज़ा तैयार मेज़े बाउल',
-        },
-        'gal-sq-13': {
-          title: 'क्रिस्प लवाश और डिप्स',
-          caption: 'Cafe Pride · तीन तरह के डिप्स के साथ क्रिस्पी लवाश स्ट्रिप्स',
-        },
-        'gal-sq-14': {
-          title: 'फोर-सीटर डाइनिंग टेबल',
-          caption: 'Cafe Pride · छोटे समूहों और परिवारों के लिए आरामदायक बैठक',
-        },
-        'gal-sq-15': {
-          title: 'हॉस्पिटैलिटी टेबल बुके',
-          caption: 'Cafe Pride · मुख्य डाइनिंग हॉल में ताजे फूलों का स्वागत',
+        'bbc-sq-6': {
+          title: 'ग्रुप और फ़ैमिली सेलिब्रेशन्स',
+          caption: "Black Bird's Cafe · रात 11:00 बजे तक हर जश्न का स्वागत",
         },
       },
-      closeLightboxAria: 'लाइटबॉक्स बंद करें',
-      prevImageAria: 'पिछली तस्वीर',
-      nextImageAria: 'अगली तस्वीर',
+      closeLightboxAria: 'गैलरी प्रिव्यू बंद करें',
+      prevImageAria: 'पिछला फ़्रेम',
+      nextImageAria: 'अगला फ़्रेम',
     },
     reviews: {
-      eyebrow: 'सत्यापित अतिथि प्रतिष्ठा',
-      headline: 'सरगासन और गांधीनगर में सराहा गया',
+      eyebrow: 'Google बिज़नेस प्रोफ़ाइल · प्रमाणित रेटिंग',
+      headline: '479 मेहमानों द्वारा 4.4 स्टार रेटिंग',
       description:
-        'नीचे दी गई प्रत्येक विशेषता Cafe Pride के सत्यापित Google बिज़नेस प्रोफाइल और अतिथियों द्वारा पसंद की गई सुविधाओं को दर्शाती है—बिना किसी काल्पनिक समीक्षा के। Google Maps पर वास्तविक समीक्षाएं पढ़ें।',
-      ratingOutOf: '/ 5 Google रेटिंग',
-      reviewsCountLabel: '114 Google समीक्षाएं',
-      viewProfileBtn: 'Google प्रोफाइल देखें',
-      sliderLabel: 'सत्यापित प्रोफाइल मुख्य बिंदु',
-      prevAria: 'पिछली विशेषता',
-      nextAria: 'अगली विशेषता',
+        "Black Bird's Cafe को Google बिज़नेस प्रोफ़ाइल पर 479 समीक्षाओं में 4.4 स्टार रेटिंग प्राप्त है।",
+      ratingOutOf: '/ 5',
+      reviewsCountLabel: '479 Google रिव्यूज़',
+      viewProfileBtn: 'Google Maps पर देखें',
+      sliderLabel: 'प्रमाणित विशेषताएं',
+      prevAria: 'पिछला कार्ड',
+      nextAria: 'अगला कार्ड',
       highlights: [
         {
-          id: 'hl-1',
+          id: 'bbc-rev-1',
           index: '01',
-          title: '4.7-स्टार Google प्रतिष्ठा',
-          category: 'सत्यापित Google बिज़नेस प्रोफाइल',
+          title: '4.4-स्टार Google रेटिंग',
+          category: 'Google बिज़नेस प्रोफ़ाइल',
           summary:
-            '114 Google समीक्षाओं में 5 में से 4.7 स्टार रेटिंग, जो सरगासन में Cafe Pride के फ्यूज़न किचन और आतिथ्य के प्रति अतिथियों के विश्वास को दर्शाती है।',
-          verifiedDetail: '4.7 ★ रेटिंग · 114 Google समीक्षाएं',
+            'नरोदा के ग्राहकों द्वारा 479 Google समीक्षाओं के साथ 4.4 स्टार की विश्वसनीय रेटिंग।',
+          verifiedDetail: '4.4 ★ रेटिंग · 479 Google रिव्यूज़',
         },
         {
-          id: 'hl-2',
+          id: 'bbc-rev-2',
           index: '02',
-          title: 'सिग्नेचर रूफटॉप सीटिंग',
-          category: 'डाइनिंग वातावरण',
+          title: 'बर्थडे और एनिवर्सरी वेन्यू',
+          category: 'स्पेशल सेलिब्रेशन्स',
           summary:
-            'The Plutus के ऊपर खुला रूफटॉप स्थान, जो रात 11:00 PM तक सुकून भरी शाम की बातचीत और भोजन के लिए आदर्श है।',
-          verifiedDetail: 'रूफटॉप सीटिंग · 11:00 PM तक खुला',
+            'बर्थडे पार्टीज़, एनिवर्सरी सेलिब्रेशन्स और हर प्रकार के समारोहों के लिए नरोदा में प्रसिद्ध।',
+          verifiedDetail: 'बर्थडे पार्टीज़ · एनिवर्सरी',
         },
         {
-          id: 'hl-3',
+          id: 'bbc-rev-3',
           index: '03',
-          title: 'समूहों और परिवारों के लिए उपयुक्त',
-          category: 'अतिथि अनुभव',
+          title: 'नौ फ़ूड व बेवरेज कैटेगरी',
+          category: 'कैफ़े और रेस्टोरेंट मेन्यू',
           summary:
-            'ग्रुप डाइनिंग समारोहों और बच्चों सहित सभी उम्र के मेहमानों के लिए आरामदायक और परिवार-अनुकूल माहौल।',
-          verifiedDetail: 'ग्रुप डाइनिंग · बच्चों के लिए उपयुक्त',
+            'पिज़्ज़ा, बर्गर, सैंडविच, थिक शेक, मैगी, पास्ता, फ्रैंकी, चाइनीज़, कॉफ़ी और मॉकटेल्स।',
+          verifiedDetail: 'डाइन-इन और टेकअवे',
         },
         {
-          id: 'hl-4',
+          id: 'bbc-rev-4',
           index: '04',
-          title: 'सुलभ लक्ज़री मूल्य',
-          category: 'मूल्य और सुविधा',
+          title: 'प्रतिदिन 10 AM – 11 PM खुला',
+          category: 'दैनिक सेवा समय',
           summary:
-            'फ्री पार्किंग और सहज NFC मोबाइल पेमेंट्स के साथ ₹600–₹800 प्रति व्यक्ति की सीमा में आधुनिक फ्यूज़न डाइनिंग।',
-          verifiedDetail: '₹600–₹800 प्रति व्यक्ति · फ्री पार्किंग · NFC पेमेंट',
+            'सुबह 10:00 से रात 11:00 बजे तक हर दिन लगातार डाइन-इन और टेकअवे सेवा।',
+          verifiedDetail: 'हर दिन · 10:00 AM – 11:00 PM',
         },
         {
-          id: 'hl-5',
+          id: 'bbc-rev-5',
           index: '05',
-          title: 'पांच लचीले सेवा विकल्प',
-          category: 'सेवा विकल्प',
+          title: 'प्रमुख नरोदा लोकेशन',
+          category: 'पर्ल विला एंड प्लाज़ा',
           summary:
-            'डाइन-इन के माध्यम से पूर्ण टेबल सेवा का आनंद लें, या कर्बसाइड पिकअप, टेकअवे, डिलीवरी और नो-कॉन्टैक्ट डिलीवरी से ऑर्डर करें।',
-          verifiedDetail: 'डाइन-इन · टेकअवे · डिलीवरी · कर्बसाइड पिकअप',
+            '325, पर्ल विला एंड प्लाज़ा, शेलबी हॉस्पिटल के पास, नरोदा, अहमदाबाद 382350।',
+          verifiedDetail: 'शेलबी हॉस्पिटल के पास · नरोदा',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "अक्सर पूछे जाने वाले सवाल · Black Bird's Cafe",
+      headline: 'आने से पहले उपयोगी जानकारी',
+      subhead:
+        'खुलने के समय, डाइन-इन और टेकअवे, सेलिब्रेशन बुकिंग, मेन्यू कैटेगरी और पते से जुड़े सटीक जवाब।',
+      items: [
+        {
+          id: 'faq-hours',
+          question: "Black Bird's Cafe के खुलने का समय क्या है?",
+          answer:
+            "Black Bird's Cafe सप्ताह के हर दिन सुबह 10:00 बजे से रात 11:00 बजे तक खुला रहता है।",
+        },
+        {
+          id: 'faq-services',
+          question: 'यहाँ कौन-सी डाइनिंग सेवाएं उपलब्ध हैं?',
+          answer:
+            'हमारे यहाँ सभी व्यंजनों और पेय पदार्थों के लिए डाइन-इन और टेकअवे दोनों सेवाएं उपलब्ध हैं।',
+        },
+        {
+          id: 'faq-celebrations',
+          question: 'क्या यहाँ बर्थडे या एनिवर्सरी पार्टी बुक की जा सकती है?',
+          answer:
+            'हाँ। यहाँ बर्थडे पार्टीज़, एनिवर्सरी सेलिब्रेशन्स और हर प्रकार के जश्न आयोजित किए जाते हैं। बुकिंग के लिए +91 93166 76958 पर कॉल या WhatsApp करें।',
+        },
+        {
+          id: 'faq-menu',
+          question: 'यहाँ कौन-सी फ़ूड कैटेगरी उपलब्ध हैं?',
+          answer:
+            'हमारे मेन्यू में पिज़्ज़ा, बर्गर, सैंडविच, थिक शेक, मैगी, पास्ता, फ्रैंकी, चाइनीज़ / फ़ास्ट फ़ूड, और कॉफ़ी व मॉकटेल्स शामिल हैं।',
+        },
+        {
+          id: 'faq-location',
+          question: "अहमदाबाद में Black Bird's Cafe कहाँ स्थित है?",
+          answer:
+            '325, पर्ल विला एंड प्लाज़ा, शेलबी हॉस्पिटल के पास, नरोदा, अहमदाबाद, गुजरात 382350।',
         },
       ],
     },
     reservation: {
-      eyebrow: 'टेबल पूछताछ · डेमो इंटरफ़ेस',
-      headline: 'Cafe Pride में अपनी शाम आरक्षित करें',
+      eyebrow: 'टेबल और सेलिब्रेशन पूछताछ',
+      headline: 'अपनी विज़िट या सेलिब्रेशन प्लान करें',
       description:
-        'सरगासन में रूफटॉप डिनर, फैमिली आउटिंग या ग्रुप डाइनिंग की योजना बना रहे हैं? नीचे अपना टेबल अनुरोध तैयार करें या सीधे हमारी टीम से बात करें।',
-      eveningTitle: 'रात 11:00 PM तक शाम का भोजन',
-      eveningSub: 'रूफटॉप सीटिंग · ग्रुप डाइनिंग · बच्चों के लिए उपयुक्त',
-      deskTitle: 'सीधा आरक्षण डेस्क',
-      demoLabel: 'प्रेज़ेंटेशन डेमो सूचना:',
+        "नरोदा में Black Bird's Cafe में टेबल बुकिंग, बर्थडे पार्टी, एनिवर्सरी या ग्रुप गैदरिंग के लिए पूछताछ तैयार करें।",
+      hoursTitle: 'खुलने का समय',
+      hoursSub: 'हर दिन सुबह 10:00 – रात 11:00 (डाइन-इन और टेकअवे)',
+      deskTitle: 'डायरेक्ट कैफ़े डेस्क',
+      demoLabel: 'सीधी पुष्टि:',
       demoNote:
-        'यह ऑनलाइन फॉर्म इंटरैक्टिव बुकिंग अनुभव दिखाता है और लाइव आरक्षण सिस्टम से जुड़ा नहीं है। अपनी बुकिंग पक्की करने के लिए कृपया 090332 46071 पर कॉल करें।',
-      previewTag: 'डेमो सबमिशन प्रीव्यू · ऑनलाइन कन्फर्म नहीं',
-      previewHeading: 'टेबल कन्फर्म करने के लिए कृपया कॉल करें',
+        'यह फ़ॉर्म आपके अनुरोध का विवरण तैयार करता है। तुरंत कन्फ़र्मेशन के लिए Call Now या WhatsApp बटन पर क्लिक करें।',
+      previewTag: 'अनुरोध सारांश तैयार है',
+      previewHeading: 'कन्फ़र्म करने के लिए अनुरोध भेजें',
       previewBody:
-        'यह वेबसाइट एक प्रेज़ेंटेशन डेमो है और स्वचालित बुकिंग सिस्टम से जुड़ी नहीं है। अभी कोई आरक्षण पक्का नहीं हुआ है—कृपया नीचे दिए विकल्पों से सीधे Cafe Pride से संपर्क करें।',
-      guestNameLabel: 'अतिथि का नाम',
-      phoneLabel: 'फोन नंबर',
-      dateTimeLabel: 'तारीख और पसंदीदा समय',
-      partySizeLabel: 'मेहमानों की संख्या',
+        'तैयार विवरण सीधे WhatsApp पर भेजें या +91 93166 76958 पर कॉल करके कन्फ़र्म करें।',
+      guestNameLabel: 'मेहमान का नाम',
+      phoneLabel: 'फ़ोन नंबर',
+      dateTimeLabel: 'तारीख और समय',
+      occasionLabel: 'अवसर / संख्या',
       specialRequestLabel: 'विशेष अनुरोध',
       callBtnPrefix: 'कॉल करें',
-      whatsappBtn: 'WhatsApp से भेजें',
+      whatsappBtn: 'WhatsApp पर भेजें',
       modifyBtn: 'विवरण बदलें',
-      formTitle: 'टेबल अनुरोध विवरण',
-      formTag: 'रूफटॉप और इनडोर',
-      nameInputLabel: 'ग्राहक का नाम',
-      namePlaceholder: 'आपका पूरा नाम',
-      phoneInputLabel: 'फोन नंबर',
-      phonePlaceholder: 'जैसे 98765 43210',
-      dateInputLabel: 'तारीख',
-      timeInputLabel: 'पसंदीदा समय',
-      guestsInputLabel: 'मेहमानों की संख्या',
-      requestInputLabel: 'विशेष अनुरोध (वैकल्पिक)',
-      requestPlaceholder:
-        'रूफटॉप सीटिंग प्राथमिकता, फैमिली टेबल या ग्रुप डाइनिंग अवसर...',
-      submitBtn: 'आरक्षण का अनुरोध करें',
-      footerHint: 'रात 11:00 PM तक खुला · फ्री पार्किंग',
-      guestOptions: [
-        '2 मेहमान',
-        '3 मेहमान',
-        '4 मेहमान',
-        '5 मेहमान',
-        '6 मेहमान',
-        '8+ मेहमान (ग्रुप डाइनिंग)',
+      formTitle: 'टेबल या इवेंट बुक करें',
+      formTag: 'नरोदा, अहमदाबाद',
+      nameInputLabel: 'पूरा नाम *',
+      namePlaceholder: 'आपका नाम',
+      phoneInputLabel: 'मोबाइल नंबर *',
+      phonePlaceholder: '+91 93166 76958',
+      dateInputLabel: 'तारीख *',
+      timeInputLabel: 'समय',
+      occasionInputLabel: 'अवसर / मेहमान',
+      requestInputLabel: 'सेलिब्रेशन या विशेष नोट (वैकल्पिक)',
+      requestPlaceholder: 'बर्थडे सेटअप, एनिवर्सरी टेबल, केक का समय...',
+      submitBtn: 'अनुरोध तैयार करें',
+      footerHint: 'तुरंत सहायता के लिए +91 93166 76958 पर कॉल करें।',
+      occasionOptions: [
+        'डाइन-इन · 2 मेहमान',
+        'डाइन-इन · 4 मेहमान',
+        'बर्थडे पार्टी सेलिब्रेशन',
+        'एनिवर्सरी सेलिब्रेशन',
+        'ग्रुप गैदरिंग (6+ मेहमान)',
+        'टेकअवे ऑर्डर पूछताछ',
       ],
       errors: {
-        invalidName: 'कृपया अपना पूरा नाम दर्ज करें।',
-        invalidPhone: 'कृपया एक मान्य 10-अंकों का फोन नंबर दर्ज करें।',
-        invalidDate: 'कृपया भोजन की पसंदीदा तारीख चुनें।',
+        invalidName: 'कृपया अपना नाम दर्ज करें (कम से कम 2 अक्षर)।',
+        invalidPhone: 'कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।',
+        invalidDate: 'कृपया अपनी पसंदीदा तारीख चुनें।',
       },
     },
     contact: {
-      eyebrow: 'मिलें और जुड़ें',
-      headline: 'सरगासन में Cafe Pride खोजें',
-      addressLabel: 'रेस्टोरेंट का पता',
+      eyebrow: 'लोकेशन और संपर्क · नरोदा',
+      headline: "अहमदाबाद में Black Bird's Cafe पधारें",
+      addressLabel: 'पता',
       addressValue:
-        'The Plutus, Ashka Hospital के सामने, Pantaloons और Croma के ऊपर, सरगासन, गांधीनगर, गुजरात 382419, भारत।',
-      phoneLabel: 'फोन',
-      closingLabel: 'बंद होने का समय',
-      closingValue: 'रात 11:00 PM तक खुला',
+        '325, पर्ल विला एंड प्लाज़ा, शेलबी हॉस्पिटल के पास, नरोदा, अहमदाबाद, गुजरात 382350।',
+      phoneLabel: 'फ़ोन और WhatsApp',
+      hoursLabel: 'खुलने का समय',
+      hoursValue: 'हर दिन, 10:00 AM – 11:00 PM',
+      servicesLabel: 'सेवाएं',
+      servicesValue: 'डाइन-इन · टेकअवे · सेलिब्रेशन्स',
       callBtnPrefix: 'कॉल करें',
-      directionsBtn: 'दिशा-निर्देश प्राप्त करें',
-      whatsappBtn: 'WhatsApp पर संपर्क करें',
-      mapAmenities: 'फ्री पार्किंग · फ्री स्ट्रीट पार्किंग · NFC मोबाइल पेमेंट्स',
+      directionsBtn: 'दिशा-निर्देश',
+      whatsappBtn: 'WhatsApp पूछताछ',
+      mapAmenities: 'शेलबी हॉस्पिटल के पास · पर्ल विला एंड प्लाज़ा · नरोदा',
       openMapsBtn: 'Google Maps में खोलें',
     },
     footer: {
       tagline:
-        'सरगासन, गांधीनगर में रूफटॉप सीटिंग वाला फ्यूज़न रेस्टोरेंट। रात 11:00 PM तक खुला।',
-      exploreHeading: 'एक्सप्लोर करें',
-      locationHeading: 'स्थान और संपर्क',
+        "Black Bird's Cafe — नरोदा, अहमदाबाद में प्रतिदिन डाइन-इन, टेकअवे, बर्थडे पार्टीज़ और एनिवर्सरी सेलिब्रेशन्स के लिए प्रसिद्ध कैफ़े और रेस्टोरेंट।",
+      exploreHeading: 'एक्सप्लोर',
+      locationHeading: 'लोकेशन और संपर्क',
       mapsBtn: 'Google Maps',
       rightsReserved: 'सर्वाधिकार सुरक्षित।',
-      cityLine: 'सरगासन, गांधीनगर · गुजरात 382419',
+      cityLine: 'नरोदा, अहमदाबाद · प्रतिदिन 10:00 AM – 11:00 PM',
     },
     whatsapp: {
-      ariaLabel: 'WhatsApp पर Cafe Pride से चैट करें',
-      hoverLabel: 'WhatsApp पर चैट करें',
+      ariaLabel: "WhatsApp पर Black Bird's Cafe से संपर्क करें",
+      hoverLabel: 'WhatsApp पूछताछ',
       greeting:
-        'नमस्ते Cafe Pride, मैं टेबल आरक्षण और डाइनिंग विवरण के बारे में जानकारी लेना चाहता/चाहती हूँ।',
+        "नमस्ते Black Bird's Cafe, मैं नरोदा में टेबल, टेकअवे या सेलिब्रेशन बुकिंग के बारे में जानकारी चाहता हूँ।",
     },
   },
 };
-
-export const MENU_CATEGORY_IDS = ['starters', 'mains', 'beverages', 'desserts'] as const;
-export const MENU_IMAGE_MAP: Record<
-  string,
-  { featuredImage: string; imageAlt: string; itemThumbnails: Record<string, { src: string; alt: string }> }
-> = {
-  starters: {
-    featuredImage: RESTAURANT_IMAGES.signatureStarterWide,
-    imageAlt: 'Cafe Pride crispy glazed starter platter garnished with sesame and herbs',
-    itemThumbnails: {
-      'starter-01': { src: RESTAURANT_IMAGES.tandooriTrio, alt: 'Cafe Pride grilled starter trio platters with green chutney' },
-      'starter-02': { src: RESTAURANT_IMAGES.wokCrispyVeggies, alt: 'Cafe Pride wok-tossed crispy vegetables with sesame and scallions' },
-      'starter-03': { src: RESTAURANT_IMAGES.glazedPaneerRow, alt: 'Cafe Pride glazed paneer cubes garnished with peppers and basil' },
-      'starter-04': { src: RESTAURANT_IMAGES.mezzeClose, alt: 'Cafe Pride mezze dip, crisp salad, and savory bites on wooden board' },
-    },
-  },
-  mains: {
-    featuredImage: RESTAURANT_IMAGES.interiorTables,
-    imageAlt: 'Cafe Pride set dining tables prepared for main course service',
-    itemThumbnails: {
-      'main-01': { src: RESTAURANT_IMAGES.pennePasta, alt: 'Cafe Pride penne pasta with olives, herbs, and cherry tomato' },
-      'main-02': { src: RESTAURANT_IMAGES.pizzaVeggieBoard, alt: 'Cafe Pride artisanal vegetable and olive pizza on wooden board' },
-      'main-03': { src: RESTAURANT_IMAGES.pizzaClassicBoard, alt: 'Cafe Pride freshly baked pizza served on dark wooden peel' },
-      'main-04': { src: RESTAURANT_IMAGES.mezzePlatter, alt: 'Cafe Pride sharing mezze platter with dips, crisps, and salad' },
-    },
-  },
-  beverages: {
-    featuredImage: RESTAURANT_IMAGES.interiorPanoramic,
-    imageAlt: 'Cafe Pride evening lounge and beverage counter atmosphere',
-    itemThumbnails: {
-      'bev-01': { src: RESTAURANT_IMAGES.mocktailsLayered, alt: 'Cafe Pride signature layered mocktails served in tall glasses' },
-      'bev-02': { src: RESTAURANT_IMAGES.stuffedWrap, alt: 'Cafe Pride stuffed wrap served with house dipping sauce' },
-      'bev-03': { src: RESTAURANT_IMAGES.mezzeCrisps, alt: 'Cafe Pride lavash crisps with creamy dip and fresh herb salad' },
-      'bev-04': { src: RESTAURANT_IMAGES.tableFlorals, alt: 'Cafe Pride table floral centerpiece and dining backdrop' },
-    },
-  },
-  desserts: {
-    featuredImage: RESTAURANT_IMAGES.interiorGrand,
-    imageAlt: 'Cafe Pride spacious interior dining room during evening service',
-    itemThumbnails: {
-      'des-01': { src: RESTAURANT_IMAGES.dessertSpheres, alt: 'Cafe Pride pistachio-topped dessert spheres with chocolate drizzle' },
-      'des-02': { src: RESTAURANT_IMAGES.rooftopTerraceReal, alt: 'Cafe Pride evening rooftop table with floral arrangement' },
-      'des-03': { src: RESTAURANT_IMAGES.mocktailsLayered, alt: 'Cafe Pride chilled layered refreshments' },
-      'des-04': { src: RESTAURANT_IMAGES.interiorFourTop, alt: 'Cafe Pride cozy four-seat dining table setup' },
-    },
-  },
-};
-
-export const STATIC_RESTAURANT_CONTACTS = RESTAURANT_INFO;

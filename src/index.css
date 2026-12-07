@@ -4,28 +4,29 @@
   --font-display: "Cormorant Garamond", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Anek Gujarati", "Hind", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-obsidian: #0B0E0D;
-  --color-charcoal: #131816;
-  --color-emerald-deep: #0D241C;
-  --color-emerald-rich: #133529;
-  --color-champagne: #C9A96E;
-  --color-champagne-light: #DFC592;
-  --color-bronze: #9A7B4F;
-  --color-ivory: #F5F1E8;
-  --color-ivory-muted: #EAE3D5;
+  --color-matte-black: #0A0A0C;
+  --color-charcoal-deep: #121216;
+  --color-charcoal-surface: #18171C;
+  --color-burnt-orange: #D96827;
+  --color-burnt-orange-bright: #EA7D3A;
+  --color-ember-dark: #7A3410;
+  --color-metallic-gold: #C9A45C;
+  --color-metallic-gold-light: #DFC07D;
+  --color-ivory: #F6F2EA;
+  --color-ivory-muted: #DDD5C7;
 }
 
 @layer base {
   html {
-    background-color: #0B0E0D;
+    background-color: #0A0A0C;
     overflow-x: clip;
     scrollbar-gutter: stable;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0B0E0D;
-    color: #F5F1E8;
+    background-color: #0A0A0C;
+    color: #F6F2EA;
     overflow-x: clip;
     -webkit-overflow-scrolling: touch;
   }
@@ -90,20 +91,20 @@ button[lang="hi"] {
   text-wrap: balance;
 }
 
-/* Subtle luxury scrollbar */
+/* Subtle Black Bird's Cafe scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0E0D;
+  background: #0A0A0C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #23332C;
+  background: #2C2623;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A7B4F;
+  background: #D96827;
 }
 
 /* Hide horizontal scrollbar for smooth slider */
@@ -146,7 +147,7 @@ button[lang="hi"] {
 }
 
 .animate-float-hero {
-  animation: floatDrift 4.2s ease-in-out 0s infinite;
+  animation: floatDrift 4.4s ease-in-out 0s infinite;
 }
 
 .animate-float-about {

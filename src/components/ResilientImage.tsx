@@ -1,16 +1,18 @@
 import { memo, useState } from 'react';
-import { UtensilsCrossed } from 'lucide-react';
+import { BlackBirdLogo } from './BlackBirdLogo';
 
 interface ResilientImageProps {
-  src: string;
+  src?: string;
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  fallbackSubtitle?: string;
   loading?: 'lazy' | 'eager';
   decoding?: 'async' | 'sync' | 'auto';
   fetchPriority?: 'high' | 'low' | 'auto';
   width?: number;
   height?: number;
+  compact?: boolean;
 }
 
 function getModernVariants(src: string): { avif?: string; webp?: string } {
@@ -28,29 +30,43 @@ export const ResilientImage = memo(function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Cafe Pride',
+  fallbackTitle = "Black Bird's Cafe",
+  fallbackSubtitle = 'Naroda, Ahmedabad',
   loading = 'lazy',
   decoding = 'async',
   fetchPriority,
   width,
   height,
+  compact = false,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (!src || hasError) {
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0D241C] via-[#101815] to-[#0B0E0D] border border-[#C9A96E]/25 text-[#F5F1E8] p-6 text-center ${className}`}
+        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#181514] via-[#101013] to-[#0A0A0C] text-[#F6F2EA] text-center ${
+          compact ? 'p-3' : 'p-6'
+        } ${className}`}
       >
-        <UtensilsCrossed className="w-7 h-7 text-[#C9A96E] mb-3 opacity-80" />
-        <span className="font-display text-xl tracking-wide text-[#F5F1E8]">
-          {fallbackTitle}
-        </span>
-        <span className="text-xs text-[#C9A96E]/80 mt-1">
-          Sargasan, Gandhinagar
-        </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(217,104,39,0.22),transparent_60%),radial-gradient(circle_at_75%_80%,rgba(201,164,92,0.16),transparent_55%)]"
+        />
+        <div className="relative z-10 flex flex-col items-center">
+          <BlackBirdLogo size={compact ? 32 : 48} className={compact ? 'mb-1.5' : 'mb-3'} />
+          {!compact && (
+            <>
+              <span className="font-display text-xl sm:text-2xl tracking-wide text-[#F6F2EA]">
+                {fallbackTitle}
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#C9A45C] mt-1">
+                {fallbackSubtitle}
+              </span>
+            </>
+          )}
+        </div>
       </div>
     );
   }

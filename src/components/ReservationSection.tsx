@@ -17,21 +17,21 @@ interface ReservationFormState {
   phone: string;
   date: string;
   time: string;
-  guestIndex: number;
+  occasionIndex: number;
   specialRequest: string;
 }
 
 const TIME_SLOTS = [
-  '12:30 PM',
-  '01:30 PM',
+  '10:00 AM',
+  '11:30 AM',
+  '01:00 PM',
   '02:30 PM',
-  '07:00 PM',
+  '05:00 PM',
+  '06:30 PM',
   '07:30 PM',
-  '08:00 PM',
   '08:30 PM',
-  '09:00 PM',
   '09:30 PM',
-  '10:00 PM',
+  '10:30 PM',
 ];
 
 function getTodayISO() {
@@ -48,8 +48,8 @@ export const ReservationSection = memo(function ReservationSection() {
     name: '',
     phone: '',
     date: getTodayISO(),
-    time: '08:00 PM',
-    guestIndex: 2,
+    time: '07:30 PM',
+    occasionIndex: 2,
     specialRequest: '',
   });
   const [errorKey, setErrorKey] = useState<
@@ -81,14 +81,14 @@ export const ReservationSection = memo(function ReservationSection() {
     setSubmittedPreview({ ...form, name: trimmedName });
   };
 
-  const selectedGuestLabel =
-    t.reservation.guestOptions[
-      submittedPreview ? submittedPreview.guestIndex : form.guestIndex
-    ] || t.reservation.guestOptions[2];
+  const selectedOccasionLabel =
+    t.reservation.occasionOptions[
+      submittedPreview ? submittedPreview.occasionIndex : form.occasionIndex
+    ] || t.reservation.occasionOptions[0];
 
   const whatsappSummaryHref = submittedPreview
-    ? `https://wa.me/919033246071?text=${encodeURIComponent(
-        `Hello Cafe Pride, I would like to request a table:\nName: ${submittedPreview.name}\nPhone: ${submittedPreview.phone}\nDate: ${submittedPreview.date}\nTime: ${submittedPreview.time}\nParty Size: ${selectedGuestLabel}${
+    ? `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(
+        `Hello Black Bird's Cafe, I would like to inquire:\nName: ${submittedPreview.name}\nPhone: ${submittedPreview.phone}\nDate: ${submittedPreview.date}\nTime: ${submittedPreview.time}\nOccasion / Guests: ${selectedOccasionLabel}${
           submittedPreview.specialRequest
             ? `\nSpecial Request: ${submittedPreview.specialRequest}`
             : ''
@@ -99,48 +99,48 @@ export const ReservationSection = memo(function ReservationSection() {
   return (
     <section
       id="reserve"
-      className="relative bg-[#F5F1E8] text-[#131816] py-20 sm:py-28 lg:py-32"
+      className="relative bg-[#F4EFE6] text-[#141110] py-20 sm:py-28 lg:py-32"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Info */}
           <div className="lg:col-span-5">
             <Reveal3D>
-              <p className="text-xs tracking-[0.22em] uppercase text-[#9A7B4F] font-semibold mb-3">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#B54E14] font-semibold mb-3">
                 {t.reservation.eyebrow}
               </p>
               <h2
-                className="font-display font-medium text-[#0D241C] leading-[1.1] tracking-tight text-balance mb-5"
+                className="font-display font-medium text-[#0A0A0C] leading-[1.1] tracking-tight text-balance mb-5"
                 style={{ fontSize: 'clamp(2.05rem, 3.6vw, 3.35rem)' }}
               >
                 {t.reservation.headline}
               </h2>
-              <p className="text-base text-[#131816]/80 leading-relaxed mb-8">
+              <p className="text-base text-[#141110]/80 leading-relaxed mb-8">
                 {t.reservation.description}
               </p>
 
-              <div className="space-y-4 pt-6 border-t border-[#131816]/12 text-sm">
+              <div className="space-y-4 pt-6 border-t border-[#141110]/12 text-sm">
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#0D241C] shrink-0 mt-1" />
+                  <Clock className="w-4 h-4 text-[#B54E14] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-[#0D241C]">
-                      {t.reservation.eveningTitle}
+                    <p className="font-semibold text-[#0A0A0C]">
+                      {t.reservation.hoursTitle}
                     </p>
-                    <p className="text-[#131816]/70 mt-0.5">
-                      {t.reservation.eveningSub}
+                    <p className="text-[#141110]/75 mt-0.5">
+                      {t.reservation.hoursSub}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#0D241C] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-[#B54E14] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-[#0D241C]">
+                    <p className="font-semibold text-[#0A0A0C]">
                       {t.reservation.deskTitle}
                     </p>
                     <a
                       href={RESTAURANT_INFO.phoneHref}
-                      className="text-[#9A7B4F] hover:text-[#0D241C] font-medium tabular-nums transition-colors"
+                      className="text-[#B54E14] hover:text-[#0A0A0C] font-medium tabular-nums transition-colors"
                     >
                       {RESTAURANT_INFO.phoneDisplay}
                     </a>
@@ -148,10 +148,10 @@ export const ReservationSection = memo(function ReservationSection() {
                 </div>
               </div>
 
-              <div className="mt-8 bg-[#EAE3D5] border border-[#9A7B4F]/30 rounded-sm p-4 flex items-start gap-3 text-xs text-[#131816]/80 leading-relaxed">
-                <Info className="w-4 h-4 text-[#9A7B4F] shrink-0 mt-0.5" />
+              <div className="mt-8 bg-[#E7DFD1] border border-[#C9A45C]/35 rounded-sm p-4 flex items-start gap-3 text-xs text-[#141110]/80 leading-relaxed">
+                <Info className="w-4 h-4 text-[#B54E14] shrink-0 mt-0.5" />
                 <p>
-                  <span className="font-semibold text-[#0D241C]">
+                  <span className="font-semibold text-[#0A0A0C]">
                     {t.reservation.demoLabel}
                   </span>{' '}
                   {t.reservation.demoNote}
@@ -160,63 +160,63 @@ export const ReservationSection = memo(function ReservationSection() {
             </Reveal3D>
           </div>
 
-          {/* Right Interactive Reservation Card */}
+          {/* Right Interactive Inquiry Card */}
           <div className="lg:col-span-7">
             <Reveal3D delay={0.1}>
-              <div className="bg-[#0D241C] text-[#F5F1E8] border border-[#C9A96E]/35 rounded-sm p-5 sm:p-8 lg:p-10 shadow-md">
+              <div className="bg-[#121216] text-[#F6F2EA] border border-[#C9A45C]/30 rounded-sm p-5 sm:p-8 lg:p-10 shadow-lg">
                 {submittedPreview ? (
                   <div className="space-y-6">
-                    <div className="border-b border-[#C9A96E]/25 pb-5">
-                      <span className="text-xs uppercase tracking-widest text-[#DFC592] font-semibold">
+                    <div className="border-b border-[#C9A45C]/25 pb-5">
+                      <span className="text-xs uppercase tracking-widest text-[#EA7D3A] font-semibold">
                         {t.reservation.previewTag}
                       </span>
-                      <h3 className="font-display text-3xl text-[#F5F1E8] mt-2">
+                      <h3 className="font-display text-3xl text-[#F6F2EA] mt-2">
                         {t.reservation.previewHeading}
                       </h3>
-                      <p className="text-sm text-[#EAE3D5]/80 mt-2 leading-relaxed">
+                      <p className="text-sm text-[#DDD5C7]/85 mt-2 leading-relaxed">
                         {t.reservation.previewBody}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0B0E0D]/55 border border-[#C9A96E]/20 rounded-sm p-5 text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0A0A0C]/70 border border-[#C9A45C]/20 rounded-sm p-5 text-sm">
                       <div>
-                        <span className="text-xs text-[#C9A96E] block">
+                        <span className="text-xs text-[#EA7D3A] block">
                           {t.reservation.guestNameLabel}
                         </span>
-                        <span className="font-medium text-[#F5F1E8]">
+                        <span className="font-medium text-[#F6F2EA]">
                           {submittedPreview.name}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs text-[#C9A96E] block">
+                        <span className="text-xs text-[#EA7D3A] block">
                           {t.reservation.phoneLabel}
                         </span>
-                        <span className="font-medium text-[#F5F1E8] tabular-nums">
+                        <span className="font-medium text-[#F6F2EA] tabular-nums">
                           {submittedPreview.phone}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs text-[#C9A96E] block">
+                        <span className="text-xs text-[#EA7D3A] block">
                           {t.reservation.dateTimeLabel}
                         </span>
-                        <span className="font-medium text-[#F5F1E8] tabular-nums">
+                        <span className="font-medium text-[#F6F2EA] tabular-nums">
                           {submittedPreview.date} · {submittedPreview.time}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs text-[#C9A96E] block">
-                          {t.reservation.partySizeLabel}
+                        <span className="text-xs text-[#EA7D3A] block">
+                          {t.reservation.occasionLabel}
                         </span>
-                        <span className="font-medium text-[#F5F1E8]">
-                          {selectedGuestLabel}
+                        <span className="font-medium text-[#F6F2EA]">
+                          {selectedOccasionLabel}
                         </span>
                       </div>
                       {submittedPreview.specialRequest && (
-                        <div className="sm:col-span-2 pt-2 border-t border-[#C9A96E]/15">
-                          <span className="text-xs text-[#C9A96E] block">
+                        <div className="sm:col-span-2 pt-2 border-t border-[#C9A45C]/15">
+                          <span className="text-xs text-[#EA7D3A] block">
                             {t.reservation.specialRequestLabel}
                           </span>
-                          <span className="text-[#EAE3D5]/90">
+                          <span className="text-[#DDD5C7]/90">
                             {submittedPreview.specialRequest}
                           </span>
                         </div>
@@ -226,7 +226,7 @@ export const ReservationSection = memo(function ReservationSection() {
                     <div className="flex flex-col sm:flex-row gap-3 pt-2">
                       <a
                         href={RESTAURANT_INFO.phoneHref}
-                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 bg-[#D96827] text-[#0A0A0C] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#EA7D3A] transition-colors text-center whitespace-normal sm:whitespace-nowrap"
                       >
                         <Phone className="w-4 h-4 shrink-0" />
                         <span>
@@ -238,9 +238,9 @@ export const ReservationSection = memo(function ReservationSection() {
                         href={whatsappSummaryHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 border border-[#C9A96E]/45 text-[#F5F1E8] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#DFC592] hover:bg-[#0B0E0D]/40 transition-colors text-center whitespace-normal sm:whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 border border-[#C9A45C]/45 text-[#F6F2EA] font-medium text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:border-[#D96827] hover:bg-[#18171C] transition-colors text-center whitespace-normal sm:whitespace-nowrap"
                       >
-                        <MessageCircle className="w-4 h-4 text-[#C9A96E] shrink-0" />
+                        <MessageCircle className="w-4 h-4 text-[#EA7D3A] shrink-0" />
                         <span>{t.reservation.whatsappBtn}</span>
                       </a>
                     </div>
@@ -248,18 +248,18 @@ export const ReservationSection = memo(function ReservationSection() {
                     <button
                       type="button"
                       onClick={() => setSubmittedPreview(null)}
-                      className="text-xs uppercase tracking-widest text-[#DFC592] hover:text-[#F5F1E8] underline underline-offset-4 transition-colors"
+                      className="text-xs uppercase tracking-widest text-[#DFC07D] hover:text-[#F6F2EA] underline underline-offset-4 transition-colors"
                     >
                       {t.reservation.modifyBtn}
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A96E]/20 pb-4 mb-2">
-                      <h3 className="font-display text-2xl sm:text-3xl text-[#F5F1E8]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A45C]/20 pb-4 mb-2">
+                      <h3 className="font-display text-2xl sm:text-3xl text-[#F6F2EA]">
                         {t.reservation.formTitle}
                       </h3>
-                      <span className="text-xs text-[#DFC592]">
+                      <span className="text-xs text-[#EA7D3A]">
                         {t.reservation.formTag}
                       </span>
                     </div>
@@ -267,7 +267,7 @@ export const ReservationSection = memo(function ReservationSection() {
                     {errorKey && (
                       <div
                         role="alert"
-                        className="flex items-center gap-2.5 px-4 py-3 bg-[#3A1616] border border-[#E58A8A]/40 rounded-sm text-xs sm:text-sm text-[#FAD2D2]"
+                        className="flex items-center gap-2.5 px-4 py-3 bg-[#3B1813] border border-[#EA7D3A]/45 rounded-sm text-xs sm:text-sm text-[#FADAD4]"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" />
                         <span>{t.reservation.errors[errorKey]}</span>
@@ -278,7 +278,7 @@ export const ReservationSection = memo(function ReservationSection() {
                       <div>
                         <label
                           htmlFor="res-name"
-                          className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                          className="block text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                         >
                           {t.reservation.nameInputLabel}
                         </label>
@@ -291,14 +291,14 @@ export const ReservationSection = memo(function ReservationSection() {
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, name: e.target.value }))
                           }
-                          className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] placeholder:text-[#DDD5C7]/40 focus:outline-none focus:border-[#D96827]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="res-phone"
-                          className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                          className="block text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                         >
                           {t.reservation.phoneInputLabel}
                         </label>
@@ -314,7 +314,7 @@ export const ReservationSection = memo(function ReservationSection() {
                               phone: e.target.value,
                             }))
                           }
-                          className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] placeholder:text-[#EAE3D5]/40 tabular-nums focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] placeholder:text-[#DDD5C7]/40 tabular-nums focus:outline-none focus:border-[#D96827]"
                         />
                       </div>
                     </div>
@@ -323,7 +323,7 @@ export const ReservationSection = memo(function ReservationSection() {
                       <div className="min-w-0">
                         <label
                           htmlFor="res-date"
-                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                         >
                           <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>{t.reservation.dateInputLabel}</span>
@@ -337,14 +337,14 @@ export const ReservationSection = memo(function ReservationSection() {
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, date: e.target.value }))
                           }
-                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] tabular-nums focus:outline-none focus:border-[#D96827]"
                         />
                       </div>
 
                       <div className="min-w-0">
                         <label
                           htmlFor="res-time"
-                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                         >
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>{t.reservation.timeInputLabel}</span>
@@ -355,13 +355,13 @@ export const ReservationSection = memo(function ReservationSection() {
                           onChange={(e) =>
                             setForm((prev) => ({ ...prev, time: e.target.value }))
                           }
-                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] tabular-nums focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] tabular-nums focus:outline-none focus:border-[#D96827]"
                         >
                           {TIME_SLOTS.map((slot) => (
                             <option
                               key={slot}
                               value={slot}
-                              className="bg-[#0B0E0D]"
+                              className="bg-[#0A0A0C]"
                             >
                               {slot}
                             </option>
@@ -371,28 +371,28 @@ export const ReservationSection = memo(function ReservationSection() {
 
                       <div className="min-w-0">
                         <label
-                          htmlFor="res-guests"
-                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                          htmlFor="res-occasion"
+                          className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                         >
                           <Users className="w-3.5 h-3.5 shrink-0" />
-                          <span>{t.reservation.guestsInputLabel}</span>
+                          <span>{t.reservation.occasionInputLabel}</span>
                         </label>
                         <select
-                          id="res-guests"
-                          value={form.guestIndex}
+                          id="res-occasion"
+                          value={form.occasionIndex}
                           onChange={(e) =>
                             setForm((prev) => ({
                               ...prev,
-                              guestIndex: Number(e.target.value),
+                              occasionIndex: Number(e.target.value),
                             }))
                           }
-                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] focus:outline-none focus:border-[#C9A96E]"
+                          className="w-full min-w-0 px-3.5 sm:px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] focus:outline-none focus:border-[#D96827]"
                         >
-                          {t.reservation.guestOptions.map((opt, idx) => (
+                          {t.reservation.occasionOptions.map((opt, idx) => (
                             <option
                               key={opt}
                               value={idx}
-                              className="bg-[#0B0E0D]"
+                              className="bg-[#0A0A0C]"
                             >
                               {opt}
                             </option>
@@ -404,7 +404,7 @@ export const ReservationSection = memo(function ReservationSection() {
                     <div>
                       <label
                         htmlFor="res-request"
-                        className="block text-xs uppercase tracking-wider text-[#DFC592] mb-2"
+                        className="block text-xs uppercase tracking-wider text-[#DFC07D] mb-2"
                       >
                         {t.reservation.requestInputLabel}
                       </label>
@@ -419,19 +419,19 @@ export const ReservationSection = memo(function ReservationSection() {
                             specialRequest: e.target.value,
                           }))
                         }
-                        className="w-full px-4 py-3 bg-[#0B0E0D]/65 border border-[#C9A96E]/30 rounded-sm text-sm text-[#F5F1E8] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#C9A96E] resize-none"
+                        className="w-full px-4 py-3 bg-[#0A0A0C]/80 border border-[#C9A45C]/30 rounded-sm text-sm text-[#F6F2EA] placeholder:text-[#DDD5C7]/40 focus:outline-none focus:border-[#D96827] resize-none"
                       />
                     </div>
 
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 bg-[#C9A96E] text-[#0B0E0D] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#DFC592] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]"
+                        className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 bg-[#D96827] text-[#0A0A0C] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-sm hover:bg-[#EA7D3A] transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6F2EA]"
                       >
                         {t.reservation.submitBtn}
                       </button>
 
-                      <span className="text-xs text-[#EAE3D5]/70">
+                      <span className="text-xs text-[#DDD5C7]/75">
                         {t.reservation.footerHint}
                       </span>
                     </div>

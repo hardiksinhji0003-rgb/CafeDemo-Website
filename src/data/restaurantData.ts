@@ -1,335 +1,363 @@
 export const RESTAURANT_INFO = {
-  name: 'Cafe Pride',
-  category: 'Fusion Restaurant',
-  rating: '4.7',
-  reviewCount: 114,
-  priceRange: '₹600–₹800 per person',
+  name: "Black Bird's Cafe",
+  businessType: 'Cafe & Restaurant',
+  rating: '4.4',
+  reviewCount: 479,
   address:
-    'The Plutus, Opp. Ashka Hospital, Above Pantaloons and Croma, Sargasan, Gandhinagar, Gujarat 382419, India.',
-  shortLocation: 'The Plutus, Sargasan, Gandhinagar',
-  phoneDisplay: '090332 46071',
-  phoneHref: 'tel:+919033246071',
+    '325, Pearl Villa and Plaza, Near Shalby Hospital, Naroda, Ahmedabad, Gujarat 382350.',
+  shortLocation: 'Pearl Villa and Plaza, Naroda, Ahmedabad',
+  phoneDisplay: '+91 93166 76958',
+  phoneHref: 'tel:+919316676958',
+  whatsappNumber: '919316676958',
   whatsappHref:
-    'https://wa.me/919033246071?text=Hello%20Cafe%20Pride%2C%20I%20would%20like%20to%20inquire%20about%20dining%20and%20table%20availability.',
-  closingTime: '11:00 PM',
-  highlight: 'Rooftop Seating',
-  googleProfileUrl: 'https://share.google/fzbG1OWtA9kCdrXea',
-  mapsUrl: 'https://maps.app.goo.gl/YbrxoQoBniWsaock9',
+    "https://wa.me/919316676958?text=Hello%20Black%20Bird's%20Cafe%2C%20I%20would%20like%20to%20inquire%20about%20dining%2C%20takeaway%2C%20or%20celebration%20bookings.",
+  openingHours: 'Every day, 10:00 AM – 11:00 PM',
+  services: ['Dine-in', 'Takeaway'],
+  celebrations: [
+    'Birthday Parties',
+    'Anniversary Celebrations',
+    'All Types of Celebrations',
+  ],
+  mapsUrl: 'https://maps.app.goo.gl/irsnTZGZz3AUNiVLA',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=The%20Plutus%2C%20Sargasan%2C%20Gandhinagar%2C%20Gujarat%20382419%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed',
-  services: [
-    'Dine-in',
-    'Kerbside Pickup',
-    'Delivery',
-    'Takeaway',
-    'No-contact Delivery',
-  ],
-  features: [
-    'Rooftop Seating',
-    'Group Dining',
-    'Good for Kids',
-    'Free Parking',
-    'Free Street Parking',
-    'NFC Mobile Payments',
-  ],
+    'https://maps.google.com/maps?q=325%2C%20Pearl%20Villa%20and%20Plaza%2C%20Near%20Shalby%20Hospital%2C%20Naroda%2C%20Ahmedabad%2C%20Gujarat%20382350&t=&z=15&ie=UTF8&iwloc=&output=embed',
 } as const;
 
 /**
- * CAFE PRIDE PHOTOGRAPHY ASSETS
- * High-res widescreen (1672x941) & square culinary/ambience shots
- * stored in /public/assets/aistudio/
+ * BLACK BIRD'S CAFE MEDIA SLOTS
+ * Slots stay empty ("") until original Black Bird's Cafe photos are uploaded.
+ * ResilientImage renders branded matte-black & burnt-orange visual frames with
+ * zero broken image requests and zero recycled or AI food photography.
  */
 export const RESTAURANT_IMAGES = {
-  // High-res widescreen venue & signature dish shots (1672x941)
-  interiorAngle: '/assets/aistudio/image_1e1a0af5.png',
-  interiorPanoramic: '/assets/aistudio/image_03aad2da.png',
-  interiorGrand: '/assets/aistudio/image_7fd74495.png',
-  interiorTables: '/assets/aistudio/image_b2a9c291.png',
-  signatureStarterWide: '/assets/aistudio/image_c303841e.png',
-
-  // Rooftop evening backdrop + real Cafe Pride terrace shot
-  rooftopNightBackdrop: '/src/assets/images/rooftop_night_ambience_1796294434062.jpg',
-  rooftopTerraceReal: '/assets/aistudio/image_fe38e637.png',
-
-  // Venue detail & ambience shots (200x200)
-  interiorFourTop: '/assets/aistudio/image_5252dcf9.png',
-  tableFlorals: '/assets/aistudio/image_20f34e3c.png',
-
-  // Culinary & beverage photography (200x200)
-  mocktailsLayered: '/assets/aistudio/image_44fe6a74.png',
-  tandooriTrio: '/assets/aistudio/image_4ed2d587.png',
-  wokCrispyVeggies: '/assets/aistudio/image_b356a51a.png',
-  glazedPaneerRow: '/assets/aistudio/image_efc81055.png',
-  mezzeClose: '/assets/aistudio/image_8cce23f3.png',
-  mezzePlatter: '/assets/aistudio/image_53e082ad.png',
-  mezzeCrisps: '/assets/aistudio/image_7f54ee55.png',
-  stuffedWrap: '/assets/aistudio/image_2f2885d2.png',
-  pennePasta: '/assets/aistudio/image_7f0d755c.png',
-  pizzaVeggieBoard: '/assets/aistudio/image_f3f6766a.png',
-  pizzaClassicBoard: '/assets/aistudio/image_83573f23.png',
-  dessertSpheres: '/assets/aistudio/image_6f0ca676.png',
+  heroShowcase: '',
+  aboutShowcase: '',
+  experienceBackdrop: '',
+  experienceHighlight: '',
+  celebrationsBirthday: '',
+  celebrationsAnniversary: '',
+  celebrationsGathering: '',
 } as const;
 
-export interface EditableMenuItem {
+export interface MenuCategorySlot {
   id: string;
-  slotCode: string;
-  title: string;
-  description: string;
-  priceLabel: string;
-  note: string;
-  thumbnail: string;
-  thumbnailAlt: string;
-  isPlaceholder: true;
-}
-
-export interface EditableMenuCategory {
-  id: string;
+  code: string;
   name: string;
   subtitle: string;
   featuredImage: string;
-  featuredIsCompact?: boolean;
   imageAlt: string;
   imageCaption: string;
-  items: EditableMenuItem[];
+  slots: Array<{
+    id: string;
+    slotCode: string;
+    title: string;
+    description: string;
+    priceLabel: string;
+    note: string;
+    thumbnail: string;
+    thumbnailAlt: string;
+  }>;
 }
 
 /**
- * EDITABLE MENU DATA STRUCTURE
- * ---------------------------------------------------------------------------
- * Each slot displays real Cafe Pride culinary photography paired with an
- * editable dish title and price placeholder until finalized menu details
- * are supplied.
+ * 9 VERIFIED BLACK BIRD'S CAFE FOOD CATEGORIES
+ * Exact dishes & prices will be populated strictly from uploaded menu images.
  */
-export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
+export const MENU_CATEGORIES: MenuCategorySlot[] = [
   {
-    id: 'starters',
-    name: 'Small Plates & Starters',
-    subtitle: 'Category Layout · Editable Culinary Slots',
-    featuredImage: RESTAURANT_IMAGES.signatureStarterWide,
-    imageAlt: 'Cafe Pride crispy glazed starter platter garnished with sesame and herbs',
-    imageCaption: 'Cafe Pride Kitchen · Crispy Glazed Platter Showcase',
-    items: [
+    id: 'pizza',
+    code: '01',
+    name: 'Pizza',
+    subtitle: 'Category 01 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Pizza Showcase",
+    imageCaption: "Black Bird's Cafe · Pizza Selection",
+    slots: [
       {
-        id: 'starter-01',
+        id: 'pizza-01',
         slotCode: '01',
-        title: 'Starter Dish Slot 01 (Editable)',
+        title: 'Pizza Menu Items (From Menu Photo)',
         description:
-          'Prepared placeholder for the grilled trio platter pictured here — insert confirmed dish name, marinade notes, and portion details.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.tandooriTrio,
-        thumbnailAlt: 'Cafe Pride grilled starter trio platters with green chutney',
-        isPlaceholder: true,
+          "Upload Black Bird's Cafe pizza menu image to display exact pizza varieties and verified prices here.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Pizza thumbnail slot",
       },
       {
-        id: 'starter-02',
+        id: 'pizza-02',
         slotCode: '02',
-        title: 'Starter Dish Slot 02 (Editable)',
+        title: 'Specialty Pizza Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for the wok-tossed crispy vegetable dish shown — replace with confirmed dish title and spice level.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.wokCrispyVeggies,
-        thumbnailAlt: 'Cafe Pride wok-tossed crispy vegetables with sesame and scallions',
-        isPlaceholder: true,
-      },
-      {
-        id: 'starter-03',
-        slotCode: '03',
-        title: 'Starter Dish Slot 03 (Editable)',
-        description:
-          'Prepared placeholder for the glazed cottage cheese appetizer shown — update with confirmed dish name and sauce description.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.glazedPaneerRow,
-        thumbnailAlt: 'Cafe Pride glazed paneer cubes garnished with peppers and basil',
-        isPlaceholder: true,
-      },
-      {
-        id: 'starter-04',
-        slotCode: '04',
-        title: 'Starter Dish Slot 04 (Editable)',
-        description:
-          'Prepared placeholder for the Mediterranean-style mezze & dip pairing shown — customize with confirmed ingredients and pricing.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.mezzeClose,
-        thumbnailAlt: 'Cafe Pride mezze dip, crisp salad, and savory bites on wooden board',
-        isPlaceholder: true,
+          'Ready to display additional house-special or classic pizzas directly from your uploaded menu card.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Pizza dish slot",
       },
     ],
   },
   {
-    id: 'mains',
-    name: 'Fusion Mains & Platters',
-    subtitle: 'Category Layout · Editable Culinary Slots',
-    featuredImage: RESTAURANT_IMAGES.interiorTables,
-    imageAlt: 'Cafe Pride set dining tables prepared for main course service',
-    imageCaption: 'Cafe Pride Dining Hall · Main Course Table Service',
-    items: [
+    id: 'burgers',
+    code: '02',
+    name: 'Burgers',
+    subtitle: 'Category 02 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Burgers Showcase",
+    imageCaption: "Black Bird's Cafe · Burgers Selection",
+    slots: [
       {
-        id: 'main-01',
+        id: 'burgers-01',
         slotCode: '01',
-        title: 'Main Course Slot 01 (Editable)',
+        title: 'Burger Menu Items (From Menu Photo)',
         description:
-          'Prepared placeholder for the gourmet penne pasta dish pictured — update with confirmed sauce style, toppings, and price.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.pennePasta,
-        thumbnailAlt: 'Cafe Pride penne pasta with olives, herbs, and cherry tomato',
-        isPlaceholder: true,
+          "Upload Black Bird's Cafe burger menu photo to populate exact burger names and verified prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Burgers thumbnail slot",
       },
       {
-        id: 'main-02',
+        id: 'burgers-02',
         slotCode: '02',
-        title: 'Main Course Slot 02 (Editable)',
+        title: 'Signature Burger Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for the signature artisanal pizza shown — replace with confirmed crust size, toppings, and price.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.pizzaVeggieBoard,
-        thumbnailAlt: 'Cafe Pride artisanal vegetable and olive pizza on wooden board',
-        isPlaceholder: true,
-      },
-      {
-        id: 'main-03',
-        slotCode: '03',
-        title: 'Main Course Slot 03 (Editable)',
-        description:
-          'Prepared placeholder for the classic cheese pizza pictured — customize with confirmed house name and price.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.pizzaClassicBoard,
-        thumbnailAlt: 'Cafe Pride freshly baked pizza served on dark wooden peel',
-        isPlaceholder: true,
-      },
-      {
-        id: 'main-04',
-        slotCode: '04',
-        title: 'Main Course Slot 04 (Editable)',
-        description:
-          'Prepared placeholder for the full sharing platter shown — ideal for group dining and rooftop gatherings.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.mezzePlatter,
-        thumbnailAlt: 'Cafe Pride sharing mezze platter with dips, crisps, and salad',
-        isPlaceholder: true,
+          'Ready for classic, cheese, or signature burger selections directly from your menu card.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Burgers dish slot",
       },
     ],
   },
   {
-    id: 'beverages',
-    name: 'Beverages & Quick Bites',
-    subtitle: 'Category Layout · Editable Beverage & Bite Slots',
-    featuredImage: RESTAURANT_IMAGES.interiorPanoramic,
-    imageAlt: 'Cafe Pride evening lounge and beverage counter atmosphere',
-    imageCaption: 'Cafe Pride Lounge · Evening Refreshments & Service',
-    items: [
+    id: 'sandwiches',
+    code: '03',
+    name: 'Sandwiches',
+    subtitle: 'Category 03 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Sandwiches Showcase",
+    imageCaption: "Black Bird's Cafe · Sandwiches Selection",
+    slots: [
       {
-        id: 'bev-01',
+        id: 'sandwiches-01',
         slotCode: '01',
-        title: 'Beverage Slot 01 (Editable)',
+        title: 'Sandwich Menu Items (From Menu Photo)',
         description:
-          'Prepared placeholder for Cafe Pride’s signature layered mocktails shown — insert confirmed drink names and pricing.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.mocktailsLayered,
-        thumbnailAlt: 'Cafe Pride signature layered mocktails served in tall glasses',
-        isPlaceholder: true,
+          "Upload Black Bird's Cafe sandwich menu image to show verified grilled, club, and toast options.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Sandwiches thumbnail slot",
       },
       {
-        id: 'bev-02',
+        id: 'sandwiches-02',
         slotCode: '02',
-        title: 'Cafe Bite Slot 02 (Editable)',
+        title: 'Grilled Sandwich Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for the artisan stuffed wrap and dip pictured — update with filling options and price.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.stuffedWrap,
-        thumbnailAlt: 'Cafe Pride stuffed wrap served with house dipping sauce',
-        isPlaceholder: true,
-      },
-      {
-        id: 'bev-03',
-        slotCode: '03',
-        title: 'Sharing Bite Slot 03 (Editable)',
-        description:
-          'Prepared placeholder for crisp flatbread strips & dip pairings shown — tailored for relaxed evening tables.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.mezzeCrisps,
-        thumbnailAlt: 'Cafe Pride lavash crisps with creamy dip and fresh herb salad',
-        isPlaceholder: true,
-      },
-      {
-        id: 'bev-04',
-        slotCode: '04',
-        title: 'Beverage Slot 04 (Editable)',
-        description:
-          'Prepared placeholder for specialty coffees, coolers, or mocktail pairings served until 11:00 PM.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.tableFlorals,
-        thumbnailAlt: 'Cafe Pride table floral centerpiece and dining backdrop',
-        isPlaceholder: true,
+          'Prepared to mirror exact sandwich names and prices from the cafe menu photograph.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Sandwiches dish slot",
       },
     ],
   },
   {
-    id: 'desserts',
-    name: 'Desserts & Finales',
-    subtitle: 'Category Layout · Editable Dessert Slots',
-    featuredImage: RESTAURANT_IMAGES.interiorGrand,
-    imageAlt: 'Cafe Pride spacious interior dining room during evening service',
-    imageCaption: 'Cafe Pride Dining Hall · Evening Dessert Service',
-    items: [
+    id: 'thick-shakes',
+    code: '04',
+    name: 'Thick Shakes',
+    subtitle: 'Category 04 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Thick Shakes Showcase",
+    imageCaption: "Black Bird's Cafe · Thick Shakes Selection",
+    slots: [
       {
-        id: 'des-01',
+        id: 'shakes-01',
         slotCode: '01',
-        title: 'Dessert Slot 01 (Editable)',
+        title: 'Thick Shake Items (From Menu Photo)',
         description:
-          'Prepared placeholder for the pistachio-garnished dessert spheres shown on a speckled plate — add confirmed dessert name and price.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.dessertSpheres,
-        thumbnailAlt: 'Cafe Pride pistachio-topped dessert spheres with chocolate drizzle',
-        isPlaceholder: true,
+          "Upload Black Bird's Cafe beverage & shake menu image to populate exact shake flavors and prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Thick Shakes thumbnail slot",
       },
       {
-        id: 'des-02',
+        id: 'shakes-02',
         slotCode: '02',
-        title: 'Dessert Slot 02 (Editable)',
+        title: 'Special Thick Shake Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for warm sweets and patisserie favorites suited for family and group dining.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.rooftopTerraceReal,
-        thumbnailAlt: 'Cafe Pride evening rooftop table with floral arrangement',
-        isPlaceholder: true,
+          'Ready for chocolate, oreo, berry, or signature thick shakes listed on your cafe menu.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Thick Shakes dish slot",
+      },
+    ],
+  },
+  {
+    id: 'maggi',
+    code: '05',
+    name: 'Maggi',
+    subtitle: 'Category 05 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Maggi Showcase",
+    imageCaption: "Black Bird's Cafe · Maggi Selection",
+    slots: [
+      {
+        id: 'maggi-01',
+        slotCode: '01',
+        title: 'Maggi Varieties (From Menu Photo)',
+        description:
+          "Upload Black Bird's Cafe Maggi menu section to display exact styles and verified pricing.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Maggi thumbnail slot",
       },
       {
-        id: 'des-03',
-        slotCode: '03',
-        title: 'Dessert Slot 03 (Editable)',
+        id: 'maggi-02',
+        slotCode: '02',
+        title: 'Chef Special Maggi Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for chilled desserts available for dine-in, takeaway, or delivery until 11:00 PM.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.mocktailsLayered,
-        thumbnailAlt: 'Cafe Pride chilled layered refreshments',
-        isPlaceholder: true,
+          'Prepared to list masala, cheese, or cafe special Maggi entries straight from your menu.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Maggi dish slot",
+      },
+    ],
+  },
+  {
+    id: 'pasta',
+    code: '06',
+    name: 'Pasta',
+    subtitle: 'Category 06 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Pasta Showcase",
+    imageCaption: "Black Bird's Cafe · Pasta Selection",
+    slots: [
+      {
+        id: 'pasta-01',
+        slotCode: '01',
+        title: 'Pasta Menu Items (From Menu Photo)',
+        description:
+          "Upload Black Bird's Cafe pasta menu image to populate exact sauce styles and verified prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Pasta thumbnail slot",
       },
       {
-        id: 'des-04',
-        slotCode: '04',
-        title: 'Dessert Slot 04 (Editable)',
+        id: 'pasta-02',
+        slotCode: '02',
+        title: 'Baked & Saucy Pasta Slot (From Menu Photo)',
         description:
-          'Prepared placeholder for celebratory table desserts and after-dinner pairings.',
-        priceLabel: '₹ — Editable',
-        note: 'Placeholder · Ready for Menu Update',
-        thumbnail: RESTAURANT_IMAGES.interiorFourTop,
-        thumbnailAlt: 'Cafe Pride cozy four-seat dining table setup',
-        isPlaceholder: true,
+          'Ready to showcase white, red, pink, or baked pasta items directly from the menu card.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Pasta dish slot",
+      },
+    ],
+  },
+  {
+    id: 'frankie',
+    code: '07',
+    name: 'Frankie',
+    subtitle: 'Category 07 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Frankie Showcase",
+    imageCaption: "Black Bird's Cafe · Frankie Selection",
+    slots: [
+      {
+        id: 'frankie-01',
+        slotCode: '01',
+        title: 'Frankie Menu Items (From Menu Photo)',
+        description:
+          "Upload Black Bird's Cafe frankie menu image to display exact rolls and verified prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Frankie thumbnail slot",
+      },
+      {
+        id: 'frankie-02',
+        slotCode: '02',
+        title: 'Loaded Frankie Slot (From Menu Photo)',
+        description:
+          'Ready for exact frankie fillings and prices read directly from your uploaded menu.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Frankie dish slot",
+      },
+    ],
+  },
+  {
+    id: 'chinese',
+    code: '08',
+    name: 'Chinese / Fast Food',
+    subtitle: 'Category 08 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Chinese & Fast Food Showcase",
+    imageCaption: "Black Bird's Cafe · Chinese & Fast Food",
+    slots: [
+      {
+        id: 'chinese-01',
+        slotCode: '01',
+        title: 'Chinese & Fast Food Items (From Menu Photo)',
+        description:
+          "Upload Black Bird's Cafe Chinese/Fast Food menu image to display exact items and prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Chinese thumbnail slot",
+      },
+      {
+        id: 'chinese-02',
+        slotCode: '02',
+        title: 'Noodles & Starters Slot (From Menu Photo)',
+        description:
+          'Prepared for Indo-Chinese starters, noodles, and fast-food favorites straight from your menu.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Fast Food dish slot",
+      },
+    ],
+  },
+  {
+    id: 'coffee-mocktails',
+    code: '09',
+    name: 'Coffee & Mocktails',
+    subtitle: 'Category 09 · Pending Uploaded Menu Image',
+    featuredImage: '',
+    imageAlt: "Black Bird's Cafe Coffee & Mocktails Showcase",
+    imageCaption: "Black Bird's Cafe · Coffee & Mocktails",
+    slots: [
+      {
+        id: 'coffee-01',
+        slotCode: '01',
+        title: 'Coffee & Mocktail Items (From Menu Photo)',
+        description:
+          "Upload Black Bird's Cafe beverage menu image to display exact coffees, coolers, and prices.",
+        priceLabel: '₹ — From Menu',
+        note: 'No Invented Dishes or Prices',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Coffee thumbnail slot",
+      },
+      {
+        id: 'coffee-02',
+        slotCode: '02',
+        title: 'Refreshers & Mocktails Slot (From Menu Photo)',
+        description:
+          'Ready for hot coffees, cold brews, and signature mocktails listed on your cafe menu.',
+        priceLabel: '₹ — From Menu',
+        note: 'Dine-in & Takeaway',
+        thumbnail: '',
+        thumbnailAlt: "Black Bird's Cafe Mocktails dish slot",
       },
     ],
   },
@@ -338,7 +366,7 @@ export const EDITABLE_MENU_CATEGORIES: EditableMenuCategory[] = [
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Spaces & Ambience' | 'Culinary Plates' | 'Beverages & Sweets';
+  category: 'Cafe & Ambience' | 'Food & Beverages' | 'Celebrations';
   caption: string;
   image: string;
   resolutionType: 'wide' | 'square';
@@ -346,166 +374,78 @@ export interface GalleryItem {
 
 export const GALLERY_WIDE_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-wide-1',
-    title: 'Main Dining Room & Linear Ceiling',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Warm architectural ceiling lighting and curved terracotta seating',
-    image: RESTAURANT_IMAGES.interiorAngle,
+    id: 'bbc-wide-1',
+    title: "Black Bird's Cafe Exterior & Signboard",
+    category: 'Cafe & Ambience',
+    caption: "Black Bird's Cafe · 325, Pearl Villa and Plaza, Naroda, Ahmedabad",
+    image: '',
     resolutionType: 'wide',
   },
   {
-    id: 'gal-wide-2',
-    title: 'Crispy Glazed Fusion Platter',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Wok-glazed bites finished with sesame, scallions, and cherry tomatoes',
-    image: RESTAURANT_IMAGES.signatureStarterWide,
+    id: 'bbc-wide-2',
+    title: 'Signature Cafe Dining Hall',
+    category: 'Cafe & Ambience',
+    caption: "Black Bird's Cafe · Welcoming indoor seating for friends and families",
+    image: '',
     resolutionType: 'wide',
   },
   {
-    id: 'gal-wide-3',
-    title: 'Panoramic Evening Lounge',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Open dining floor overlooking twilight windows at The Plutus',
-    image: RESTAURANT_IMAGES.interiorPanoramic,
-    resolutionType: 'wide',
-  },
-  {
-    id: 'gal-wide-4',
-    title: 'Grand Hall & Wall Relief',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Spacious group dining arrangement with sculpted feature wall',
-    image: RESTAURANT_IMAGES.interiorGrand,
-    resolutionType: 'wide',
-  },
-  {
-    id: 'gal-wide-5',
-    title: 'Brass-Trimmed Table Gallery',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Crisp glassware, folded burgundy linens, and fresh floral vases',
-    image: RESTAURANT_IMAGES.interiorTables,
+    id: 'bbc-wide-3',
+    title: 'Signature Food & Beverage Spread',
+    category: 'Food & Beverages',
+    caption: "Black Bird's Cafe · Freshly prepared pizzas, shakes, pasta, and cafe bites",
+    image: '',
     resolutionType: 'wide',
   },
 ];
 
 export const GALLERY_SQUARE_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-sq-1',
-    title: 'Rooftop Evening Florals',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Open-air rooftop tables illuminated for evening dining',
-    image: RESTAURANT_IMAGES.rooftopTerraceReal,
+    id: 'bbc-sq-1',
+    title: 'Birthday Party Setup',
+    category: 'Celebrations',
+    caption: "Black Bird's Cafe · Dedicated space for Birthday Parties in Naroda",
+    image: '',
     resolutionType: 'square',
   },
   {
-    id: 'gal-sq-2',
-    title: 'Signature Layered Mocktails',
-    category: 'Beverages & Sweets',
-    caption: 'Cafe Pride · Vibrant layered refreshments served chilled',
-    image: RESTAURANT_IMAGES.mocktailsLayered,
+    id: 'bbc-sq-2',
+    title: 'Anniversary Celebration Decor',
+    category: 'Celebrations',
+    caption: "Black Bird's Cafe · Intimate table decor for Anniversary Celebrations",
+    image: '',
     resolutionType: 'square',
   },
   {
-    id: 'gal-sq-3',
-    title: 'Tandoori Starter Trio',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Three-style grilled appetizers with mint chutney',
-    image: RESTAURANT_IMAGES.tandooriTrio,
+    id: 'bbc-sq-3',
+    title: 'Handcrafted Pizzas & Pasta',
+    category: 'Food & Beverages',
+    caption: "Black Bird's Cafe · Served fresh from the kitchen every day",
+    image: '',
     resolutionType: 'square',
   },
   {
-    id: 'gal-sq-4',
-    title: 'Artisanal Penne Pasta',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Herb-tossed penne with olives and cherry tomatoes',
-    image: RESTAURANT_IMAGES.pennePasta,
+    id: 'bbc-sq-4',
+    title: 'Burgers, Sandwiches & Frankie',
+    category: 'Food & Beverages',
+    caption: "Black Bird's Cafe · Popular dine-in and takeaway cafe classics",
+    image: '',
     resolutionType: 'square',
   },
   {
-    id: 'gal-sq-5',
-    title: 'Gourmet Garden Pizza',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Stone-baked vegetable and olive pizza on wooden board',
-    image: RESTAURANT_IMAGES.pizzaVeggieBoard,
+    id: 'bbc-sq-5',
+    title: 'Thick Shakes, Coffee & Mocktails',
+    category: 'Food & Beverages',
+    caption: "Black Bird's Cafe · Chilled thick shakes and handcrafted refreshers",
+    image: '',
     resolutionType: 'square',
   },
   {
-    id: 'gal-sq-6',
-    title: 'Wok-Tossed Chili Greens',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Crispy wok vegetables glazed with sesame and scallions',
-    image: RESTAURANT_IMAGES.wokCrispyVeggies,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-7',
-    title: 'Glazed Paneer Presentation',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Seared paneer medallions over spiced reduction',
-    image: RESTAURANT_IMAGES.glazedPaneerRow,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-8',
-    title: 'Mediterranean Sharing Platter',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · House dips, crisps, falafel bites, and herb salad',
-    image: RESTAURANT_IMAGES.mezzePlatter,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-9',
-    title: 'Pistachio Dessert Spheres',
-    category: 'Beverages & Sweets',
-    caption: 'Cafe Pride · Rich chocolate-dusted spheres plated with pistachio',
-    image: RESTAURANT_IMAGES.dessertSpheres,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-10',
-    title: 'Stuffed Artisan Wrap',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Folded warm wrap plated with creamy dipping sauce',
-    image: RESTAURANT_IMAGES.stuffedWrap,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-11',
-    title: 'Classic Cheese Board Pizza',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Served hot on dark hardwood peel with table seasonings',
-    image: RESTAURANT_IMAGES.pizzaClassicBoard,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-12',
-    title: 'Hummus & Herb Tabbouleh',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Freshly plated mezze bowl detail',
-    image: RESTAURANT_IMAGES.mezzeClose,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-13',
-    title: 'Crisp Lavash & Dips',
-    category: 'Culinary Plates',
-    caption: 'Cafe Pride · Hand-cut lavash ribbons with Trio dips',
-    image: RESTAURANT_IMAGES.mezzeCrisps,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-14',
-    title: 'Intimate Four-Seat Table',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Comfortable dining seating arranged for small groups',
-    image: RESTAURANT_IMAGES.interiorFourTop,
-    resolutionType: 'square',
-  },
-  {
-    id: 'gal-sq-15',
-    title: 'Hospitality Table Bouquet',
-    category: 'Spaces & Ambience',
-    caption: 'Cafe Pride · Fresh floral welcome in the main dining hall',
-    image: RESTAURANT_IMAGES.tableFlorals,
+    id: 'bbc-sq-6',
+    title: 'Group & Family Celebrations',
+    category: 'Celebrations',
+    caption: "Black Bird's Cafe · Hosting all types of celebrations until 11:00 PM",
+    image: '',
     resolutionType: 'square',
   },
 ];
@@ -513,61 +453,4 @@ export const GALLERY_SQUARE_ITEMS: GalleryItem[] = [
 export const ALL_GALLERY_ITEMS: GalleryItem[] = [
   ...GALLERY_WIDE_ITEMS,
   ...GALLERY_SQUARE_ITEMS,
-];
-
-export interface VerifiedHighlightCard {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  summary: string;
-  verifiedDetail: string;
-}
-
-export const VERIFIED_PROFILE_HIGHLIGHTS: VerifiedHighlightCard[] = [
-  {
-    id: 'hl-1',
-    index: '01',
-    title: '4.7-Star Google Reputation',
-    category: 'Verified Google Business Profile',
-    summary:
-      'Rated 4.7 out of 5 stars across 114 Google reviews, reflecting consistent guest appreciation for Cafe Pride’s fusion kitchen and hospitality in Sargasan.',
-    verifiedDetail: '4.7 ★ Rating · 114 Google Reviews',
-  },
-  {
-    id: 'hl-2',
-    index: '02',
-    title: 'Signature Rooftop Seating',
-    category: 'Dining Environment',
-    summary:
-      'An open-air rooftop setting elevated above The Plutus, ideal for relaxed evening conversations and dining until 11:00 PM.',
-    verifiedDetail: 'Rooftop Seating · Open until 11:00 PM',
-  },
-  {
-    id: 'hl-3',
-    index: '03',
-    title: 'Built for Groups & Families',
-    category: 'Guest Experience',
-    summary:
-      'Thoughtfully arranged for group dining celebrations and welcoming for guests of all ages with a family-friendly atmosphere.',
-    verifiedDetail: 'Group Dining · Good for Kids',
-  },
-  {
-    id: 'hl-4',
-    index: '04',
-    title: 'Accessible Luxury Value',
-    category: 'Pricing & Convenience',
-    summary:
-      'Modern fusion dining positioned comfortably at ₹600–₹800 per person, supported by free parking and seamless NFC mobile payments.',
-    verifiedDetail: '₹600–₹800 per person · Free Parking · NFC Payments',
-  },
-  {
-    id: 'hl-5',
-    index: '05',
-    title: 'Five Flexible Service Modes',
-    category: 'Service Options',
-    summary:
-      'Enjoy full table service via Dine-in, or order conveniently through Kerbside Pickup, Takeaway, Delivery, and No-contact Delivery.',
-    verifiedDetail: 'Dine-in · Takeaway · Delivery · Kerbside Pickup',
-  },
 ];
