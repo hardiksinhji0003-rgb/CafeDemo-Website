@@ -99,24 +99,24 @@ export const AboutSection = memo(function AboutSection() {
           </div>
 
           {/* Right Column: Framed 3D Floating Brand Visual */}
-          <div className="lg:col-span-6 flex mt-4 lg:mt-0">
-            <Reveal3D delay={0.12} className="w-full flex">
+          <div className="lg:col-span-6 flex items-center justify-center lg:justify-end mt-4 lg:mt-0">
+            <Reveal3D delay={0.12} className="w-full max-w-[460px] flex">
               <div className="w-full flex animate-float-about">
                 <TiltCard3D className="w-full" maxTilt={4}>
-                  <div className="relative h-full min-h-[300px] sm:min-h-[420px] lg:min-h-full bg-[#121216] p-3 sm:p-4 rounded-sm border border-[#C9A45C]/35 flex flex-col">
-                    <div className="relative flex-1 overflow-hidden rounded-sm">
+                  <div className="relative w-full bg-[#121216] p-3 sm:p-4 rounded-sm border border-[#C9A45C]/35 flex flex-col shadow-xl">
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
                       <ResilientImage
                         src={RESTAURANT_IMAGES.aboutShowcase}
-                        alt="Black Bird's Cafe ambience and dining space in Naroda, Ahmedabad"
-                        width={1600}
-                        height={1000}
+                        alt="Black Bird's Cafe entrance doors showing winged bird emblem and celebration details in Naroda, Ahmedabad"
+                        width={1086}
+                        height={1448}
                         fallbackTitle="Black Bird's Cafe"
                         fallbackSubtitle="325, Pearl Villa & Plaza · Naroda"
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/65 via-transparent to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/45 via-transparent to-transparent"
                       />
                     </div>
                     <div className="pt-4 pb-1 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DDD5C7]/90">

@@ -134,22 +134,22 @@ export const HeroSection = memo(function HeroSection() {
             >
               <TiltCard3D maxTilt={4.5}>
                 <div className="bg-[#121216]/95 border border-[#C9A45C]/30 rounded-sm p-3.5 sm:p-4 shadow-2xl">
-                  <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden rounded-sm border border-[#D96827]/25">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#D96827]/25">
                     <ResilientImage
                       src={RESTAURANT_IMAGES.heroShowcase}
-                      alt="Black Bird's Cafe visual showcase at Pearl Villa and Plaza, Naroda, Ahmedabad"
-                      width={1200}
-                      height={900}
+                      alt="Black Bird's Cafe brick signage wall and lounge seating at Pearl Villa and Plaza, Naroda, Ahmedabad"
+                      width={1448}
+                      height={1086}
                       loading="eager"
                       decoding="sync"
                       fetchPriority="high"
                       fallbackTitle="Black Bird's Cafe"
                       fallbackSubtitle="Naroda · Ahmedabad"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/80 via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/65 via-transparent to-transparent"
                     />
                     <div className="absolute top-3 left-3 flex items-center gap-2 bg-[#0A0A0C]/85 border border-[#C9A45C]/35 px-3 py-1.5 rounded-sm">
                       <BlackBirdLogo size={20} />

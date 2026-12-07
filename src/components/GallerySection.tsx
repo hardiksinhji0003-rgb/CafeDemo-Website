@@ -156,6 +156,11 @@ export const GallerySection = memo(function GallerySection() {
                   spanClass = 'md:col-span-12 aspect-[16/9]';
                 } else if (visibleWide.length === 2) {
                   spanClass = 'md:col-span-6 aspect-[16/10]';
+                } else if (visibleWide.length === 5) {
+                  spanClass =
+                    idx < 2
+                      ? 'md:col-span-6 aspect-[16/10]'
+                      : 'md:col-span-4 aspect-[16/10]';
                 } else if (visibleWide.length >= 3) {
                   spanClass =
                     idx === 0
@@ -221,11 +226,11 @@ export const GallerySection = memo(function GallerySection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
               {visibleSquare.map((item, idx) => {
                 const loc = t.gallery.items[item.id] || item;
                 return (
-                  <Reveal3D key={item.id} delay={(idx % 6) * 0.04}>
+                  <Reveal3D key={item.id} delay={(idx % 5) * 0.04}>
                     <TiltCard3D maxTilt={4}>
                       <button
                         type="button"
@@ -314,22 +319,22 @@ export const GallerySection = memo(function GallerySection() {
               <div
                 className={`relative w-full overflow-hidden rounded-sm border border-[#C9A45C]/25 bg-[#121216] flex items-center justify-center ${
                   activeItem.resolutionType === 'wide'
-                    ? 'aspect-[16/9]'
-                    : 'py-6 sm:py-8 px-4 sm:px-6'
+                    ? 'aspect-[16/10]'
+                    : 'py-4 sm:py-6 px-4 sm:px-6'
                 }`}
               >
                 <ResilientImage
                   src={activeItem.image}
                   alt={activeLocalized.caption}
-                  width={activeItem.resolutionType === 'wide' ? 1600 : 320}
-                  height={activeItem.resolutionType === 'wide' ? 900 : 320}
+                  width={activeItem.resolutionType === 'wide' ? 1600 : 765}
+                  height={activeItem.resolutionType === 'wide' ? 1000 : 1020}
                   loading="eager"
                   fallbackTitle={activeLocalized.title}
                   fallbackSubtitle="Black Bird's Cafe · Naroda"
                   className={
                     activeItem.resolutionType === 'wide'
                       ? 'w-full h-full object-cover'
-                      : 'w-60 h-60 sm:w-72 sm:h-72 object-cover rounded-sm border border-[#C9A45C]/30 shadow-lg'
+                      : 'max-h-[70vh] w-auto max-w-full object-contain rounded-sm border border-[#C9A45C]/30 shadow-lg'
                   }
                 />
 

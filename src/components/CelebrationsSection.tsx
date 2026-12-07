@@ -74,15 +74,15 @@ export const CelebrationsSection = memo(function CelebrationsSection() {
                 <TiltCard3D maxTilt={4}>
                   <article className="h-full bg-[#18171C] border border-[#C9A45C]/25 hover:border-[#D96827]/65 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-colors">
                     <div>
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-[#C9A45C]/20 mb-5">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#C9A45C]/20 mb-5">
                         <ResilientImage
                           src={media.src}
                           alt={media.alt}
                           width={800}
-                          height={500}
+                          height={600}
                           fallbackTitle={card.title}
                           fallbackSubtitle="Black Bird's Cafe"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                         />
                         <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0A0A0C]/85 border border-[#C9A45C]/35 rounded-sm text-[11px] uppercase tracking-wider text-[#EA7D3A]">
                           <Icon className="w-3.5 h-3.5" />

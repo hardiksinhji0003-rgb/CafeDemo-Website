@@ -577,54 +577,118 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       eyebrow: "Visual Showcase · Black Bird's Cafe",
       headline: 'Cafe Ambience, Food & Celebrations',
       subhead:
-        "Preview dedicated visual showcase frames for Black Bird's Cafe in Naroda. Click any frame to inspect it in fullscreen lightbox mode.",
-      photographsSuffix: 'Showcase Frames',
+        "Browse real Black Bird's Cafe interior spaces, signature food plates, and custom celebration setups in Naroda. Click any photo to inspect fullscreen.",
+      photographsSuffix: 'Original Photos',
       filters: {
         all: 'All',
         ambience: 'Cafe & Ambience',
         food: 'Food & Beverages',
         celebrations: 'Celebrations',
       },
-      wideHeading: 'Featured Wide Frames',
-      wideCountSuffix: 'Frames',
-      squareHeading: 'Culinary & Celebration Grid',
-      squareCountSuffix: 'Frames',
+      wideHeading: 'Featured Cafe & Dining Highlights',
+      wideCountSuffix: 'Photos',
+      squareHeading: 'Food, Interior & Celebration Collection',
+      squareCountSuffix: 'Photos',
       items: {
         'bbc-wide-1': {
-          title: "Black Bird's Cafe Exterior & Signboard",
-          caption: "Black Bird's Cafe · 325, Pearl Villa and Plaza, Naroda, Ahmedabad",
+          title: "Black Bird's Cafe Brick Signage & Lounge",
+          caption: "Black Bird's Cafe · Signature brick wall, green turf, and lounge seating in Naroda",
         },
         'bbc-wide-2': {
-          title: 'Signature Cafe Dining Hall',
-          caption: "Black Bird's Cafe · Welcoming indoor seating for friends and families",
+          title: 'Black & Gold Birthday Ring Setup',
+          caption: "Black Bird's Cafe · Custom balloon arch and vine ceiling for birthday parties",
         },
         'bbc-wide-3': {
-          title: 'Signature Food & Beverage Spread',
-          caption: "Black Bird's Cafe · Freshly prepared pizzas, shakes, pasta, and cafe bites",
+          title: 'Oven-Fresh Cheesy Pizza',
+          caption: "Black Bird's Cafe · Golden-crust cheese pizza served hot from the kitchen",
+        },
+        'bbc-wide-4': {
+          title: 'Rose-Petal & Candlelight Table',
+          caption: "Black Bird's Cafe · Intimate heart-shaped rose petal setup for anniversaries",
+        },
+        'bbc-wide-5': {
+          title: 'Candlelit Grilled Sandwich Platter',
+          caption: "Black Bird's Cafe · Crispy grilled sandwiches plated for evening celebrations",
         },
         'bbc-sq-1': {
-          title: 'Birthday Party Setup',
-          caption: "Black Bird's Cafe · Dedicated space for Birthday Parties in Naroda",
+          title: "Black Bird's Cafe Glass Entrance",
+          caption: "Black Bird's Cafe · Entrance doors featuring the red winged emblem in Naroda",
         },
         'bbc-sq-2': {
-          title: 'Anniversary Celebration Decor',
-          caption: "Black Bird's Cafe · Intimate table decor for Anniversary Celebrations",
+          title: 'Brick Wall & Warm Edison Lights',
+          caption: "Black Bird's Cafe · Iconic brick feature wall with glowing filament lamps",
         },
         'bbc-sq-3': {
-          title: 'Handcrafted Pizzas & Pasta',
-          caption: "Black Bird's Cafe · Served fresh from the kitchen every day",
+          title: 'Evening Outdoor Courtyard',
+          caption: "Black Bird's Cafe · Illuminated winged emblem over evening lounge seating",
         },
         'bbc-sq-4': {
-          title: 'Burgers, Sandwiches & Frankie',
-          caption: "Black Bird's Cafe · Popular dine-in and takeaway cafe classics",
+          title: 'Cozy Lounge & Vine Ceiling',
+          caption: "Black Bird's Cafe · Plush sofa seating with hanging greenery and rope partitions",
         },
         'bbc-sq-5': {
-          title: 'Thick Shakes, Coffee & Mocktails',
-          caption: "Black Bird's Cafe · Chilled thick shakes and handcrafted refreshers",
+          title: 'Indoor Celebration Lounge',
+          caption: "Black Bird's Cafe · Relaxed corner seating ready for group gatherings",
         },
         'bbc-sq-6': {
-          title: 'Group & Family Celebrations',
-          caption: "Black Bird's Cafe · Hosting all types of celebrations until 11:00 PM",
+          title: 'Creamy Pasta & Choco Dessert',
+          caption: "Black Bird's Cafe · Fresh pasta bowl and dessert served at the cafe table",
+        },
+        'bbc-sq-7': {
+          title: 'Chocolate Thick Shake & Garlic Bread',
+          caption: "Black Bird's Cafe · Rich chocolate shake paired with garlic bread and grilled sandwich",
+        },
+        'bbc-sq-8': {
+          title: 'Loaded Cafe Burger & Fries',
+          caption: "Black Bird's Cafe · Signature burger platter with crisp golden fries",
+        },
+        'bbc-sq-9': {
+          title: 'Smoky Onion & Cheese Pizza',
+          caption: "Black Bird's Cafe · Stone-baked pizza topped with melted cheese and red onions",
+        },
+        'bbc-sq-10': {
+          title: 'Golden Corn Cheese Sandwich',
+          caption: "Black Bird's Cafe · Double-layered grilled corn and cheese toast",
+        },
+        'bbc-sq-11': {
+          title: 'Club Sandwich & Seasoned Fries',
+          caption: "Black Bird's Cafe · Crisp toasted club sandwich with thick-cut fries",
+        },
+        'bbc-sq-12': {
+          title: 'Hot Ceramic Cup Brew',
+          caption: "Black Bird's Cafe · Warm freshly brewed cup served in artisan stoneware",
+        },
+        'bbc-sq-13': {
+          title: 'Red & Gold Birthday Lounge',
+          caption: "Black Bird's Cafe · Signature birthday celebration setup with custom foil letters",
+        },
+        'bbc-sq-14': {
+          title: 'Silver Canopy Cake Celebration',
+          caption: "Black Bird's Cafe · Illuminated Happy Birthday canopy with cake table",
+        },
+        'bbc-sq-15': {
+          title: 'Candlelit Rose-Petal Aisle',
+          caption: "Black Bird's Cafe · Festive black and yellow birthday arch with rose petals",
+        },
+        'bbc-sq-16': {
+          title: 'Pastel & Gold Birthday Arch',
+          caption: "Black Bird's Cafe · Glowing neon birthday backdrop with lounge seating",
+        },
+        'bbc-sq-17': {
+          title: 'Crimson & Black Party Backdrop',
+          caption: "Black Bird's Cafe · Dramatic balloon ceiling and rose-petal celebration booth",
+        },
+        'bbc-sq-18': {
+          title: 'Ruby Heart Balloon Booth',
+          caption: "Black Bird's Cafe · Crimson heart arch with canopy lights for milestone parties",
+        },
+        'bbc-sq-19': {
+          title: 'Private Celebration Canopy',
+          caption: "Black Bird's Cafe · Red, white, and black balloon arch with cozy sofa seating",
+        },
+        'bbc-sq-20': {
+          title: 'Golden Pearl Event Decor',
+          caption: "Black Bird's Cafe · Elegant white, silver, and gold balloon styling for events",
         },
       },
       closeLightboxAria: 'Close gallery preview',
@@ -1145,54 +1209,118 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       eyebrow: "ફોટો ગેલેરી · Black Bird's Cafe",
       headline: 'કેફે વાતાવરણ, ફૂડ અને સેલિબ્રેશન્સ',
       subhead:
-        "નરોડામાં Black Bird's Cafe ના અસલ ફોટોગ્રાફ્સ માટે તૈયાર શોકેસ. ફુલસ્ક્રીન વ્યૂ માટે કોઈપણ ફ્રેમ પર ક્લિક કરો.",
-      photographsSuffix: 'શોકેસ ફ્રેમ્સ',
+        "નરોડામાં Black Bird's Cafe ના અસલ ઇન્ટિરિયર, સ્વાદિષ્ટ વાનગીઓ અને સેલિબ્રેશન ડેકોરના ફોટોગ્રાફ્સ જુઓ. ફુલસ્ક્રીનમાં જોવા કોઈપણ ફોટો પર ક્લિક કરો.",
+      photographsSuffix: 'અસલ ફોટોઝ',
       filters: {
         all: 'બધા',
         ambience: 'કેફે અને માહોલ',
         food: 'ફૂડ અને પીણાં',
         celebrations: 'સેલિબ્રેશન્સ',
       },
-      wideHeading: 'મુખ્ય વાઇડ ફ્રેમ્સ',
-      wideCountSuffix: 'ફ્રેમ્સ',
-      squareHeading: 'ફૂડ અને સેલિબ્રેશન ગ્રિડ',
-      squareCountSuffix: 'ફ્રેમ્સ',
+      wideHeading: 'મુખ્ય કેફે અને ડાઇનિંગ ફોટોઝ',
+      wideCountSuffix: 'ફોટોઝ',
+      squareHeading: 'ફૂડ, ઇન્ટિરિયર અને સેલિબ્રેશન ગેલેરી',
+      squareCountSuffix: 'ફોટોઝ',
       items: {
         'bbc-wide-1': {
-          title: "Black Bird's Cafe બહારનો ભાગ અને સાઇનબોર્ડ",
-          caption: "Black Bird's Cafe · 325, પર્લ વિલા એન્ડ પ્લાઝા, નરોડા, અમદાવાદ",
+          title: "Black Bird's Cafe બ્રિક વોલ અને લાઉન્જ",
+          caption: "Black Bird's Cafe · નરોડામાં સિગ્નેચર બ્રિક વોલ અને આરામદાયક સોફા બેઠક",
         },
         'bbc-wide-2': {
-          title: 'સિગ્નેચર કેફે ડાઇનિંગ હોલ',
-          caption: "Black Bird's Cafe · મિત્રો અને પરિવાર માટે આરામદાયક બેઠક વ્યવસ્થા",
+          title: 'બ્લેક એન્ડ ગોલ્ડ બર્થડે રિંગ સેટઅપ',
+          caption: "Black Bird's Cafe · બર્થડે પાર્ટી માટે બલૂન આર્ચ અને ગ્રીનરી ડેકોર",
         },
         'bbc-wide-3': {
-          title: 'ફૂડ અને બેવરેજ સ્પ્રેડ',
-          caption: "Black Bird's Cafe · તાજા પિઝા, શેક, પાસ્તા અને નાસ્તા",
+          title: 'તાજો ચીઝી પિઝા',
+          caption: "Black Bird's Cafe · ગરમાગરમ અને ક્રિસ્પી ગોલ્ડન ક્રસ્ટ ચીઝ પિઝા",
+        },
+        'bbc-wide-4': {
+          title: 'રોઝ-પેટલ અને કેન્ડલલાઇટ ટેબલ',
+          caption: "Black Bird's Cafe · એનિવર્સરી ઉજવણી માટે ખાસ હાર્ટ રોઝ-પેટલ ડેકોર",
+        },
+        'bbc-wide-5': {
+          title: 'કેન્ડલલાઇટ ગ્રિલ્ડ સેન્ડવિચ પ્લેટર',
+          caption: "Black Bird's Cafe · ખાસ સાંજની ઉજવણી માટે ક્રિસ્પી ગ્રિલ્ડ સેન્ડવિચ",
         },
         'bbc-sq-1': {
-          title: 'બર્થડે પાર્ટી સેટઅપ',
-          caption: "Black Bird's Cafe · નરોડામાં બર્થડે પાર્ટીઝ માટે ખાસ જગ્યા",
+          title: "Black Bird's Cafe ગ્લાસ એન્ટ્રન્સ",
+          caption: "Black Bird's Cafe · નરોડામાં કેફેના લોગો સાથેનું પ્રવેશદ્વાર",
         },
         'bbc-sq-2': {
-          title: 'એનિવર્સરી સેલિબ્રેશન ડેકોર',
-          caption: "Black Bird's Cafe · એનિવર્સરી ઉજવણી માટે સુંદર ટેબલ વ્યવસ્થા",
+          title: 'બ્રિક વોલ અને એડિસન લાઇટ્સ',
+          caption: "Black Bird's Cafe · વોર્મ લાઇટિંગ સાથેની આકર્ષક બ્રિક વોલ",
         },
         'bbc-sq-3': {
-          title: 'હેન્ડક્રાફ્ટેડ પિઝા અને પાસ્તા',
-          caption: "Black Bird's Cafe · રસોડામાંથી દરરોજ તાજા પીરસવામાં આવે છે",
+          title: 'ઇવનિંગ આઉટડોર કોર્ટયાર્ડ',
+          caption: "Black Bird's Cafe · સાંજની રોશનીમાં આઉટડોર બેઠક વ્યવસ્થા",
         },
         'bbc-sq-4': {
-          title: 'બર્ગર, સેન્ડવિચ અને ફ્રેન્કી',
-          caption: "Black Bird's Cafe · ડાઇન-ઇન અને ટેકઅવે માટે લોકપ્રિય વિકલ્પો",
+          title: 'કોઝી લાઉન્જ અને ગ્રીનરી સીલિંગ',
+          caption: "Black Bird's Cafe · આરામદાયક સોફા અને સુંદર રોપ પાર્ટીશન",
         },
         'bbc-sq-5': {
-          title: 'થિક શેક, કોફી અને મોકટેલ્સ',
-          caption: "Black Bird's Cafe · ઠંડા થિક શેક અને તાજગીભર્યા મોકટેલ્સ",
+          title: 'ઇનડોર સેલિબ્રેશન કોર્નર',
+          caption: "Black Bird's Cafe · મિત્રો અને પરિવાર માટે ખાસ કોર્નર સીટિંગ",
         },
         'bbc-sq-6': {
-          title: 'ગ્રુપ અને ફેમિલી સેલિબ્રેશન્સ',
-          caption: "Black Bird's Cafe · રાત્રે 11:00 સુધી તમામ પ્રકારની ઉજવણીઓ",
+          title: 'ક્રીમી પાસ્તા અને ચોકો ડેઝર્ટ',
+          caption: "Black Bird's Cafe · કેફે ટેબલ પર તાજા પાસ્તા અને ચોકલેટ મટકા",
+        },
+        'bbc-sq-7': {
+          title: 'ચોકલેટ થિક શેક અને ગાર્લિક બ્રેડ',
+          caption: "Black Bird's Cafe · રિચ ચોકલેટ શેક, ગાર્લિક બ્રેડ અને સેન્ડવિચ",
+        },
+        'bbc-sq-8': {
+          title: 'લોડેડ કેફે બર્ગર અને ફ્રાઇસ',
+          caption: "Black Bird's Cafe · ક્રિસ્પી ફ્રેન્ચ ફ્રાઇસ સાથે સિગ્નેચર બર્ગર",
+        },
+        'bbc-sq-9': {
+          title: 'સ્મોકી અનિયન અને ચીઝ પિઝા',
+          caption: "Black Bird's Cafe · મેલ્ટેડ ચીઝ અને અનિયન ટોપિંગ પિઝા",
+        },
+        'bbc-sq-10': {
+          title: 'ગોલ્ડન કોર્ન ચીઝ સેન્ડવિચ',
+          caption: "Black Bird's Cafe · ડબલ લેયર્ડ ગ્રિલ્ડ કોર્ન ચીઝ ટોસ્ટ",
+        },
+        'bbc-sq-11': {
+          title: 'ક્લબ સેન્ડવિચ અને ફ્રાઇસ',
+          caption: "Black Bird's Cafe · ક્રિસ્પી ક્લબ સેન્ડવિચ અને સીઝન્ડ ફ્રાઇસ",
+        },
+        'bbc-sq-12': {
+          title: 'હોટ સિરામિક કપ બ્રૂ',
+          caption: "Black Bird's Cafe · ખાસ સિરામિક કપમાં તાજી કોફી",
+        },
+        'bbc-sq-13': {
+          title: 'રેડ એન્ડ ગોલ્ડ બર્થડે લાઉન્જ',
+          caption: "Black Bird's Cafe · કસ્ટમ ફોઇલ લેટર્સ અને બલૂન્સ સાથે બર્થડે ડેકોર",
+        },
+        'bbc-sq-14': {
+          title: 'સિલ્વર કેનોપી કેક સેલિબ્રેશન',
+          caption: "Black Bird's Cafe · નિયોન હેપ્પી બર્થડે કેનોપી અને કેક ટેબલ",
+        },
+        'bbc-sq-15': {
+          title: 'કેન્ડલલાઇટ રોઝ-પેટલ વોકવે',
+          caption: "Black Bird's Cafe · બ્લેક અને યલો બર્થડે આર્ચ સાથે ગુલાબની પાંખડીઓ",
+        },
+        'bbc-sq-16': {
+          title: 'પેસ્ટલ અને ગોલ્ડ બર્થડે આર્ચ',
+          caption: "Black Bird's Cafe · નિયોન બર્થડે બેકડ્રોપ અને સોફા બેઠક",
+        },
+        'bbc-sq-17': {
+          title: 'ક્રિમસન અને બ્લેક પાર્ટી બૂથ',
+          caption: "Black Bird's Cafe · બલૂન સીલિંગ અને રોઝ-પેટલ પાર્ટી સેટઅપ",
+        },
+        'bbc-sq-18': {
+          title: 'રૂબી હાર્ટ બલૂન સેટઅપ',
+          caption: "Black Bird's Cafe · ખાસ ઉજવણી માટે રેડ હાર્ટ બલૂન આર્ચ",
+        },
+        'bbc-sq-19': {
+          title: 'પ્રાઇવેટ સેલિબ્રેશન કેનોપી',
+          caption: "Black Bird's Cafe · રેડ, વ્હાઇટ અને બ્લેક બલૂન પાર્ટી એરિયા",
+        },
+        'bbc-sq-20': {
+          title: 'ગોલ્ડન પર્લ ઇવેન્ટ ડેકોર',
+          caption: "Black Bird's Cafe · વ્હાઇટ, સિલ્વર અને ગોલ્ડ બલૂન ડેકોરેશન",
         },
       },
       closeLightboxAria: 'ગેલેરી પ્રિવ્યૂ બંધ કરો',
@@ -1710,54 +1838,118 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       eyebrow: "फ़ोटो गैलरी · Black Bird's Cafe",
       headline: 'कैफ़े माहौल, फ़ूड और सेलिब्रेशन्स',
       subhead:
-        "नरोदा में Black Bird's Cafe की असली तस्वीरों के लिए तैयार शोकेस फ़्रेम। फ़ुलस्क्रीन देखने के लिए किसी भी कार्ड पर क्लिक करें।",
-      photographsSuffix: 'शोकेस फ़्रेम',
+        "नरोदा में Black Bird's Cafe का असली इंटीरियर, स्वादिष्ट व्यंजन और सेलिब्रेशन डेकोरेशन देखें। फ़ुलस्क्रीन में देखने के लिए किसी भी फ़ोटो पर क्लिक करें।",
+      photographsSuffix: 'असली फ़ोटोज़',
       filters: {
         all: 'सभी',
         ambience: 'कैफ़े और माहौल',
         food: 'फ़ूड और पेय',
         celebrations: 'सेलिब्रेशन्स',
       },
-      wideHeading: 'मुख्य वाइड फ़्रेम',
-      wideCountSuffix: 'फ़्रेम',
-      squareHeading: 'फ़ूड और सेलिब्रेशन ग्रिड',
-      squareCountSuffix: 'फ़्रेम',
+      wideHeading: 'मुख्य कैफ़े और डाइनिंग फ़ोटोज़',
+      wideCountSuffix: 'फ़ोटोज़',
+      squareHeading: 'फ़ूड, इंटीरियर और सेलिब्रेशन गैलरी',
+      squareCountSuffix: 'फ़ोटोज़',
       items: {
         'bbc-wide-1': {
-          title: "Black Bird's Cafe एक्सटीरियर और साइनबोर्ड",
-          caption: "Black Bird's Cafe · 325, पर्ल विला एंड प्लाज़ा, नरोदा, अहमदाबाद",
+          title: "Black Bird's Cafe ब्रिक वॉल और लाउंज",
+          caption: "Black Bird's Cafe · नरोदा में सिग्नेचर ब्रिक वॉल और आरामदायक लाउंज सिटिंग",
         },
         'bbc-wide-2': {
-          title: 'सिग्नेचर कैफ़े डाइनिंग हॉल',
-          caption: "Black Bird's Cafe · दोस्तों और परिवार के लिए आरामदायक सिटिंग",
+          title: 'ब्लैक एंड गोल्ड बर्थडे रिंग सेटअप',
+          caption: "Black Bird's Cafe · बर्थडे पार्टी के लिए कस्टम बैलून आर्च और ग्रीनरी सीलिंग",
         },
         'bbc-wide-3': {
-          title: 'सिग्नेचर फ़ूड और बेवरेज स्प्रेड',
-          caption: "Black Bird's Cafe · ताज़ा पिज़्ज़ा, शेक, पास्ता और स्नैक्स",
+          title: 'ओवन-फ़्रेश चीज़ी पिज़्ज़ा',
+          caption: "Black Bird's Cafe · गरमागरम और क्रिस्पी गोल्डन-क्रस्ट चीज़ पिज़्ज़ा",
+        },
+        'bbc-wide-4': {
+          title: 'रोज़-पेटल और कैंडललाइट टेबल',
+          caption: "Black Bird's Cafe · एनिवर्सरी जश्न के लिए हार्ट-शेप्ड रोज़-पेटल डेकोर",
+        },
+        'bbc-wide-5': {
+          title: 'कैंडललाइट ग्रिल्ड सैंडविच प्लैटर',
+          caption: "Black Bird's Cafe · शाम के डिनर और जश्न के लिए क्रिस्पी ग्रिल्ड सैंडविच",
         },
         'bbc-sq-1': {
-          title: 'बर्थडे पार्टी सेटअप',
-          caption: "Black Bird's Cafe · नरोदा में बर्थडे पार्टी के लिए खास स्थान",
+          title: "Black Bird's Cafe ग्लास एंट्रेंस",
+          caption: "Black Bird's Cafe · नरोदा में सिग्नेचर बर्ड लोगो वाला मुख्य प्रवेश द्वार",
         },
         'bbc-sq-2': {
-          title: 'एनिवर्सरी सेलिब्रेशन डेकोर',
-          caption: "Black Bird's Cafe · एनिवर्सरी जश्न के लिए खूबसूरत टेबल व्यवस्था",
+          title: 'ब्रिक वॉल और एडिसन लाइट्स',
+          caption: "Black Bird's Cafe · वॉर्म लाइटिंग के साथ आकर्षक ब्रिक फ़ीचर वॉल",
         },
         'bbc-sq-3': {
-          title: 'हैंडक्राफ़्टेड पिज़्ज़ा और पास्ता',
-          caption: "Black Bird's Cafe · रसोई से हर दिन ताज़ा परोसा जाता है",
+          title: 'इवनिंग आउटडोर कोर्टयार्ड',
+          caption: "Black Bird's Cafe · शाम की रोशनी में आउटडोर लाउंज सिटिंग और ग्लोइंग साइन",
         },
         'bbc-sq-4': {
-          title: 'बर्गर, सैंडविच और फ्रैंकी',
-          caption: "Black Bird's Cafe · डाइन-इन और टेकअवे के पसंदीदा व्यंजन",
+          title: 'कोज़ी लाउंज और वाइन सीलिंग',
+          caption: "Black Bird's Cafe · ग्रीनरी और रोप पार्टीशन के साथ आरामदायक सोफ़ा सिटिंग",
         },
         'bbc-sq-5': {
-          title: 'थिक शेक, कॉफ़ी और मॉकटेल्स',
-          caption: "Black Bird's Cafe · ठंडे थिक शेक और रिफ्रेशिंग मॉकटेल्स",
+          title: 'इनडोर सेलिब्रेशन लाउंज',
+          caption: "Black Bird's Cafe · ग्रुप और दोस्तों की मुलाक़ात के लिए आरामदायक कोना",
         },
         'bbc-sq-6': {
-          title: 'ग्रुप और फ़ैमिली सेलिब्रेशन्स',
-          caption: "Black Bird's Cafe · रात 11:00 बजे तक हर जश्न का स्वागत",
+          title: 'क्रीमी पास्ता और चोको डेज़र्ट',
+          caption: "Black Bird's Cafe · कैफ़े टेबल पर ताज़ा पास्ता बाउल और चॉकलेट ट्रीट",
+        },
+        'bbc-sq-7': {
+          title: 'चॉकलेट थिक शेक और गार्लिक ब्रेड',
+          caption: "Black Bird's Cafe · रिच चॉकलेट शेक, गार्लिक ब्रेड और ग्रिल्ड सैंडविच",
+        },
+        'bbc-sq-8': {
+          title: 'लोडेड कैफ़े बर्गर और फ़्राइज़',
+          caption: "Black Bird's Cafe · क्रिस्पी गोल्डन फ़्राइज़ के साथ सिग्नेचर बर्गर प्लैटर",
+        },
+        'bbc-sq-9': {
+          title: 'स्मोकी अनियन और चीज़ पिज़्ज़ा',
+          caption: "Black Bird's Cafe · मेल्टेड चीज़ और प्याज़ टॉपिंग वाला बेक्ड पिज़्ज़ा",
+        },
+        'bbc-sq-10': {
+          title: 'गोल्डन कॉर्न चीज़ सैंडविच',
+          caption: "Black Bird's Cafe · डबल-लेयर्ड ग्रिल्ड कॉर्न और चीज़ टोस्ट",
+        },
+        'bbc-sq-11': {
+          title: 'क्लब सैंडविच और सीज़न्ड फ़्राइज़',
+          caption: "Black Bird's Cafe · क्रिस्पी टोस्टेड क्लब सैंडविच और थिक-कट फ़्राइज़",
+        },
+        'bbc-sq-12': {
+          title: 'हॉट सिरेमिक कप ब्रू',
+          caption: "Black Bird's Cafe · आर्टिसन सिरेमिक कप में ताज़ा गरमागरम कॉफ़ी",
+        },
+        'bbc-sq-13': {
+          title: 'रेड एंड गोल्ड बर्थडे लाउंज',
+          caption: "Black Bird's Cafe · कस्टम फ़ॉइल लेटर्स के साथ सिग्नेचर बर्थडे सेटअप",
+        },
+        'bbc-sq-14': {
+          title: 'सिल्वर कैनोपी केक सेलिब्रेशन',
+          caption: "Black Bird's Cafe · नियॉन हैप्पी बर्थडे कैनोपी और केक टेबल",
+        },
+        'bbc-sq-15': {
+          title: 'कैंडललाइट रोज़-पेटल वॉकवे',
+          caption: "Black Bird's Cafe · ब्लैक और येलो बर्थडे आर्च के साथ गुलाब की पंखुड़ियां",
+        },
+        'bbc-sq-16': {
+          title: 'पेस्टल और गोल्ड बर्थडे आर्च',
+          caption: "Black Bird's Cafe · ग्लोइंग नियॉन बर्थडे बैकड्रॉप और लाउंज सिटिंग",
+        },
+        'bbc-sq-17': {
+          title: 'क्रिमसन और ब्लैक पार्टी बूथ',
+          caption: "Black Bird's Cafe · बैलून सीलिंग और रोज़-पेटल सेलिब्रेशन बूथ",
+        },
+        'bbc-sq-18': {
+          title: 'रूबी हार्ट बैलून बूथ',
+          caption: "Black Bird's Cafe · खास पार्टियों के लिए रेड हार्ट बैलून आर्च",
+        },
+        'bbc-sq-19': {
+          title: 'प्राइवेट सेलिब्रेशन कैनोपी',
+          caption: "Black Bird's Cafe · रेड, व्हाइट और ब्लैक बैलून पार्टी सेटअप",
+        },
+        'bbc-sq-20': {
+          title: 'गोल्डन पर्ल इवेंट डेकोर',
+          caption: "Black Bird's Cafe · व्हाइट, सिल्वर और गोल्ड बैलून इवेंट स्टाइलिंग",
         },
       },
       closeLightboxAria: 'गैलरी प्रिव्यू बंद करें',
